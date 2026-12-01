@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ฝ่ายฟุโรชิกิ (Furoshiki × Kyo-Yuzen) — Nihonsai CMRU ครั้งที่ 29</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+Thai:wght@400;600;700;800&family=Noto+Serif+JP:wght@600;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body.launcher-body {
+      min-height: 100vh;
+      background-color: var(--washi);
+      color: var(--sumi);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+
+    .launcher {
+      width: min(880px, 100%);
+      background: var(--washi-card);
+      border: 1px solid var(--border-washi);
+      border-top: 4px solid var(--indigo);
+      border-radius: 6px;
+      padding: clamp(26px, 4vw, 42px);
+      box-shadow: var(--shadow-lift);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    /* Subtle Seigaiha header band along top edge */
+    .launcher::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      z-index: -1;
+      pointer-events: none;
+      background-image: var(--wagara-seigaiha);
+      background-repeat: repeat;
+      background-size: 60px 30px;
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.45) 60%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.45) 60%, transparent 100%);
+    }
+
+    /* Delicate muted-gold editorial inner hairline frame */
+    .launcher::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      z-index: -1;
+      pointer-events: none;
+      border: 1px solid rgba(184, 149, 82, 0.28);
+      border-radius: 3px;
+    }
+
+    .top-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 14px 5px 8px;
+      border-radius: 3px;
+      background: var(--washi-warm);
+      border: 1px solid var(--border-washi);
+      border-left: 3px solid var(--gold-accent);
+      color: var(--indigo);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+    }
+
+    .launcher h1 {
+      font-size: clamp(26px, 3.8vw, 38px);
+      font-weight: 900;
+      color: var(--indigo);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .launcher h1 span {
+      color: var(--sumi);
+    }
+
+    .sub {
+      color: var(--sumi-muted);
+      font-size: 15px;
+      line-height: 1.62;
+      margin-bottom: 16px;
+    }
+
+    .launcher-divider {
+      height: 8px;
+      margin-bottom: 22px;
+      border-top: 1px solid var(--gold-hairline);
+      border-bottom: 1px solid var(--border-washi);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px;
+      border-radius: 4px;
+      text-decoration: none;
+      color: var(--sumi);
+      background-color: var(--washi-warm);
+      border: 1px solid var(--border-washi);
+      border-top: 3.5px solid var(--indigo);
+      box-shadow: var(--shadow-soft);
+      transition:
+        transform 0.2s var(--ease-editorial),
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .mode-card::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        linear-gradient(var(--gold-hairline), var(--gold-hairline)) top right / 11px 1px no-repeat,
+        linear-gradient(var(--gold-hairline), var(--gold-hairline)) top right / 1px 11px no-repeat,
+        linear-gradient(var(--gold-hairline), var(--gold-hairline)) bottom left / 11px 1px no-repeat,
+        linear-gradient(var(--gold-hairline), var(--gold-hairline)) bottom left / 1px 11px no-repeat;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-3px);
+      background-color: #FFFFFF;
+      border-color: var(--indigo);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .mode-card:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    .mode-card:focus-visible {
+      outline: 2px solid var(--gold-accent);
+      outline-offset: 2px;
+    }
+
+    .mode-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 4px;
+      background: var(--indigo-soft);
+      border: 1px solid rgba(123, 40, 36, 0.16);
+      color: var(--indigo);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .mode-card.ctrl .mode-icon {
+      background: rgba(92, 29, 26, 0.08);
+      color: var(--sumi);
+      border-color: rgba(184, 149, 82, 0.42);
+    }
+
+    .mode-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .mode-card h2 {
+      font-size: 18.5px;
+      font-weight: 800;
+      color: var(--indigo);
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+
+    .mode-card p {
+      font-size: 13.8px;
+      color: var(--sumi-muted);
+      line-height: 1.58;
+    }
+
+    .cta {
+      align-self: flex-start;
+      padding: 9px 16px;
+      border-radius: 3px;
+      background: var(--indigo);
+      border-bottom: 2px solid var(--gold-accent);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      transition: background-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .mode-card:hover .cta {
+      background: var(--indigo-mid);
+    }
+
+    .mode-card.ctrl .cta {
+      background: var(--sumi);
+      border-bottom-color: var(--gold-accent);
+      color: #FFFFFF;
+    }
+
+    .mode-card.ctrl:hover .cta {
+      background: var(--indigo);
+    }
+
+    .lan-hint {
+      margin-top: 20px;
+      padding: 13px 16px;
+      border-radius: 4px;
+      background-color: var(--washi-warm);
+      border: 1px solid var(--border-washi);
+      border-left: 4px solid var(--indigo);
+      box-shadow: inset 2px 0 0 rgba(184, 149, 82, 0.45);
+      font-size: 13px;
+      color: var(--sumi);
+      line-height: 1.6;
+    }
+
+    .lan-hint code {
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-weight: 700;
+      font-family: ui-monospace, monospace;
+    }
+  </style>
+</head>
+
+<body class="launcher-body pattern-asanoha">
+  <main class="launcher">
+    <div class="top-tag">
+      <span class="hanko-mark">結</span>
+      <span>FUROSHIKI × KYO-YUZEN • NIHONSAI CMRU ครั้งที่ 29</span>
+    </div>
+    <h1>ฝ่ายฟุโรชิกิ (<span>Furoshiki × Kyo-Yuzen</span>)</h1>
+    <p class="sub">
+      สไลด์นำเสนอแผนการดำเนินงานและแนวคิดการจัดซุ้ม 9 สไลด์ ตั้งแต่ที่มา ธีมโรงอาบน้ำ Sento กิจกรรมเพนต์และห่อผ้า
+      ประมาณการงบประมาณ ไปจนถึงทางเลือกเสริมงบ 0 บาท พร้อมระบบรีโมทควบคุมผ่านมือถือ
+    </p>
+
+    <div class="launcher-divider pattern-seigaiha" aria-hidden="true"></div>
+
+    <div class="cards">
+      <a class="mode-card pattern-shippou" href="host.html">
+        <div>
+          <div class="mode-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h2>Host — หน้าจอพรีเซนต์ (9 สไลด์)</h2>
+          <p>เปิดบนคอมพิวเตอร์หรือโปรเจกเตอร์ แสดงสไลด์ 16:9 สไตล์ญี่ปุ่นร่วมสมัย พร้อม QR Code สำหรับเชื่อมต่อมือถือ</p>
+        </div>
+        <span class="cta">เปิดหน้า Host →</span>
+      </a>
+
+      <a class="mode-card ctrl pattern-asanoha" href="control.html">
+        <div>
+          <div class="mode-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          </div>
+          <h2>Controller — รีโมทมือถือ &amp; โพยพูด</h2>
+          <p>ควบคุมสไลด์จากมือถือ ดูสคริปต์โพยพูดและคำตอบ Q&amp;A ประจำสไลด์ กดข้ามหน้า และส่งรีแอคชั่นขึ้นจอ</p>
+        </div>
+        <span class="cta">เปิดหน้า Controller →</span>
+      </a>
+    </div>
+
+    <div class="lan-hint pattern-seigaiha" id="lanHint">
+      <strong>วิธีใช้บน Wi-Fi เดียวกัน:</strong> รัน <code>python server.py</code> แล้วเปิด <code>host.html</code>
+      บนคอม จากนั้นสแกน QR Code จากมือถือ (หรือเปิด <code>control.html</code>) เพื่อควบคุมสไลด์ได้ทันที •
+      หรือเปิด <code>host.html</code> โดยตรงเพื่อนำเสนอได้เลย
+    </div>
+  </main>
+  <script>
+    fetch('/api/info').then(r => r.ok ? r.json() : null).then(d => {
+      if (d && d.lanIp) {
+        document.getElementById('lanHint').innerHTML =
+          `<strong>Local LAN Server พร้อมใช้งาน:</strong> Host: <code>${d.hostUrl}</code> &nbsp;|&nbsp; มือถือ: <code>${d.controlUrl}</code>`;
+      }
+    }).catch(() => { });
+  </script>
+</body>
+
+</html>

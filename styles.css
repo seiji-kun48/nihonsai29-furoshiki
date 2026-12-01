@@ -1,0 +1,1669 @@
+/* ==========================================================================
+   Red & White Bold Japan Editorial Theme — Furoshiki x Kyo-Yuzen (Nihonsai 29)
+   Enhanced with Traditional Japanese Wagara Textures & Editorial Detailing
+   Palette:
+     Canvas Gray:   #E8E7E5
+     Surface White: #F5F4F2 / #FFFFFF
+     Bold Crimson:  #7B2824
+     Deep Maroon:   #5C1D1A
+     Muted Red:     #7F4C49
+     Muted Gold:    #B89552 (hairline dividers & ornaments only)
+     Border Line:   rgba(123, 40, 36, 0.18)
+   ========================================================================== */
+
+:root {
+  --washi: #E8E7E5;
+  --washi-warm: #F5F4F2;
+  --washi-card: #FFFFFF;
+  --indigo: #7B2824;
+  --indigo-mid: #96342F;
+  --indigo-soft: rgba(123, 40, 36, 0.07);
+  --akane: #7B2824;
+  --akane-soft: rgba(123, 40, 36, 0.09);
+  --hinoki: #9E4A45;
+  --hinoki-soft: rgba(123, 40, 36, 0.07);
+  --gold: #7B2824;
+  --kinpaku: #B89552;
+  --kinpaku-soft: rgba(184, 149, 82, 0.18);
+  --kinpaku-hairline: rgba(184, 149, 82, 0.45);
+  --sumi: #5C1D1A;
+  --sumi-muted: #7F4C49;
+  --border-washi: rgba(123, 40, 36, 0.18);
+  --border-washi-strong: rgba(123, 40, 36, 0.28);
+  --shadow-soft: 0 2px 10px rgba(92, 29, 26, 0.045), 0 1px 2px rgba(92, 29, 26, 0.04);
+  --shadow-hover: 0 6px 18px rgba(92, 29, 26, 0.085), 0 1px 3px rgba(92, 29, 26, 0.05);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans: 'Noto Sans Thai', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Noto Serif JP', 'Noto Sans Thai', Georgia, serif;
+
+  /* Lightweight Inline SVG Data-URI Wagara Tiles (full-stroke for pseudo-elements) */
+  --wagara-asanoha-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='103.92' viewBox='0 0 60 103.92'%3E%3Cpath d='M0 0H60M0 51.96H60M0 103.92H60M0 0L60 103.92M60 0L0 103.92M30 17.32V86.6M0 0V34.64M0 69.28V103.92M60 0V34.64M60 69.28V103.92M0 0L30 17.32L60 0M0 34.64L30 51.96L60 34.64M0 69.28L30 51.96L60 69.28M0 103.92L30 86.6L60 103.92' fill='none' stroke='%237B2824' stroke-width='0.95'/%3E%3C/svg%3E");
+  --wagara-seigaiha-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg fill='none' stroke='%237B2824' stroke-width='1.1'%3E%3Cpath d='M3.88 15.25A30 30 0 0 1 56.12 15.25M11.92 17.47A22 22 0 0 1 48.08 17.47M18.79 21.61A14 14 0 0 1 41.21 21.61M24.48 27.65A6 6 0 0 1 35.52 27.65M-26.12 0.25A30 30 0 0 1 26.12 0.25M-18.08 2.47A22 22 0 0 1 18.08 2.47M-11.21 6.61A14 14 0 0 1 11.21 6.61M-5.52 12.65A6 6 0 0 1 5.52 12.65M33.88 0.25A30 30 0 0 1 86.12 0.25M41.92 2.47A22 22 0 0 1 78.08 2.47M48.79 6.61A14 14 0 0 1 71.21 6.61M54.48 12.65A6 6 0 0 1 65.52 12.65M-26.12 30.25A30 30 0 0 1 26.12 30.25M-18.08 32.47A22 22 0 0 1 18.08 32.47M33.88 30.25A30 30 0 0 1 86.12 30.25M41.92 32.47A22 22 0 0 1 78.08 32.47M3.88 45.25A30 30 0 0 1 56.12 45.25'/%3E%3C/g%3E%3C/svg%3E");
+  --wagara-seigaiha-light-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg fill='none' stroke='%23F5F4F2' stroke-width='1.1'%3E%3Cpath d='M3.88 15.25A30 30 0 0 1 56.12 15.25M11.92 17.47A22 22 0 0 1 48.08 17.47M18.79 21.61A14 14 0 0 1 41.21 21.61M24.48 27.65A6 6 0 0 1 35.52 27.65M-26.12 0.25A30 30 0 0 1 26.12 0.25M-18.08 2.47A22 22 0 0 1 18.08 2.47M-11.21 6.61A14 14 0 0 1 11.21 6.61M-5.52 12.65A6 6 0 0 1 5.52 12.65M33.88 0.25A30 30 0 0 1 86.12 0.25M41.92 2.47A22 22 0 0 1 78.08 2.47M48.79 6.61A14 14 0 0 1 71.21 6.61M54.48 12.65A6 6 0 0 1 65.52 12.65M-26.12 30.25A30 30 0 0 1 26.12 30.25M-18.08 32.47A22 22 0 0 1 18.08 32.47M33.88 30.25A30 30 0 0 1 86.12 30.25M41.92 32.47A22 22 0 0 1 78.08 32.47M3.88 45.25A30 30 0 0 1 56.12 45.25'/%3E%3C/g%3E%3C/svg%3E");
+  --wagara-shippou-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%237B2824' stroke-width='1.1'%3E%3Ccircle cx='20' cy='0' r='20'/%3E%3Ccircle cx='20' cy='40' r='20'/%3E%3Ccircle cx='0' cy='20' r='20'/%3E%3Ccircle cx='40' cy='20' r='20'/%3E%3C/g%3E%3C/svg%3E");
+  --wagara-shippou-light-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='1.1'%3E%3Ccircle cx='20' cy='0' r='20'/%3E%3Ccircle cx='20' cy='40' r='20'/%3E%3Ccircle cx='0' cy='20' r='20'/%3E%3Ccircle cx='40' cy='20' r='20'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Low-Opacity Direct Background Variants (0.055 - 0.065) for Utility Classes */
+  --wagara-asanoha-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='103.92' viewBox='0 0 60 103.92'%3E%3Cpath d='M0 0H60M0 51.96H60M0 103.92H60M0 0L60 103.92M60 0L0 103.92M30 17.32V86.6M0 0V34.64M0 69.28V103.92M60 0V34.64M60 69.28V103.92M0 0L30 17.32L60 0M0 34.64L30 51.96L60 34.64M0 69.28L30 51.96L60 69.28M0 103.92L30 86.6L60 103.92' fill='none' stroke='%237B2824' stroke-opacity='0.055' stroke-width='0.95'/%3E%3C/svg%3E");
+  --wagara-seigaiha-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg fill='none' stroke='%237B2824' stroke-opacity='0.065' stroke-width='1.1'%3E%3Cpath d='M3.88 15.25A30 30 0 0 1 56.12 15.25M11.92 17.47A22 22 0 0 1 48.08 17.47M18.79 21.61A14 14 0 0 1 41.21 21.61M24.48 27.65A6 6 0 0 1 35.52 27.65M-26.12 0.25A30 30 0 0 1 26.12 0.25M-18.08 2.47A22 22 0 0 1 18.08 2.47M-11.21 6.61A14 14 0 0 1 11.21 6.61M-5.52 12.65A6 6 0 0 1 5.52 12.65M33.88 0.25A30 30 0 0 1 86.12 0.25M41.92 2.47A22 22 0 0 1 78.08 2.47M48.79 6.61A14 14 0 0 1 71.21 6.61M54.48 12.65A6 6 0 0 1 65.52 12.65M-26.12 30.25A30 30 0 0 1 26.12 30.25M-18.08 32.47A22 22 0 0 1 18.08 32.47M33.88 30.25A30 30 0 0 1 86.12 30.25M41.92 32.47A22 22 0 0 1 78.08 32.47M3.88 45.25A30 30 0 0 1 56.12 45.25'/%3E%3C/g%3E%3C/svg%3E");
+  --wagara-shippou-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%237B2824' stroke-opacity='0.06' stroke-width='1.1'%3E%3Ccircle cx='20' cy='0' r='20'/%3E%3Ccircle cx='20' cy='40' r='20'/%3E%3Ccircle cx='0' cy='20' r='20'/%3E%3Ccircle cx='40' cy='20' r='20'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-sans);
+  color: var(--sumi);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ==========================================================================
+   TRADITIONAL JAPANESE WAGARA PATTERN UTILITIES (0.04 – 0.08 opacity)
+   ========================================================================== */
+.pattern-asanoha {
+  background-image: var(--wagara-asanoha-bg);
+  background-size: 52px 90.06px;
+  background-repeat: repeat;
+}
+
+.pattern-seigaiha {
+  background-image: var(--wagara-seigaiha-bg);
+  background-size: 56px 28px;
+  background-repeat: repeat;
+}
+
+.pattern-shippou {
+  background-image: var(--wagara-shippou-bg);
+  background-size: 36px 36px;
+  background-repeat: repeat;
+}
+
+/* ==========================================================================
+   HOST PRESENTATION SHELL (1280x720 Scaled Stage — Strict Containment)
+   ========================================================================== */
+body.host-body {
+  background: #1D1A1A;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-viewport {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide-stage {
+  width: 1280px;
+  height: 720px;
+  max-width: 1280px;
+  max-height: 720px;
+  background-color: var(--washi);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(123, 40, 36, 0.14);
+  transform-origin: center center;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Subtle Asanoha (hemp leaf) canvas texture across the stage */
+.slide-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--wagara-asanoha-svg);
+  background-size: 54px 93.53px;
+  background-repeat: repeat;
+  opacity: 0.05;
+}
+
+/* Fine editorial inner margin frame with muted gold hairline */
+.slide-stage::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  z-index: 1;
+  pointer-events: none;
+  border: 1px solid rgba(184, 149, 82, 0.24);
+}
+
+/* Subtle Flying Cranes Accent */
+.cranes-accent {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.72;
+}
+
+/* Top Header Bar inside Stage */
+.slide-topbar {
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 52px 9px;
+}
+
+/* Delicate crimson-and-gold hairline divider beneath topbar */
+.slide-topbar::after {
+  content: '';
+  position: absolute;
+  left: 52px;
+  right: 52px;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(123, 40, 36, 0.28) 0%,
+    rgba(184, 149, 82, 0.5) 24%,
+    rgba(123, 40, 36, 0.14) 76%,
+    rgba(184, 149, 82, 0.36) 100%
+  );
+  pointer-events: none;
+}
+
+.brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: var(--indigo);
+}
+
+/* Authentic Carved Japanese Hanko Stamp Badge (`結`) */
+.hanko-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 3px;
+  border: 2px solid var(--indigo);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--indigo);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+  box-shadow:
+    inset 0 0 0 1.5px var(--washi-warm),
+    inset 0 0 0 2.5px rgba(123, 40, 36, 0.42),
+    0 1px 4px rgba(123, 40, 36, 0.16);
+  transform: rotate(-3deg);
+  transition: transform 0.22s var(--ease-editorial), box-shadow 0.22s var(--ease-editorial);
+}
+
+.brand-chip:hover .hanko-mark {
+  transform: rotate(0deg) scale(1.04);
+  box-shadow:
+    inset 0 0 0 1.5px var(--washi-warm),
+    inset 0 0 0 2.5px rgba(123, 40, 36, 0.55),
+    0 2px 6px rgba(123, 40, 36, 0.22);
+}
+
+.slide-section-tag {
+  position: relative;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--indigo);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border: 1px solid var(--border-washi);
+  border-left: 3px solid var(--kinpaku);
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 2px;
+}
+
+/* Slide Content Area — Strictly Bounded Inside 1280x720 Stage */
+.slide-content {
+  position: relative;
+  z-index: 10;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 8px 52px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: slideFadeIn 0.34s var(--ease-editorial);
+}
+
+@keyframes slideFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.996);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.slide-header {
+  position: relative;
+  flex-shrink: 0;
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+}
+
+.slide-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--indigo) 0%,
+    var(--indigo) 44px,
+    var(--kinpaku-hairline) 44px,
+    var(--kinpaku-hairline) 86px,
+    rgba(123, 40, 36, 0.12) 86px,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.slide-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--sumi-muted);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.slide-kicker::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--indigo) 0%, var(--indigo) 68%, var(--kinpaku) 68%, var(--kinpaku) 100%);
+  display: inline-block;
+}
+
+.slide-title {
+  font-size: 37px;
+  font-weight: 900;
+  color: var(--indigo);
+  line-height: 1.12;
+  letter-spacing: -0.018em;
+}
+
+.slide-subtitle-jp {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--sumi-muted);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+}
+
+/* Bottom Footer Bar inside Stage with Subtle Seigaiha Strip */
+.slide-footer {
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 52px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sumi-muted);
+  isolation: isolate;
+}
+
+/* Subtle Seigaiha (ocean waves) ornamental footer strip */
+.slide-footer::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  top: 0;
+  bottom: 11px;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--wagara-seigaiha-svg);
+  background-size: 52px 26px;
+  background-position: bottom center;
+  background-repeat: repeat-x;
+  opacity: 0.06;
+}
+
+.slide-footer::after {
+  content: '';
+  position: absolute;
+  left: 52px;
+  right: 52px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(184, 149, 82, 0.38) 0%,
+    rgba(123, 40, 36, 0.16) 50%,
+    rgba(184, 149, 82, 0.38) 100%
+  );
+  pointer-events: none;
+}
+
+.progress-track {
+  flex: 1;
+  max-width: 420px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(123, 40, 36, 0.14);
+  overflow: hidden;
+  margin: 0 20px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--indigo) 0%, var(--indigo-mid) 82%, var(--kinpaku) 100%);
+  transition: width 0.38s var(--ease-editorial);
+}
+
+.slide-counter {
+  font-weight: 800;
+  color: var(--indigo);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* Floating Host Controls */
+.host-hud {
+  position: fixed;
+  bottom: 16px;
+  right: 18px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(92, 29, 26, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(184, 149, 82, 0.35);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  opacity: 0.38;
+  transition: opacity 0.25s var(--ease-editorial), border-color 0.25s ease;
+}
+
+.host-hud:hover,
+.host-hud:focus-within {
+  opacity: 1;
+  border-color: rgba(184, 149, 82, 0.65);
+}
+
+.hud-btn {
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.12);
+  color: #F5F4F2;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease-editorial), color 0.18s var(--ease-editorial), border-color 0.18s ease, transform 0.14s ease;
+}
+
+.hud-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(184, 149, 82, 0.55);
+}
+
+.hud-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.hud-btn:focus-visible {
+  outline: 2px solid var(--kinpaku);
+  outline-offset: 2px;
+}
+
+.hud-btn.active {
+  background: #FFFFFF;
+  color: var(--indigo);
+  border-color: var(--kinpaku);
+}
+
+.hud-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6EE7B7;
+  margin-left: 4px;
+  box-shadow: 0 0 0 2px rgba(110, 231, 183, 0.24);
+}
+
+/* QR Code Floating Card */
+.qr-popover {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 70;
+  width: 224px;
+  padding: 16px;
+  border-radius: 6px;
+  background: #FFFFFF;
+  border: 2px solid var(--indigo);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.32), inset 0 0 0 1px rgba(184, 149, 82, 0.35);
+  text-align: center;
+  color: var(--sumi);
+}
+
+.qr-popover.hidden { display: none; }
+
+.qr-popover-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--indigo);
+  margin-bottom: 10px;
+}
+
+.qr-box {
+  display: flex;
+  justify-content: center;
+  padding: 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-washi);
+  border-radius: 3px;
+}
+
+.qr-id-badge {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--indigo);
+}
+
+.qr-sub {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--sumi-muted);
+  word-break: break-all;
+}
+
+/* Overview Grid Modal */
+.overview-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(29, 26, 26, 0.92);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  padding: 32px 48px;
+  overflow-y: auto;
+}
+
+.overview-modal.hidden { display: none; }
+
+.overview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #F5F4F2;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(184, 149, 82, 0.32);
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 1160px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.overview-item {
+  background: var(--washi);
+  border: 1.5px solid rgba(123, 40, 36, 0.16);
+  border-radius: 4px;
+  padding: 18px;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-editorial), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  text-align: left;
+}
+
+.overview-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--indigo);
+  background: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
+}
+
+.overview-item:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.overview-item:focus-visible {
+  outline: 2px solid var(--kinpaku);
+  outline-offset: 2px;
+}
+
+.overview-item.active {
+  border-color: var(--indigo);
+  background: #FFFFFF;
+  box-shadow: inset 0 3px 0 var(--indigo), 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.overview-num {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--indigo);
+  margin-bottom: 4px;
+  letter-spacing: 0.06em;
+}
+
+.overview-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--sumi);
+  line-height: 1.35;
+}
+
+/* Reaction Burst */
+.reaction-burst {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  pointer-events: none;
+  font-size: 32px;
+  font-weight: 900;
+  color: #FFFFFF;
+  background: var(--indigo);
+  padding: 10px 26px;
+  border-radius: 4px;
+  border: 1px solid rgba(184, 149, 82, 0.55);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+}
+
+.reaction-burst.show {
+  animation: burstPop 1.7s var(--ease-editorial) forwards;
+}
+
+@keyframes burstPop {
+  0% { opacity: 0; transform: translate(-50%, 20px) scale(0.85); }
+  18% { opacity: 1; transform: translate(-50%, 0) scale(1.06); }
+  80% { opacity: 1; transform: translate(-50%, -18px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -36px) scale(0.95); }
+}
+
+/* ==========================================================================
+   SLIDE LAYOUT COMPONENTS (Red & White Bold Japan Editorial Style)
+   ========================================================================== */
+
+/* Title Slide (Slide 1) — Giant Display Headline + Seigaiha Cover Accent */
+.bold-cover {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px 0 4px;
+}
+
+/* Subtle Seigaiha ocean wave ornamental band framing the cover */
+.bold-cover::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 132px;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--wagara-seigaiha-svg);
+  background-size: 62px 31px;
+  background-position: bottom center;
+  background-repeat: repeat;
+  opacity: 0.065;
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 0) 100%);
+}
+
+.bold-cover-top {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--sumi);
+  font-weight: 500;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(184, 149, 82, 0.34);
+}
+
+.bold-cover-center {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.bold-cover-word {
+  font-size: 164px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+  color: var(--indigo);
+  text-align: center;
+  user-select: none;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.48);
+}
+
+.bold-cover-art {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.bold-cover-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--indigo);
+  line-height: 1.45;
+  padding-top: 8px;
+  border-top: 1px solid rgba(184, 149, 82, 0.36);
+  z-index: 5;
+}
+
+/* Standard Cards & Grids — Crisp Framed Editorial Blocks */
+.grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.washi-card {
+  background: var(--washi-card);
+  border: 1px solid var(--border-washi);
+  border-radius: 4px;
+  padding: 20px 22px;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: inset 0 0 0 1px rgba(184, 149, 82, 0.14), var(--shadow-soft);
+  transition: border-color 0.22s var(--ease-editorial), box-shadow 0.22s var(--ease-editorial);
+}
+
+/* Subtle muted-gold corner bracket details on cards */
+.washi-card::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--kinpaku-hairline), var(--kinpaku-hairline)) top left / 12px 1px no-repeat,
+    linear-gradient(var(--kinpaku-hairline), var(--kinpaku-hairline)) top left / 1px 12px no-repeat,
+    linear-gradient(var(--kinpaku-hairline), var(--kinpaku-hairline)) bottom right / 12px 1px no-repeat,
+    linear-gradient(var(--kinpaku-hairline), var(--kinpaku-hairline)) bottom right / 1px 12px no-repeat;
+}
+
+/* Subtle Shippou (overlapping circles) watermark in card bottom-right corner */
+.washi-card::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 132px;
+  height: 112px;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--wagara-shippou-svg);
+  background-size: 34px 34px;
+  background-position: bottom right;
+  opacity: 0.055;
+  -webkit-mask-image: radial-gradient(circle at 100% 100%, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 0) 76%);
+  mask-image: radial-gradient(circle at 100% 100%, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 0) 76%);
+}
+
+.washi-card.indigo-accent,
+.washi-card.akane-accent,
+.washi-card.hinoki-accent {
+  border-top: 4px solid var(--indigo);
+  box-shadow:
+    inset 0 1px 0 rgba(184, 149, 82, 0.55),
+    inset 0 0 0 1px rgba(184, 149, 82, 0.14),
+    var(--shadow-soft);
+}
+
+.washi-card.highlight-box {
+  background: var(--indigo);
+  color: #FFFFFF;
+  border-color: var(--indigo);
+  box-shadow:
+    inset 0 0 0 1px rgba(184, 149, 82, 0.42),
+    0 6px 20px rgba(92, 29, 26, 0.18);
+}
+
+.washi-card.highlight-box::before {
+  background:
+    linear-gradient(rgba(184, 149, 82, 0.65), rgba(184, 149, 82, 0.65)) top left / 14px 1px no-repeat,
+    linear-gradient(rgba(184, 149, 82, 0.65), rgba(184, 149, 82, 0.65)) top left / 1px 14px no-repeat,
+    linear-gradient(rgba(184, 149, 82, 0.65), rgba(184, 149, 82, 0.65)) bottom right / 14px 1px no-repeat,
+    linear-gradient(rgba(184, 149, 82, 0.65), rgba(184, 149, 82, 0.65)) bottom right / 1px 14px no-repeat;
+}
+
+.washi-card.highlight-box::after {
+  background-image: var(--wagara-shippou-light-svg);
+  opacity: 0.075;
+}
+
+.washi-card.highlight-box h3,
+.washi-card.highlight-box p,
+.washi-card.highlight-box li {
+  color: #FFFFFF;
+}
+
+.washi-card.highlight-box .bullet-list li::before {
+  color: var(--kinpaku);
+}
+
+.card-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 4px;
+  background: var(--indigo-soft);
+  border: 1px solid rgba(123, 40, 36, 0.14);
+  color: var(--indigo);
+  margin-bottom: 10px;
+}
+
+.washi-card h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--indigo);
+  margin-bottom: 8px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.washi-card p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--sumi);
+}
+
+.bullet-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.bullet-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--sumi);
+}
+
+.bullet-list li::before {
+  content: '■';
+  position: absolute;
+  left: 0;
+  top: 2px;
+  color: var(--indigo);
+  font-size: 8px;
+}
+
+/* Etymology Kanji Callout (Slide 2) */
+.kanji-callout {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 13px 18px;
+  background: var(--washi-card);
+  border: 1px solid var(--border-washi);
+  border-left: 4px solid var(--indigo);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(184, 149, 82, 0.14), var(--shadow-soft);
+}
+
+.kanji-callout::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 96px;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--wagara-shippou-svg);
+  background-size: 32px 32px;
+  opacity: 0.055;
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0) 100%);
+}
+
+.kanji-big {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--indigo);
+  line-height: 1;
+  padding-right: 16px;
+  border-right: 1.5px solid var(--kinpaku-hairline);
+}
+
+/* Pills */
+.step-number-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 2px;
+  background: var(--indigo);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+  border-bottom: 1.5px solid rgba(184, 149, 82, 0.55);
+}
+
+.step-number-pill.indigo {
+  background: var(--indigo);
+}
+
+.step-number-pill.muted {
+  background: var(--sumi-muted);
+}
+
+/* Pricing Table (Slide 5) — Crisp Editorial Readability */
+.musubi-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--washi-card);
+  border: 1px solid var(--border-washi);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.musubi-table th {
+  background: var(--indigo);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-align: left;
+  padding: 11px 15px;
+  border-bottom: 2px solid var(--kinpaku);
+}
+
+.musubi-table th + th {
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.musubi-table td {
+  padding: 10px 15px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--sumi);
+  border-top: 1px solid rgba(123, 40, 36, 0.12);
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.16s ease;
+}
+
+.musubi-table td:first-child {
+  font-weight: 700;
+}
+
+.musubi-table tbody tr:first-child td {
+  border-top: none;
+}
+
+.musubi-table tr:nth-child(even) td {
+  background: var(--washi-warm);
+}
+
+.musubi-table tbody tr:hover td {
+  background: rgba(184, 149, 82, 0.085);
+}
+
+.price-tag {
+  display: inline-block;
+  font-weight: 800;
+  color: var(--indigo);
+  background: var(--indigo-soft);
+  border: 1px solid rgba(123, 40, 36, 0.2);
+  padding: 2px 9px;
+  border-radius: 2px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.note-banner {
+  margin-top: 12px;
+  padding: 10px 15px;
+  border-radius: 4px;
+  background: var(--washi-card);
+  border-left: 4px solid var(--indigo);
+  border-top: 1px solid var(--border-washi);
+  border-right: 1px solid var(--border-washi);
+  border-bottom: 1px solid var(--border-washi);
+  box-shadow: inset 1px 0 0 rgba(184, 149, 82, 0.45), var(--shadow-soft);
+  font-size: 13.5px;
+  color: var(--sumi);
+  line-height: 1.48;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Inline SVG Icon Utility */
+.svg-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Booth Concept Photo Frame (Slide 2) — Clean Sharp Editorial Photo */
+.booth-photo-card {
+  background: var(--washi-card);
+  border: 1px solid var(--border-washi);
+  border-radius: 4px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(184, 149, 82, 0.16), var(--shadow-soft);
+}
+
+.booth-photo-frame {
+  width: 100%;
+  height: 262px;
+  overflow: hidden;
+  background: #DCDAD7;
+  border: 1px solid rgba(123, 40, 36, 0.14);
+  border-radius: 2px;
+}
+
+.booth-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+}
+
+.booth-photo-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--sumi-muted);
+  padding: 2px 2px 0;
+  border-top: 1px solid rgba(184, 149, 82, 0.25);
+}
+
+.booth-photo-caption strong {
+  color: var(--indigo);
+}
+
+/* Card Top Illustration Banner */
+.card-illus {
+  width: 100%;
+  height: 82px;
+  border-radius: 2px;
+  background-color: var(--washi-warm);
+  background-image: var(--wagara-asanoha-bg);
+  background-size: 42px 72.74px;
+  border: 1px solid var(--border-washi);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 11px;
+  overflow: hidden;
+}
+
+.washi-card.highlight-box .card-illus {
+  background-color: rgba(255, 255, 255, 0.12);
+  background-image: none;
+  border-color: rgba(184, 149, 82, 0.42);
+}
+
+/* Budget Split Layout (Slide 5) */
+.budget-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+  gap: 20px;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 0;
+}
+
+.diagram-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--washi-card);
+  border: 1px solid var(--border-washi);
+  border-radius: 4px;
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  box-shadow: inset 0 0 0 1px rgba(184, 149, 82, 0.15), var(--shadow-soft);
+}
+
+.diagram-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--wagara-shippou-svg);
+  background-size: 36px 36px;
+  opacity: 0.04;
+}
+
+.diagram-card-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--indigo);
+  text-align: center;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(184, 149, 82, 0.32);
+  width: 100%;
+}
+
+/* Flow Steps Visual Strip (Slide 4) */
+.flow-strip {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+.flow-step-chip {
+  background: var(--washi-card);
+  border: 1px solid var(--border-washi);
+  border-top: 2px solid var(--kinpaku-hairline);
+  border-radius: 4px;
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  min-width: 0;
+  box-shadow: var(--shadow-soft);
+}
+
+.flow-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 2px;
+  background: var(--indigo);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(184, 149, 82, 0.45);
+}
+
+/* Interactive Mini Pattern Preview on Slide 8 */
+.webapp-mockup {
+  position: relative;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid var(--border-washi);
+  border-radius: 4px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  box-shadow: inset 0 0 0 1px rgba(184, 149, 82, 0.16), var(--shadow-soft);
+}
+
+.swatch-row {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.swatch-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1.5px rgba(123, 40, 36, 0.35);
+  cursor: pointer;
+  transition: transform 0.16s var(--ease-editorial), box-shadow 0.16s var(--ease-editorial);
+}
+
+.swatch-btn:hover {
+  transform: scale(1.14);
+  box-shadow: 0 0 0 2px var(--kinpaku), 0 2px 6px rgba(92, 29, 26, 0.22);
+}
+
+.swatch-btn.active {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 2.5px var(--indigo), 0 3px 8px rgba(123, 40, 36, 0.24);
+}
+
+.swatch-btn:active {
+  transform: scale(1.06);
+}
+
+.swatch-btn:focus-visible {
+  outline: 2px solid var(--kinpaku);
+  outline-offset: 2px;
+}
+
+/* Interactive Budget Calculator (Slide 7) */
+.calc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 20px;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 0;
+}
+
+.calc-form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px dashed rgba(123, 40, 36, 0.18);
+}
+
+.calc-form-row:last-of-type { border-bottom: none; }
+
+.calc-form-row label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--sumi);
+  line-height: 1.35;
+}
+
+.calc-input {
+  width: 112px;
+  padding: 7px 10px;
+  border-radius: 4px;
+  border: 1.5px solid var(--border-washi);
+  background: var(--washi-warm);
+  color: var(--indigo);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  outline: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.calc-input:hover {
+  border-color: var(--border-washi-strong);
+  background: #FAF9F7;
+}
+
+.calc-input:focus {
+  border-color: var(--indigo);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(184, 149, 82, 0.28);
+}
+
+.calc-preset-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.calc-preset-btn {
+  padding: 5px 11px;
+  border-radius: 3px;
+  border: 1px solid var(--border-washi);
+  background: var(--washi-warm);
+  color: var(--indigo);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease-editorial), color 0.18s ease, border-color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
+}
+
+.calc-preset-btn:hover {
+  background: var(--indigo);
+  color: #FFFFFF;
+  border-color: var(--indigo);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(123, 40, 36, 0.18);
+}
+
+.calc-preset-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.calc-preset-btn.active {
+  background: var(--indigo);
+  color: #FFFFFF;
+  border-color: var(--kinpaku);
+}
+
+.calc-preset-btn:focus-visible {
+  outline: 2px solid var(--kinpaku);
+  outline-offset: 2px;
+}
+
+.calc-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  margin-top: 8px;
+}
+
+.calc-stat-box {
+  background: var(--washi-warm);
+  border: 1px solid var(--border-washi);
+  border-top: 2px solid var(--kinpaku-hairline);
+  border-radius: 4px;
+  padding: 11px 13px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.calc-stat-box:hover {
+  border-color: var(--border-washi-strong);
+  border-top-color: var(--kinpaku);
+  background: #FAF9F7;
+}
+
+.calc-stat-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--sumi-muted);
+  margin-bottom: 3px;
+}
+
+.calc-stat-val {
+  font-size: 20.5px;
+  font-weight: 900;
+  color: var(--indigo);
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-stat-sub {
+  font-size: 11.5px;
+  color: var(--sumi-muted);
+  margin-top: 2px;
+}
+
+.calc-net-box {
+  margin-top: 11px;
+  padding: 11px 15px;
+  border-radius: 4px;
+  background: var(--indigo);
+  color: #FFFFFF;
+  border: 1px solid rgba(184, 149, 82, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(184, 149, 82, 0.22), 0 4px 12px rgba(92, 29, 26, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.25s ease;
+}
+
+.calc-net-box.deficit {
+  background: #3F1B1A;
+}
+
+/* ==========================================================================
+   MOBILE CONTROLLER STYLES (control.html)
+   ========================================================================== */
+body.ctrl-body {
+  background-color: var(--washi);
+  background-image: var(--wagara-asanoha-bg);
+  background-size: 52px 90.06px;
+  color: var(--sumi);
+  min-height: 100vh;
+}
+
+.ctrl-app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 14px 14px 42px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ctrl-header {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  background: var(--indigo);
+  color: #FFFFFF;
+  border-radius: 6px;
+  border-bottom: 2px solid var(--kinpaku);
+  box-shadow: 0 6px 18px rgba(92, 29, 26, 0.22);
+}
+
+.ctrl-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--wagara-seigaiha-light-svg);
+  background-size: 52px 26px;
+  opacity: 0.075;
+}
+
+.ctrl-title { font-size: 16px; font-weight: 800; }
+.ctrl-sub { font-size: 11.5px; color: rgba(255, 255, 255, 0.82); }
+
+.ctrl-status {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+.ctrl-status.connected {
+  background: #10B981;
+  color: #06281E;
+}
+
+.ctrl-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-washi);
+  border-radius: 6px;
+  padding: 15px;
+  box-shadow: inset 0 0 0 1px rgba(184, 149, 82, 0.12), var(--shadow-soft);
+}
+
+.ctrl-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(184, 149, 82, 0.26);
+}
+
+.ctrl-card-head h2 {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--indigo);
+}
+
+.btn-small {
+  border: 1px solid var(--border-washi);
+  background: var(--washi-warm);
+  color: var(--indigo);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.btn-small:hover {
+  background: var(--indigo);
+  color: #FFFFFF;
+  border-color: var(--indigo);
+}
+
+.btn-small:active {
+  transform: scale(0.97);
+}
+
+.ctrl-nav-row {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 10px;
+}
+
+.btn-nav-big {
+  border: none;
+  border-radius: 6px;
+  padding: 16px 12px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+}
+
+.btn-nav-big:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.btn-nav-prev {
+  background: var(--washi-warm);
+  color: var(--indigo);
+  border: 1px solid var(--border-washi);
+}
+
+.btn-nav-prev:hover {
+  background: #FFFFFF;
+  border-color: var(--indigo);
+}
+
+.btn-nav-next {
+  background: var(--indigo);
+  color: #FFFFFF;
+  border-bottom: 2px solid var(--kinpaku);
+  box-shadow: 0 4px 12px rgba(123, 40, 36, 0.22);
+}
+
+.btn-nav-next:hover {
+  background: var(--indigo-mid);
+}
+
+.slide-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.slide-pill {
+  border: 1px solid var(--border-washi);
+  background: var(--washi-warm);
+  color: var(--sumi);
+  border-radius: 4px;
+  padding: 9px 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.slide-pill:hover {
+  border-color: var(--indigo);
+  background: #FFFFFF;
+}
+
+.slide-pill:active {
+  transform: scale(0.98);
+}
+
+.slide-pill.active {
+  background: var(--indigo);
+  color: #FFFFFF;
+  border-color: var(--indigo);
+  box-shadow: inset 0 -2px 0 var(--kinpaku);
+}
+
+.speaker-notes-box {
+  background: var(--washi-warm);
+  border-left: 4px solid var(--indigo);
+  border-top: 1px solid var(--border-washi);
+  border-right: 1px solid var(--border-washi);
+  border-bottom: 1px solid var(--border-washi);
+  border-radius: 4px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--sumi);
+}
+
+.host-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--border-washi);
+  background: var(--washi-warm);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+}
+
+.host-item:hover {
+  border-color: var(--indigo);
+  background: #FFFFFF;
+}
+
+.host-item.active {
+  border-color: var(--indigo);
+  background: var(--indigo-soft);
+  box-shadow: inset 3px 0 0 var(--kinpaku);
+}
+
+.reaction-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.btn-react {
+  border: 1px solid var(--border-washi);
+  background: var(--washi-warm);
+  color: var(--indigo);
+  border-radius: 4px;
+  padding: 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.btn-react:hover {
+  background: var(--indigo);
+  color: #FFFFFF;
+  border-color: var(--indigo);
+}
+
+.btn-react:active {
+  transform: scale(0.97);
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  .slide-content,
+  .reaction-burst.show {
+    animation: none;
+  }
+  .progress-fill,
+  .hanko-mark,
+  .washi-card,
+  .hud-btn,
+  .overview-item,
+  .swatch-btn,
+  .calc-input,
+  .calc-preset-btn,
+  .btn-small,
+  .btn-nav-big,
+  .slide-pill,
+  .host-item,
+  .btn-react {
+    transition: none;
+  }
+}

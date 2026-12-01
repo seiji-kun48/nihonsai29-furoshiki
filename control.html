@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>รีโมทคุมสไลด์ — ฝ่ายฟุโรชิกิ (Nihonsai 29)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+Thai:wght@400;600;700;800&family=Noto+Serif+JP:wght@600;800&display=swap"
+    rel="stylesheet" />
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Mobile Remote Wagara Editorial Refinements & Thumb-Friendly Touch Targets */
+    .ctrl-app {
+      padding: 14px 14px 48px;
+      gap: 14px;
+    }
+
+    .ctrl-header {
+      padding: 14px 16px;
+      border-bottom: 2.5px solid var(--gold-accent);
+    }
+
+    .ctrl-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15.5px;
+      line-height: 1.25;
+    }
+
+    .ctrl-header .hanko-mark {
+      width: 26px;
+      height: 26px;
+      font-size: 12px;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      color: var(--indigo);
+      border: 1.5px solid var(--gold-accent);
+      box-shadow: inset 0 0 0 1.5px rgba(123, 40, 36, 0.24), 0 1px 4px rgba(0, 0, 0, 0.18);
+    }
+
+    .ctrl-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid var(--border-washi);
+      border-top: 3px solid var(--indigo);
+      border-radius: 5px;
+      padding: 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .ctrl-card::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        linear-gradient(var(--gold-hairline), var(--gold-hairline)) top right / 10px 1px no-repeat,
+        linear-gradient(var(--gold-hairline), var(--gold-hairline)) top right / 1px 10px no-repeat;
+    }
+
+    .ctrl-slide-badge {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--indigo);
+      background: var(--washi-warm);
+      border: 1px solid var(--border-washi);
+      border-left: 2.5px solid var(--gold-accent);
+      border-radius: 3px;
+      padding: 4px 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ctrl-nav-row {
+      gap: 10px;
+    }
+
+    .btn-nav-big,
+    .btn-small,
+    .slide-pill,
+    .btn-react,
+    .host-item {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .btn-nav-big {
+      min-height: 60px;
+      padding: 16px 14px;
+      font-size: 16.5px;
+      letter-spacing: 0.01em;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-nav-prev {
+      background: #FFFFFF;
+      color: var(--indigo);
+      border: 1.5px solid var(--indigo);
+      box-shadow: 0 2px 6px rgba(92, 29, 26, 0.08);
+    }
+
+    .btn-nav-prev:active {
+      background: var(--indigo-soft);
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-nav-next {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border: 1.5px solid var(--indigo);
+      border-bottom: 3px solid var(--gold-accent);
+      box-shadow: 0 5px 14px rgba(123, 40, 36, 0.28);
+    }
+
+    .btn-nav-next:active {
+      background: var(--sumi);
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .ctrl-util-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .ctrl-util-row .btn-small {
+      min-height: 46px;
+      font-size: 13.5px;
+      font-weight: 800;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-bottom: 2px solid var(--gold-hairline);
+    }
+
+    .btn-small {
+      min-height: 36px;
+      padding: 6px 13px;
+    }
+
+    .btn-small:focus-visible,
+    .btn-nav-big:focus-visible,
+    .slide-pill:focus-visible,
+    .btn-react:focus-visible {
+      outline: 2px solid var(--gold-accent);
+      outline-offset: 2px;
+    }
+
+    .speaker-notes-box {
+      background-color: var(--washi-warm);
+      border: 1px solid var(--border-washi);
+      border-left: 4px solid var(--indigo);
+      box-shadow: inset 2px 0 0 rgba(184, 149, 82, 0.45);
+      padding: 15px 16px;
+      font-size: 15px;
+      line-height: 1.68;
+      color: #3D1412;
+    }
+
+    .speaker-notes-box strong {
+      color: var(--indigo);
+      font-size: 15.5px;
+    }
+
+    .slide-pills {
+      gap: 9px;
+    }
+
+    .slide-pill {
+      min-height: 48px;
+      padding: 10px 10px;
+      font-size: 12.5px;
+      line-height: 1.3;
+      background: #FFFFFF;
+      border: 1px solid var(--border-washi);
+      color: var(--sumi);
+      box-shadow: 0 1px 2px rgba(92, 29, 26, 0.04);
+    }
+
+    .slide-pill.active {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-color: var(--indigo);
+      box-shadow: inset 0 -3px 0 var(--gold-accent), 0 4px 10px rgba(123, 40, 36, 0.24);
+    }
+
+    .host-item {
+      min-height: 54px;
+      padding: 11px 13px;
+      background: var(--washi-warm);
+      border: 1px solid var(--border-washi);
+    }
+
+    .host-item.active {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+      border-left: 4px solid var(--gold-accent);
+    }
+
+    .btn-react {
+      min-height: 48px;
+      padding: 11px 10px;
+      font-size: 13.5px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-bottom: 2px solid var(--gold-hairline);
+    }
+
+    .btn-react:active {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-color: var(--indigo);
+    }
+
+    .ctrl-strip {
+      height: 6px;
+      border-top: 1px solid var(--gold-hairline);
+      border-bottom: 1px solid var(--border-washi);
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+
+<body class="ctrl-body pattern-asanoha">
+  <div class="ctrl-app">
+    <header class="ctrl-header">
+      <div>
+        <div class="ctrl-title"><span class="hanko-mark">結</span><span>รีโมทฝ่ายฟุโรชิกิ (Nihonsai 29)</span></div>
+        <div class="ctrl-sub" id="transportLabel">กำลังค้นหาหน้า Host...</div>
+      </div>
+      <div class="ctrl-status" id="connStatus">รอเชื่อมต่อ</div>
+    </header>
+
+    <!-- Host Discovery -->
+    <section class="ctrl-card">
+      <div class="ctrl-card-head">
+        <h2>โฮสที่เปิดอยู่ (Active Hosts)</h2>
+        <button type="button" class="btn-small" id="scanBtn">สแกนใหม่</button>
+      </div>
+      <div id="hostsList">
+        <div style="font-size: 13px; color: var(--sumi-muted);">กำลังค้นหาหน้า Host ที่เปิดอยู่...</div>
+      </div>
+    </section>
+
+    <!-- Main Slide Controls -->
+    <section class="ctrl-card">
+      <div class="ctrl-card-head">
+        <h2>ควบคุมสไลด์</h2>
+        <span class="ctrl-slide-badge" id="currentSlideBadge">สไลด์ 1 / 9</span>
+      </div>
+      <div class="ctrl-strip pattern-seigaiha" aria-hidden="true"></div>
+      <div class="ctrl-nav-row">
+        <button type="button" class="btn-nav-big btn-nav-prev" id="prevBtn">◀ ย้อนกลับ</button>
+        <button type="button" class="btn-nav-big btn-nav-next" id="nextBtn">▶ สไลด์ถัดไป</button>
+      </div>
+      <div class="ctrl-util-row">
+        <button type="button" class="btn-small" id="qrToggleBtn">สลับ QR บนจอ</button>
+        <button type="button" class="btn-small" id="fsToggleBtn">⛶ เต็มจอ Host</button>
+      </div>
+    </section>
+
+    <!-- Speaker Notes -->
+    <section class="ctrl-card">
+      <div class="ctrl-card-head">
+        <h2>โพยบทพูดประจำสไลด์นี้</h2>
+      </div>
+      <div class="speaker-notes-box pattern-asanoha" id="speakerNotesBox">
+        เลือกสไลด์หรือเชื่อมต่อ Host เพื่อดูโพยบทพูด...
+      </div>
+    </section>
+
+    <!-- Quick Jump Grid -->
+    <section class="ctrl-card">
+      <div class="ctrl-card-head">
+        <h2>ข้ามไปสไลด์ (1–9)</h2>
+      </div>
+      <div class="slide-pills" id="slidePills"></div>
+    </section>
+
+    <!-- Reactions -->
+    <section class="ctrl-card">
+      <div class="ctrl-card-head">
+        <h2>ส่งรีแอคชั่นขึ้นจอ</h2>
+      </div>
+      <div class="reaction-grid">
+        <button type="button" class="btn-react" data-react="ปรบมือ!">ปรบมือ!</button>
+        <button type="button" class="btn-react" data-react="สวยมาก!">สวยมาก!</button>
+        <button type="button" class="btn-react" data-react="ไอเดียดี!">ไอเดียดี!</button>
+        <button type="button" class="btn-react" data-react="ชอบ Kyo-Yuzen!">ชอบ Kyo-Yuzen!</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="slides-data.js"></script>
+  <script src="sync.js"></script>
+  <script>
+    (function () {
+      const slides = window.FUROSHIKI_SLIDES || [];
+      const hostsList = document.getElementById('hostsList');
+      const connStatus = document.getElementById('connStatus');
+      const transportLabel = document.getElementById('transportLabel');
+      const currentSlideBadge = document.getElementById('currentSlideBadge');
+      const speakerNotesBox = document.getElementById('speakerNotesBox');
+      const slidePills = document.getElementById('slidePills');
+
+      let activeSlideIdx = 0;
+      const urlHost = new URLSearchParams(window.location.search).get('host');
+
+      function renderSlideUI(idx) {
+        activeSlideIdx = Math.max(0, Math.min(idx, slides.length - 1));
+        const s = slides[activeSlideIdx];
+        currentSlideBadge.textContent = `สไลด์ ${activeSlideIdx + 1} / ${slides.length}`;
+        speakerNotesBox.innerHTML = s ? `<strong>${s.title}</strong><br/><br/>${s.speakerNotes}` : '';
+
+        slidePills.innerHTML = slides.map((item, i) => `
+          <button type="button" class="slide-pill ${i === activeSlideIdx ? 'active' : ''}" data-idx="${i}">
+            ${item.shortTitle}
+          </button>
+        `).join('');
+
+        slidePills.querySelectorAll('.slide-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = Number(btn.dataset.idx);
+            renderSlideUI(target);
+            sync.sendCommand('goto', { index: target });
+          });
+        });
+      }
+
+      const sync = new window.SlideControllerSync({
+        onTransportChange: (t) => {
+          const modes = [];
+          if (t.local) modes.push('LAN');
+          if (t.cloud) modes.push('Cloud');
+          transportLabel.textContent = modes.length ? `เชื่อมต่อผ่าน: ${modes.join(' + ')}` : 'โหมด Browser Tab';
+        },
+        onHostsList: (hosts) => {
+          if (!hosts.length) {
+            hostsList.innerHTML = '<div style="font-size:13px; color:var(--sumi-muted);">ยังไม่พบหน้า Host ที่เปิดอยู่ (ลองเปิด host.html แล้วกดสแกนใหม่)</div>';
+            return;
+          }
+          hostsList.innerHTML = hosts.map(h => `
+            <div class="host-item ${sync.activeHostId === h.hostId ? 'active' : ''}" data-id="${h.hostId}">
+              <div>
+                <div style="font-weight:800; font-size:14px; color:var(--indigo);">${h.name || h.hostId}</div>
+                <div style="font-size:11.5px; color:var(--sumi-muted);">ID: ${h.hostId} • สไลด์ ${(h.slideIndex || 0) + 1}/${h.totalSlides || 9} (${h.source || 'lan'})</div>
+              </div>
+              <span class="btn-small">${sync.activeHostId === h.hostId ? 'เชื่อมต่อแล้ว' : 'เชื่อมต่อ'}</span>
+            </div>
+          `).join('');
+
+          hostsList.querySelectorAll('.host-item').forEach(el => {
+            el.addEventListener('click', () => connectHost(el.dataset.id));
+          });
+
+          if (!sync.activeHostId) {
+            const preferred = urlHost && hosts.find(h => h.hostId === urlHost);
+            connectHost(preferred ? preferred.hostId : hosts[0].hostId);
+          }
+        },
+        onStateUpdate: (state) => {
+          if (typeof state.slideIndex === 'number') {
+            renderSlideUI(state.slideIndex);
+          }
+        }
+      });
+
+      function connectHost(hostId) {
+        sync.connectToHost(hostId);
+        connStatus.textContent = `● ${hostId}`;
+        connStatus.classList.add('connected');
+      }
+
+      document.getElementById('scanBtn').addEventListener('click', () => sync.scanHosts());
+      document.getElementById('prevBtn').addEventListener('click', () => {
+        renderSlideUI(activeSlideIdx - 1);
+        sync.sendCommand('prev');
+      });
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        renderSlideUI(activeSlideIdx + 1);
+        sync.sendCommand('next');
+      });
+      document.getElementById('qrToggleBtn').addEventListener('click', () => sync.sendCommand('toggle_qr'));
+      document.getElementById('fsToggleBtn').addEventListener('click', () => sync.sendCommand('fullscreen'));
+
+      document.querySelectorAll('.btn-react').forEach(btn => {
+        btn.addEventListener('click', () => sync.sendCommand('reaction', { text: btn.dataset.react }));
+      });
+
+      renderSlideUI(0);
+      sync.start();
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ฝ่ายฟุโรชิกิ (Furoshiki × Kyo-Yuzen) — Host Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+Thai:wght@400;600;700;800&family=Noto+Serif+JP:wght@600;800&display=swap"
+    rel="stylesheet" />
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="host-body">
+  <div class="stage-viewport">
+    <main class="slide-stage" id="slideStage">
+      <!-- Top Header -->
+      <header class="slide-topbar">
+        <div class="brand-chip">
+          <span class="hanko-mark">結</span>
+          <span>FUROSHIKI × KYO-YUZEN • NIHONSAI CMRU 29</span>
+        </div>
+        <div class="slide-section-tag" id="sectionTag">Title</div>
+      </header>
+
+      <!-- Dynamic Slide Body -->
+      <section class="slide-content" id="slideContent"></section>
+
+      <!-- Bottom Progress Footer -->
+      <footer class="slide-footer">
+        <span>ฝ่ายฟุโรชิกิ (Furoshiki) — งานนิฮงไซ ครั้งที่ 29</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 11.11%;"></div>
+        </div>
+        <span class="slide-counter" id="slideCounter">1 / 9</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Floating Host Controls -->
+  <div class="host-hud" id="hostHud">
+    <span class="hud-status-dot" title="Host Ready"></span>
+    <button class="hud-btn" id="prevBtn" title="สไลด์ก่อนหน้า (←)">◀</button>
+    <button class="hud-btn" id="nextBtn" title="สไลด์ถัดไป (→ / Space)">▶</button>
+    <button class="hud-btn" id="overviewBtn" title="ดูภาพรวมทุกสไลด์ (G)">⊞ ภาพรวม</button>
+    <button class="hud-btn" id="qrBtn" title="แสดง/ซ่อน QR เชื่อมต่อมือถือ (Q)">QR</button>
+    <button class="hud-btn" id="fsBtn" title="เต็มจอ (F)">⛶</button>
+  </div>
+
+  <!-- QR Code Connect Card -->
+  <aside class="qr-popover hidden" id="qrPopover">
+    <div class="qr-popover-title">สแกนเพื่อคุมสไลด์จากมือถือ</div>
+    <div class="qr-box" id="qrBox"></div>
+    <div class="qr-id-badge" id="qrHostId">ID: --</div>
+    <div class="qr-sub" id="qrUrlText">เปิด control.html แล้วเลือกโฮส</div>
+  </aside>
+
+  <!-- Slide Overview Modal -->
+  <div class="overview-modal hidden" id="overviewModal">
+    <div class="overview-head">
+      <div>
+        <h2 style="font-size: 22px; font-weight: 800;">ภาพรวมสไลด์ทั้งหมด (9 สไลด์)</h2>
+        <p style="font-size: 13px; opacity: 0.78;">คลิกที่สไลด์เพื่อข้ามไปยังหน้านั้น หรือกด Esc / G เพื่อปิด</p>
+      </div>
+      <button class="hud-btn" id="closeOverviewBtn" style="font-size: 15px; padding: 8px 16px;">✕ ปิด</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <!-- Reaction Burst -->
+  <div class="reaction-burst" id="reactionBurst"></div>
+
+  <script src="slides-data.js"></script>
+  <script src="sync.js"></script>
+  <script>
+    (function () {
+      const slides = window.FUROSHIKI_SLIDES || [];
+      let currentIndex = 0;
+      let showQr = false;
+      let sync = null;
+
+      const slideStage = document.getElementById('slideStage');
+      const slideContent = document.getElementById('slideContent');
+      const sectionTag = document.getElementById('sectionTag');
+      const progressFill = document.getElementById('progressFill');
+      const slideCounter = document.getElementById('slideCounter');
+      const qrPopover = document.getElementById('qrPopover');
+      const qrBtn = document.getElementById('qrBtn');
+      const overviewModal = document.getElementById('overviewModal');
+      const overviewGrid = document.getElementById('overviewGrid');
+      const reactionBurst = document.getElementById('reactionBurst');
+
+      function fitStage() {
+        const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+        slideStage.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener('resize', fitStage);
+      fitStage();
+
+      window.setMiniSwatch = function (color, btn) {
+        const bg = document.getElementById('miniFuroBg');
+        if (bg) bg.setAttribute('fill', color);
+        document.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+      };
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const MINI_PATTERNS = {
+        seigaiha: {
+          id: 'miniPat-seigaiha',
+          width: 30,
+          height: 15,
+          viewBox: '0 0 60 30',
+          markup: '<path d="M3.87 0.25A30 30 0 0 1 56.13 0.25M10.97 2.08A23 23 0 0 1 49.03 2.08M17.19 5.41A16 16 0 0 1 42.81 5.41M22.45 10.1A9 9 0 0 1 37.55 10.1M-26.13 15.25A30 30 0 0 1 26.13 15.25M-19.03 17.08A23 23 0 0 1 19.03 17.08M-12.81 20.41A16 16 0 0 1 12.81 20.41M-7.55 25.1A9 9 0 0 1 7.55 25.1M33.87 15.25A30 30 0 0 1 86.13 15.25M40.97 17.08A23 23 0 0 1 79.03 17.08M47.19 20.41A16 16 0 0 1 72.81 20.41M52.45 25.1A9 9 0 0 1 67.55 25.1M3.87 30.25A30 30 0 0 1 56.13 30.25M10.97 32.08A23 23 0 0 1 49.03 32.08M17.19 35.41A16 16 0 0 1 42.81 35.41M22.45 40.1A9 9 0 0 1 37.55 40.1" fill="none" stroke="#F5E6C8" stroke-width="1.35" stroke-opacity="0.28"/>'
+        },
+        asanoha: {
+          id: 'miniPat-asanoha',
+          width: 26,
+          height: 45,
+          viewBox: '0 0 60 104',
+          markup: '<path d="M0 0H60M0 52H60M0 104H60M0 0L60 104M60 0L0 104M0 0L30 17.33L60 0M30 17.33V52M0 0V34.67L30 52L60 34.67V0M0 104V69.33L30 52L60 69.33V104M0 104L30 86.67L60 104M30 86.67V52" fill="none" stroke="#F5E6C8" stroke-width="1.15" stroke-opacity="0.24"/>'
+        },
+        shippou: {
+          id: 'miniPat-shippou',
+          width: 24,
+          height: 24,
+          viewBox: '0 0 40 40',
+          markup: '<g fill="none" stroke="#F5E6C8" stroke-width="1.25" stroke-opacity="0.26"><circle cx="20" cy="20" r="20"/><circle cx="0" cy="0" r="20"/><circle cx="40" cy="0" r="20"/><circle cx="0" cy="40" r="20"/><circle cx="40" cy="40" r="20"/></g>'
+        }
+      };
+
+      function ensureMiniPatternOverlay(svg, bg) {
+        let defs = svg.querySelector('#miniFuroPatternDefs');
+        if (!defs) {
+          defs = document.createElementNS(SVG_NS, 'defs');
+          defs.id = 'miniFuroPatternDefs';
+          Object.values(MINI_PATTERNS).forEach((spec) => {
+            const pat = document.createElementNS(SVG_NS, 'pattern');
+            pat.setAttribute('id', spec.id);
+            pat.setAttribute('width', String(spec.width));
+            pat.setAttribute('height', String(spec.height));
+            pat.setAttribute('viewBox', spec.viewBox);
+            pat.setAttribute('patternUnits', 'userSpaceOnUse');
+            pat.innerHTML = spec.markup;
+            defs.appendChild(pat);
+          });
+          svg.insertBefore(defs, svg.firstChild);
+        }
+
+        let overlay = svg.querySelector('#miniFuroPattern');
+        if (!overlay) {
+          overlay = document.createElementNS(SVG_NS, 'rect');
+          overlay.id = 'miniFuroPattern';
+          overlay.setAttribute('width', bg.getAttribute('width') || '220');
+          overlay.setAttribute('height', bg.getAttribute('height') || '220');
+          overlay.setAttribute('fill', 'none');
+          overlay.setAttribute('pointer-events', 'none');
+          bg.insertAdjacentElement('afterend', overlay);
+        }
+        return overlay;
+      }
+
+      window.setMiniPattern = function (pattern, btn) {
+        const key = MINI_PATTERNS[pattern] ? pattern : 'none';
+        const bg = document.getElementById('miniFuroBg');
+        if (bg) {
+          const svg = bg.closest('svg');
+          if (svg) {
+            const overlay = ensureMiniPatternOverlay(svg, bg);
+            overlay.setAttribute('fill', key === 'none' ? 'none' : `url(#${MINI_PATTERNS[key].id})`);
+          }
+          bg.dataset.pattern = key;
+        }
+        document.querySelectorAll('.pattern-toggle-btn').forEach((b) => {
+          const isActive = btn ? b === btn : b.dataset.pattern === key;
+          b.classList.toggle('active', isActive);
+        });
+      };
+
+      window.setBudgetQty = function (qty) {
+        const el = document.getElementById('calcQty');
+        if (el) {
+          el.value = qty;
+          window.recalcBudget();
+        }
+      };
+
+      window.recalcBudget = function () {
+        const qtyEl = document.getElementById('calcQty');
+        if (!qtyEl) return;
+        const qty = Math.max(1, Number(qtyEl.value) || 0);
+        const clothPrice = Math.max(0, Number(document.getElementById('calcClothPrice').value) || 0);
+        const supplyCost = Math.max(0, Number(document.getElementById('calcSupplyCost').value) || 0);
+        const fee = Math.max(0, Number(document.getElementById('calcFee').value) || 0);
+
+        const meters = Math.ceil(qty / 4);
+        const clothCost = meters * clothPrice;
+        const totalCost = clothCost + supplyCost;
+        const unitCost = totalCost / qty;
+        const revenue = qty * fee;
+        const net = revenue - totalCost;
+        const breakEven = fee > 0 ? Math.ceil(totalCost / fee) : '∞';
+
+        const fmt = (n) => Math.round(n).toLocaleString('th-TH');
+        document.getElementById('resMeters').textContent = `${fmt(meters)} เมตร`;
+        document.getElementById('resClothCost').textContent = `ค่าผ้า ${fmt(clothCost)} บาท`;
+        document.getElementById('resTotalCost').textContent = `${fmt(totalCost)} บ.`;
+        document.getElementById('resUnitCost').textContent = `เฉลี่ย ~${unitCost.toFixed(1)} บ./ผืน`;
+        document.getElementById('resRevenue').textContent = `${fmt(revenue)} บ.`;
+        document.getElementById('resBreakEven').textContent = fee > 0 ? `จุดคุ้มทุน ~${breakEven} ผืน` : 'ยังไม่เก็บค่าเข้าร่วม';
+
+        const netBox = document.getElementById('resNetBox');
+        const netVal = document.getElementById('resNetVal');
+        const netStatus = document.getElementById('resNetStatus');
+        if (net >= 0) {
+          netBox.classList.remove('deficit');
+          netVal.textContent = `+${fmt(net)} บ.`;
+          netStatus.textContent = 'งบสมดุล / มีส่วนต่างช่วยซุ้ม';
+        } else {
+          netBox.classList.add('deficit');
+          netVal.textContent = `${fmt(net)} บ.`;
+          netStatus.textContent = 'ฝ่ายต้องสนับสนุนงบส่วนต่าง';
+        }
+      };
+
+      function renderSlide(idx) {
+        if (!slides.length) return;
+        currentIndex = Math.max(0, Math.min(idx, slides.length - 1));
+        const s = slides[currentIndex];
+
+        sectionTag.textContent = s.section || '';
+        slideContent.innerHTML = s.render();
+        // Re-trigger subtle animation
+        slideContent.style.animation = 'none';
+        void slideContent.offsetWidth;
+        slideContent.style.animation = '';
+
+        const pct = ((currentIndex + 1) / slides.length) * 100;
+        progressFill.style.width = `${pct}%`;
+        slideCounter.textContent = `${currentIndex + 1} / ${slides.length}`;
+
+        renderOverview();
+        window.recalcBudget();
+
+        if (sync) {
+          sync.updateState({
+            slideIndex: currentIndex,
+            totalSlides: slides.length,
+            slideTitle: s.shortTitle || s.title,
+            showQr
+          });
+        }
+      }
+
+      function renderOverview() {
+        overviewGrid.innerHTML = slides.map((s, i) => `
+          <button type="button" class="overview-item ${i === currentIndex ? 'active' : ''}" data-idx="${i}">
+            <div class="overview-num">SLIDE ${i + 1} • ${s.section}</div>
+            <div class="overview-title">${s.title}</div>
+          </button>
+        `).join('');
+
+        overviewGrid.querySelectorAll('.overview-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            renderSlide(Number(btn.dataset.idx));
+            overviewModal.classList.add('hidden');
+          });
+        });
+      }
+
+      function toggleQr(force) {
+        showQr = typeof force === 'boolean' ? force : !showQr;
+        qrPopover.classList.toggle('hidden', !showQr);
+        qrBtn.classList.toggle('active', showQr);
+        if (sync) sync.updateState({ showQr });
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      function showReaction(text) {
+        reactionBurst.textContent = text;
+        reactionBurst.classList.remove('show');
+        void reactionBurst.offsetWidth;
+        reactionBurst.classList.add('show');
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => renderSlide(currentIndex - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => renderSlide(currentIndex + 1));
+      document.getElementById('overviewBtn').addEventListener('click', () => overviewModal.classList.toggle('hidden'));
+      document.getElementById('closeOverviewBtn').addEventListener('click', () => overviewModal.classList.add('hidden'));
+      qrBtn.addEventListener('click', () => toggleQr());
+      document.getElementById('fsBtn').addEventListener('click', toggleFullscreen);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          renderSlide(currentIndex + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          renderSlide(currentIndex - 1);
+        } else if (e.key === 'Home') {
+          renderSlide(0);
+        } else if (e.key === 'End') {
+          renderSlide(slides.length - 1);
+        } else if (e.key.toLowerCase() === 'g') {
+          overviewModal.classList.toggle('hidden');
+        } else if (e.key.toLowerCase() === 'q') {
+          toggleQr();
+        } else if (e.key.toLowerCase() === 'f') {
+          toggleFullscreen();
+        } else if (e.key === 'Escape') {
+          overviewModal.classList.add('hidden');
+        }
+      });
+
+      // Init Sync Engine
+      if (window.SlideHostSync) {
+        sync = new window.SlideHostSync({
+          totalSlides: slides.length,
+          onCommand: (cmd) => {
+            if (!cmd || !cmd.type) return;
+            if (cmd.type === 'next') renderSlide(currentIndex + 1);
+            else if (cmd.type === 'prev') renderSlide(currentIndex - 1);
+            else if (cmd.type === 'goto') renderSlide(Number(cmd.payload?.index ?? 0));
+            else if (cmd.type === 'toggle_qr') toggleQr();
+            else if (cmd.type === 'fullscreen') toggleFullscreen();
+            else if (cmd.type === 'reaction') showReaction(cmd.payload?.text || 'ปรบมือ!');
+          }
+        });
+
+        sync.start().then((controlUrl) => {
+          document.getElementById('qrHostId').textContent = `ID: ${sync.hostId}`;
+          document.getElementById('qrUrlText').textContent = controlUrl;
+          const qrBox = document.getElementById('qrBox');
+          if (window.QRCode && qrBox) {
+            qrBox.innerHTML = '';
+            new window.QRCode(qrBox, {
+              text: controlUrl,
+              width: 156,
+              height: 156,
+              colorDark: '#1B2A4A',
+              colorLight: '#FFFFFF'
+            });
+          }
+          renderSlide(0);
+        });
+      } else {
+        renderSlide(0);
+      }
+    })();
+  </script>
+</body>
+
+</html>
