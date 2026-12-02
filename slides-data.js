@@ -21,14 +21,14 @@ window.FUROSHIKI_SLIDES = [
     shortTitle: '1. หน้าปก',
     kicker: 'NIHONSAI CMRU ครั้งที่ 29 • แผนงานฝ่ายฟุโรชิกิ',
     title: 'ฝ่ายฟุโรชิกิ (Furoshiki × Kyo-Yuzen)',
-    jpSubtitle: '風呂敷 × 京友禅 — แผนการดำเนินงานและแนวคิดการจัดซุ้ม',
+    jpSubtitle: '風呂敷 × 京友禅 | แผนจัดซุ้มและกิจกรรม',
     speakerNotes:
-      'สวัสดีครับ/ค่ะ วันนี้ฝ่ายฟุโรชิกิขอนำเสนอแนวคิดการจัดซุ้มสำหรับงาน Nihonsai CMRU ครั้งที่ 29 โดยปีนี้เราผสมผสานเสน่ห์ผ้าห่อฟุโรชิกิเข้ากับศิลปะการเพนต์ผ้า Kyo-Yuzen และลวดลายไทย–ญี่ปุ่นครับ/ค่ะ',
+      'สวัสดีทุกคนครับ เดี๋ยวฝ่ายฟุโรชิกิขอเล่าแผนจัดซุ้มงานนิฮงไซ ครั้งที่ 29 ให้ฟังกันนะครับ ปีนี้เราอยากเพิ่มลูกเล่นจากเดิมที่สอนห่อผ้าอย่างเดียว โดยเอาการเพนต์ผ้าสไตล์เคียว-ยูเซ็นกับลายไทย-ญี่ปุ่นเข้ามาคู่กันครับ',
     render: () => `
       <div class="bold-cover">
         <div class="bold-cover-top">
-          แผนการดำเนินงานและแนวคิดการจัดซุ้ม <strong>ฝ่ายฟุโรชิกิ (Furoshiki × Kyo-Yuzen)</strong> สำหรับงาน Nihonsai CMRU ครั้งที่ 29
-          ผสานรากเหง้าจากโรงอาบน้ำญี่ปุ่น (Sento) สู่เวิร์กชอปเพนต์ผ้าและห่อผ้าลวดลายไทย–ญี่ปุ่น พร้อมระบบจำลองงบประมาณ
+          แผนจัดซุ้ม <strong>ฝ่ายฟุโรชิกิ (Furoshiki × Kyo-Yuzen)</strong> งาน Nihonsai CMRU ครั้งที่ 29
+          ใช้ธีมโรงอาบน้ำญี่ปุ่น (Sento) คู่กับเวิร์กชอปเพนต์ผ้าลายไทย-ญี่ปุ่น สอนห่อผ้า และตารางคำนวณงบประมาณ
         </div>
 
         <div class="bold-cover-center">
@@ -66,12 +66,12 @@ window.FUROSHIKI_SLIDES = [
 
         <div class="bold-cover-bottom">
           <div>
-            ธีมซุ้ม: โรงอาบน้ำ Sento × ผ้าไทย–ญี่ปุ่น<br/>
+            ธีมซุ้ม: โรงอาบน้ำ Sento × ผ้าไทย-ญี่ปุ่น<br/>
             กิจกรรม: เพนต์ผ้า Kyo-Yuzen + สอนห่อผ้า
           </div>
           <div style="text-align: right;">
-            นำเสนอโดย<br/>
-            ฝ่ายฟุโรชิกิ • Nihonsai CMRU ครั้งที่ 29
+            ฝ่ายฟุโรชิกิ<br/>
+            Nihonsai CMRU ครั้งที่ 29
           </div>
         </div>
       </div>
@@ -82,15 +82,15 @@ window.FUROSHIKI_SLIDES = [
     section: 'Concept & Booth Theme',
     shortTitle: '2. ที่มาและธีมซุ้ม',
     kicker: 'CONCEPT & BOOTH THEME',
-    title: 'จาก "โรงอาบน้ำ" สู่ธีมซุ้มฟุโรชิกิ',
-    jpSubtitle: '風呂敷の由来と銭湯テーマ — ที่มาของคำและความเชื่อมโยงทางวัฒนธรรม',
+    title: 'ทำไมซุ้มฟุโรชิกิถึงใช้ธีมโรงอาบน้ำ',
+    jpSubtitle: '風呂敷の由来と銭湯テーマ (ที่มาของชื่อและบรรยากาศซุ้ม)',
     speakerNotes:
-      'ที่มาของคำว่า ฟุโรชิกิ มาจากคำว่า 風呂 (Furo) ที่แปลว่า การอาบน้ำ เพราะในอดีตคนญี่ปุ่นใช้ผ้าผืนนี้ปูรองนั่งและห่อเสื้อผ้าเวลาไปโรงอาบน้ำสาธารณะ (Sento) เราจึงหยิบจุดนี้มาทำเป็นธีมซุ้มจำลองห้องเปลี่ยนเสื้อผ้าโรงอาบน้ำที่มีม่านโนเร็น ゆ และตกแต่งด้วยผ้าลายไทย–ญี่ปุ่นตามภาพตัวอย่างครับ/ค่ะ',
+      'เริ่มจากที่มาของชื่อฟุโรชิกิก่อนเลยครับ คำว่า ฟุโระ (風呂) แปลว่าอาบน้ำ ส่วน ชิกิ (敷) แปลว่าปูรอง เมื่อก่อนคนญี่ปุ่นใช้ผ้าผืนนี้ปูรองนั่งและห่อเสื้อผ้าเวลาไปโรงอาบน้ำสาธารณะครับ เราเลยหยิบจุดนี้มาทำเป็นธีมซุ้ม จำลองมุมห้องเปลี่ยนเสื้อผ้าแบบ Sento แขวนม่านโนเร็นตัว ゆ แล้วแต่งด้วยผ้าลายไทยกับญี่ปุ่นตามรูปทางขวาครับ',
     render: () => `
       <div class="slide-header" style="margin-bottom: 14px;">
         <div class="slide-kicker">CONCEPT & BOOTH THEME</div>
-        <h2 class="slide-title">จาก "โรงอาบน้ำ" สู่ธีมซุ้มฟุโรชิกิ</h2>
-        <div class="slide-subtitle-jp">風呂敷 (Furoshiki) × 銭湯 (Sento Locker Room)</div>
+        <h2 class="slide-title">ทำไมซุ้มฟุโรชิกิถึงใช้ธีมโรงอาบน้ำ</h2>
+        <div class="slide-subtitle-jp">風呂敷 (Furoshiki) × 銭湯 (ห้องเปลี่ยนเสื้อผ้าโรงอาบน้ำ)</div>
       </div>
 
       <div class="grid-2" style="align-items: stretch; gap: 20px;">
@@ -98,9 +98,9 @@ window.FUROSHIKI_SLIDES = [
           <div class="kanji-callout" style="margin-bottom: 0;">
             <div class="kanji-big">風呂敷</div>
             <div>
-              <div style="font-size: 15.5px; font-weight: 800; color: var(--indigo);">ที่มาของคำว่า "ฟุโรชิกิ"</div>
+              <div style="font-size: 15.5px; font-weight: 800; color: var(--indigo);">คำว่า "ฟุโรชิกิ" มาจากไหน</div>
               <div style="font-size: 14px; color: var(--sumi); line-height: 1.5; margin-top: 3px;">
-                <strong>風呂 (Furo)</strong> = "การอาบน้ำ" และ <strong>敷 (Shiki)</strong> = "ปู/รอง" เดิมใช้ห่อเสื้อผ้าและของใช้เมื่อไปโรงอาบน้ำสาธารณะ
+                風呂 (Furo) แปลว่าอาบน้ำ และ 敷 (Shiki) แปลว่าปูรอง เดิมคนญี่ปุ่นใช้ห่อเสื้อผ้าและของใช้เวลาไปโรงอาบน้ำสาธารณะ
               </div>
             </div>
           </div>
@@ -110,17 +110,17 @@ window.FUROSHIKI_SLIDES = [
               ${ICONS.noren} ธีมตกแต่งซุ้ม: โรงอาบน้ำญี่ปุ่น (Sento)
             </h3>
             <p style="font-size: 14.5px; line-height: 1.55;">
-              จำลองบรรยากาศห้องแต่งตัว Sento พร้อมม่านโนเร็นสัญลักษณ์ <strong>ゆ (Yu)</strong> ชั้นไม้และตะกร้าหวายวางผ้าตัวอย่าง เป็นมุมถ่ายภาพและเล่าประวัติฟุโรชิกิได้ทันที
+              จัดมุมซุ้มให้เหมือนห้องเปลี่ยนเสื้อผ้า Sento มีม่านโนเร็นตัว <strong>ゆ (Yu)</strong> ชั้นไม้ และตะกร้าหวายวางผ้าตัวอย่าง คนเดินผ่านแวะถ่ายรูปได้ แล้วเราก็เล่าที่มาของฟุโรชิกิต่อได้เลย
             </p>
           </div>
 
           <div class="washi-card akane-accent" style="padding: 18px 20px; flex: 1;">
             <h3 style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-              ${ICONS.cloth} การผสานลวดลายผ้าไทย–ญี่ปุ่น
+              ${ICONS.cloth} ลายผ้าไทยและญี่ปุ่นที่ใช้ในซุ้ม
             </h3>
             <ul class="bullet-list" style="gap: 6px;">
-              <li style="font-size: 14px;"><strong>ฝั่งญี่ปุ่น:</strong> ลายคลื่น Seigaiha, ลายใบกัญชง Asanoha, ดอกซากุระ</li>
-              <li style="font-size: 14px;"><strong>ฝั่งไทย:</strong> ลายประจำยาม, ลายกนก และโทนสีผ้าทอพื้นเมือง</li>
+              <li style="font-size: 14px;">ลายญี่ปุ่น: ลายคลื่น Seigaiha, ลายใบกัญชง Asanoha และดอกซากุระ</li>
+              <li style="font-size: 14px;">ลายไทย: ลายประจำยาม ลายกนก และโทนสีผ้าทอพื้นเมือง</li>
             </ul>
           </div>
         </div>
@@ -132,14 +132,14 @@ window.FUROSHIKI_SLIDES = [
               <img src="assets/booth-concept.jpg" alt="ภาพจำลองการจัดซุ้ม Furoshiki x Kyoyuzen" />
             </div>
             <div class="booth-photo-caption">
-              <strong>ภาพจำลองแนวคิดซุ้ม Furoshiki × Kyōyuzen</strong>
-              <span>โซนห่อผ้า (ซ้าย) • โซนเพนต์ผ้า (ขวา)</span>
+              <strong>ภาพจำลองซุ้ม Furoshiki × Kyōyuzen</strong>
+              <span>ซ้าย: โซนห่อผ้า • ขวา: โซนเพนต์ผ้า</span>
             </div>
           </div>
 
           <div class="note-banner pattern-shippou" style="margin-top: 0; padding: 10px 14px; font-size: 13.5px;">
             ${ICONS.bulb}
-            <span><strong>จุดเด่นของซุ้ม:</strong> ม่านโนเร็นและผ้าแขวนลายไทย–ญี่ปุ่นดึงดูดสายตาจากระยะไกล พร้อมโต๊ะเวิร์กชอป 2 ฝั่งชัดเจน</span>
+            <span>ม่านโนเร็นกับผ้าแขวนช่วยดึงสายตาจากระยะไกล ส่วนโต๊ะด้านในแบ่งฝั่งห่อผ้ากับฝั่งเพนต์ผ้าแยกกันชัดเจน</span>
           </div>
         </div>
       </div>
@@ -150,15 +150,15 @@ window.FUROSHIKI_SLIDES = [
     section: 'Why Kyo-Yuzen',
     shortTitle: '3. ที่มากิจกรรม',
     kicker: 'WHY PAINTING & KYO-YUZEN?',
-    title: 'ยกระดับกิจกรรม: จากการพับ สู่การสร้างลายผ้า',
-    jpSubtitle: '体験の進化 — เหตุผลที่เลือกการเพนต์ผ้าสไตล์เคียว-ยูเซ็น',
+    title: 'เหตุผลที่เพิ่มการเพนต์ผ้าเข้ามา',
+    jpSubtitle: 'ทำไมเราเลือกเพนต์ผ้าสไตล์เคียว-ยูเซ็น แทนการสอนพับอย่างเดียวหรือมัดย้อม',
     speakerNotes:
-      'ทำไมปีนี้ถึงเพิ่มการเพนต์ผ้า? เพราะเดิมทีการสอนพับอย่างเดียวจบไวมากและผู้ร่วมงานไม่มีของกลับบ้าน ส่วนการมัดย้อม (Shibori) ใช้อุปกรณ์เยอะและจัดการน้ำยากในซุ้ม เราจึงเลือกการเพนต์ผ้าที่ได้แรงบันดาลใจจาก Kyo-Yuzen ของเกียวโตมาเสริมครับ/ค่ะ',
+      'เหตุผลที่ปีนี้เราอยากเพิ่มเพนต์ผ้าเข้ามา เพราะจากปีก่อนๆ สอนพับอย่างเดียวแป๊บเดียวก็เสร็จครับ คนที่มาเล่นไม่ได้ของอะไรติดมือกลับบ้านเลย ตอนแรกคิดเรื่องมัดย้อม Shibori เหมือนกัน แต่พอดูอุปกรณ์แล้วทั้งถังย้อม ถุงมือ ราวตาก แถมจัดการน้ำในซุ้มลำบาก เราเลยเปลี่ยนมาใช้การเพนต์ผ้าที่ได้ไอเดียจากเคียว-ยูเซ็นของเกียวโตแทนครับ ตั้งโต๊ะเดียวจบ ไม่เลอะเทอะ แล้วคนทำก็เอาผ้ากลับบ้านได้เลย',
     render: () => `
       <div class="slide-header">
         <div class="slide-kicker">WHY PAINTING & KYO-YUZEN?</div>
-        <h2 class="slide-title">ยกระดับกิจกรรม: จากการพับ สู่การสร้างลายผ้า</h2>
-        <div class="slide-subtitle-jp">ทำไมต้อง "เพนต์ผ้าสไตล์เคียว-ยูเซ็น" แทนการพับเพียงอย่างเดียวหรือมัดย้อม</div>
+        <h2 class="slide-title">เหตุผลที่เพิ่มการเพนต์ผ้าเข้ามา</h2>
+        <div class="slide-subtitle-jp">ทำไมเราเลือกเพนต์ผ้าสไตล์เคียว-ยูเซ็น แทนการสอนพับอย่างเดียวหรือมัดย้อม</div>
       </div>
 
       <div class="grid-3">
@@ -177,9 +177,9 @@ window.FUROSHIKI_SLIDES = [
           <span class="step-number-pill muted">ปัญหาเดิม</span>
           <h3>สอนพับอย่างเดียวจบไว</h3>
           <ul class="bullet-list">
-            <li>การสอนพับผ้าฟุโรชิกิใช้เวลาสั้น เพียงไม่กี่นาทีก็เสร็จ</li>
-            <li>ผู้ร่วมงานได้เรียนรู้วิธีห่อ แต่<strong>ไม่มีของที่ระลึกติดมือกลับบ้าน</strong></li>
-            <li>ความน่าจดจำของซุ้มจึงมีข้อจำกัด</li>
+            <li>สอนพับผ้าฟุโรชิกิใช้เวลาไม่กี่นาทีก็จบ</li>
+            <li>คนร่วมงานได้ลองห่อ แต่ไม่มีของติดมือกลับบ้าน</li>
+            <li>กิจกรรมจบเร็ว คนเลยไม่ค่อยได้อยู่นาน</li>
           </ul>
         </div>
 
@@ -197,12 +197,12 @@ window.FUROSHIKI_SLIDES = [
               <path d="M192 20 L200 28 M200 20 L192 28" stroke="#9E332E" stroke-width="2"/>
             </svg>
           </div>
-          <span class="step-number-pill muted">ทางเลือกที่ตัดออก</span>
-          <h3>ทำไมไม่เลือกมัดย้อม (Shibori)?</h3>
+          <span class="step-number-pill muted">ตัดออก</span>
+          <h3>ทำไมไม่ทำมัดย้อม (Shibori)</h3>
           <ul class="bullet-list">
-            <li>ต้องใช้อุปกรณ์เยอะ (ถังย้อม, ถุงมือ, ราวตาก)</li>
-            <li>ต้องการพื้นที่กว้างขวางในการทำงาน</li>
-            <li><strong>จัดการน้ำย้อมและน้ำล้างได้ยาก</strong> ไม่เหมาะกับขนาดซุ้มในงาน</li>
+            <li>อุปกรณ์เยอะ ทั้งถังย้อม ถุงมือ และราวตากผ้า</li>
+            <li>ต้องใช้พื้นที่ทำงานกว้างกว่าขนาดซุ้มที่มี</li>
+            <li>จัดการน้ำย้อมกับน้ำล้างลำบาก เสี่ยงเลอะพื้นที่งาน</li>
           </ul>
         </div>
 
@@ -223,12 +223,12 @@ window.FUROSHIKI_SLIDES = [
               <circle cx="186" cy="50" r="5" fill="#D68984"/>
             </svg>
           </div>
-          <span class="step-number-pill">ทางออกที่ลงตัว</span>
+          <span class="step-number-pill">แนวทางที่เลือก</span>
           <h3>เพนต์ผ้าสไตล์ Kyo-Yuzen</h3>
           <ul class="bullet-list">
-            <li>ได้แรงบันดาลใจจาก <strong>เคียว-ยูเซ็น (京友禅)</strong> ศิลปะการย้อมและวาดลวดลายบนผ้ากิโมโนของเกียวโต</li>
-            <li>โต๊ะเดียวจบ สะอาด คุมพื้นที่ง่าย</li>
-            <li>ผู้ร่วมงานได้ลงมือสร้างสรรค์และนำผ้ากลับบ้านได้จริง</li>
+            <li>ได้ไอเดียจาก เคียว-ยูเซ็น (京友禅) งานเพนต์และย้อมลายผ้ากิโมโนของเกียวโต</li>
+            <li>ใช้แค่โต๊ะเดียว สะอาด เก็บงานง่าย คุมพื้นที่ได้</li>
+            <li>คนร่วมงานได้วาดลายเองและเอาผ้ากลับไปใช้จริง</li>
           </ul>
         </div>
       </div>
@@ -237,7 +237,7 @@ window.FUROSHIKI_SLIDES = [
 
       <div class="note-banner pattern-seigaiha" style="margin-top: 0;">
         ${ICONS.bulb}
-        <span><strong>สรุปแนวคิด:</strong> เปลี่ยนจาก "ซุ้มสาธิต" เป็น "ซุ้มเวิร์กชอปสร้างสรรค์" ที่ทั้งสนุก ใช้เวลาพอดี และได้ของที่ระลึกที่มีชิ้นเดียวในโลก</span>
+        <span>พอเพิ่มโซนเพนต์ผ้าเข้ามา ซุ้มจะมีกิจกรรมให้คนนั่งทำต่อได้พอดีเวลา และได้ผ้าฝีมือตัวเองติดมือกลับบ้านด้วย</span>
       </div>
     `
   },
@@ -246,15 +246,15 @@ window.FUROSHIKI_SLIDES = [
     section: 'Activity Flow',
     shortTitle: '4. รูปแบบกิจกรรม',
     kicker: 'ACTIVITY FLOW',
-    title: '2 กิจกรรมหลักภายในซุ้ม',
-    jpSubtitle: 'ブース内の2つのメイン体験 — ออกแบบลายด้วยตัวเอง แล้วทดลองห่อจริง',
+    title: '2 กิจกรรมหลักในซุ้ม',
+    jpSubtitle: 'เริ่มจากลงมือเพนต์ลายเอง แล้วเอาไปลองห่อผ้าจริงต่อได้เลย',
     speakerNotes:
-      'ภายในซุ้มจะแบ่งเป็น 2 กิจกรรมหลักต่อเนื่องกัน: ขั้นที่ 1 คือ Workshop เพนต์ผ้าขนาด 50x50 ซม. ลายไทย–ญี่ปุ่นด้วยสีเพนต์ผ้า ปากกา หรือสเตนซิล และขั้นที่ 2 คือสอนห่อผ้าฟุโรชิกิพื้นฐาน ซึ่งสามารถใช้ผ้าที่เพนต์เองหรือผ้าตัวอย่างมาลองห่อได้ทันทีครับ/ค่ะ',
+      'หน้างานเราจะแบ่งเป็น 2 โซนต่อเนื่องกันครับ โซนแรกคือเวิร์กชอปเพนต์ผ้าฝ้ายขนาด 50 คูณ 50 เซนติเมตร มีทั้งสีเพนต์ผ้า ปากกาตัดเส้น แล้วก็แผ่นสเตนซิลลายไทย-ญี่ปุ่นไว้ช่วย คนวาดรูปไม่เก่งก็ทำได้สบายครับ พอเสร็จแล้วก็มาต่อโซนสองคือสอนห่อผ้าพื้นฐาน พวกห่อกล่องเบนโตะ ขวดน้ำ หรือผูกเป็นกระเป๋า ใช้ผ้าที่เพนต์เองหรือผ้าตัวอย่างของซุ้มลองห่อได้เลย',
     render: () => `
       <div class="slide-header" style="margin-bottom: 16px;">
         <div class="slide-kicker">ACTIVITY FLOW</div>
-        <h2 class="slide-title">2 กิจกรรมหลักภายในซุ้ม</h2>
-        <div class="slide-subtitle-jp">เชื่อมโยงการสร้างสรรค์ลวดลายเข้ากับการใช้งานจริง</div>
+        <h2 class="slide-title">2 กิจกรรมหลักในซุ้ม</h2>
+        <div class="slide-subtitle-jp">เริ่มจากลงมือเพนต์ลายเอง แล้วเอาไปลองห่อผ้าจริงต่อได้เลย</div>
       </div>
 
       <div class="grid-2">
@@ -274,13 +274,13 @@ window.FUROSHIKI_SLIDES = [
             </svg>
           </div>
           <span class="step-number-pill">กิจกรรมที่ 1 • Workshop</span>
-          <h3>เพนต์ผ้าลายไทย–ญี่ปุ่น (สไตล์ Kyo-Yuzen)</h3>
+          <h3>เพนต์ผ้าลายไทย-ญี่ปุ่น (Kyo-Yuzen)</h3>
           <p style="margin-bottom: 10px; font-size: 14.5px;">
-            ผู้ร่วมงานออกแบบและลงสีบนผ้าฝ้ายขนาด <strong>50 × 50 ซม.</strong> ด้วยตนเอง เพื่อนำกลับไปเป็นของที่ระลึกสุดพิเศษ
+            ให้ผู้ร่วมงานลงสีบนผ้าฝ้ายขนาด <strong>50 × 50 ซม.</strong> ด้วยตัวเองแล้วนำกลับบ้าน
           </p>
           <ul class="bullet-list" style="gap: 7px;">
-            <li style="font-size: 14px;"><strong>อุปกรณ์:</strong> สีเพนต์ผ้า ปากกาเพนต์ผ้าสำหรับตัดเส้น และแผ่นสเตนซิลลวดลายไทย–ญี่ปุ่น</li>
-            <li style="font-size: 14px;"><strong>ความง่าย:</strong> มีลายไกด์และสเตนซิลให้เลือก แม้ไม่ถนัดวาดรูปก็ทำออกมาสวยได้</li>
+            <li style="font-size: 14px;">เตรียมสีเพนต์ผ้า ปากกาเพนต์ผ้าสำหรับตัดเส้น และแผ่นสเตนซิลลายไทย-ญี่ปุ่นไว้ให้ครบ</li>
+            <li style="font-size: 14px;">มีลายไกด์กับสเตนซิลช่วยวางแบบ คนที่ไม่ถนัดวาดรูปก็เพนต์ออกมาสวยได้</li>
           </ul>
         </div>
 
@@ -311,13 +311,13 @@ window.FUROSHIKI_SLIDES = [
             </svg>
           </div>
           <span class="step-number-pill indigo">กิจกรรมที่ 2 • Wrapping</span>
-          <h3>สอนการห่อผ้าฟุโรชิกิ (Furoshiki Wrapping)</h3>
+          <h3>สอนห่อผ้าฟุโรชิกิพื้นฐาน</h3>
           <p style="margin-bottom: 10px; font-size: 14.5px;">
-            สอนวิธีห่อของแบบพื้นฐานที่ทำตามได้ง่ายเหมือนทุกปี (เช่น ห่อกล่องเบนโตะ ห่อขวดน้ำ หรือทำกระเป๋าผ้า)
+            สอนวิธีห่อแบบที่ใช้ได้จริงเหมือนทุกปี เช่น ห่อกล่องเบนโตะ ห่อขวดน้ำ และผูกเป็นกระเป๋าผ้า
           </p>
           <ul class="bullet-list" style="gap: 7px;">
-            <li style="font-size: 14px;"><strong>เข้าถึงง่าย:</strong> เปิดให้ผู้สนใจเข้ามาลองฝึกห่อได้ทันที (5–10 นาที/รอบ)</li>
-            <li style="font-size: 14px;"><strong>ต่อยอดทันที:</strong> นำผ้าที่เพนต์เสร็จแล้วหรือผ้าตัวอย่างมาทดลองห่อจริงได้เลย</li>
+            <li style="font-size: 14px;">แวะเข้ามาลองฝึกห่อได้เลย ใช้เวลาแค่รอบละ 5-10 นาที</li>
+            <li style="font-size: 14px;">เอาผ้าที่เพนต์เสร็จแล้วหรือผ้าตัวอย่างของซุ้มมาลองห่อจริงต่อได้ทันที</li>
           </ul>
         </div>
       </div>
@@ -325,10 +325,10 @@ window.FUROSHIKI_SLIDES = [
       <div class="pattern-seigaiha" aria-hidden="true" style="height: 7px; margin: 10px 0 8px; border-top: 1px solid var(--gold-hairline); border-bottom: 1px solid var(--border-washi);"></div>
 
       <div class="flow-strip" style="margin-top: 0;">
-        <div class="flow-step-chip pattern-asanoha"><span class="flow-step-num">1</span><span>ชมนิทรรศการธีม Sento</span></div>
-        <div class="flow-step-chip pattern-asanoha"><span class="flow-step-num">2</span><span>เลือกลาย &amp; เพนต์ผ้า 50×50 ซม.</span></div>
-        <div class="flow-step-chip pattern-asanoha"><span class="flow-step-num">3</span><span>ทดลองห่อฟุโรชิกิ</span></div>
-        <div class="flow-step-chip pattern-asanoha"><span class="flow-step-num" style="background:var(--akane);">4</span><span>รับผ้ากลับบ้านเป็นของที่ระลึก</span></div>
+        <div class="flow-step-chip pattern-asanoha"><span class="flow-step-num">1</span><span>เดินดูซุ้มธีม Sento</span></div>
+        <div class="flow-step-chip pattern-asanoha"><span class="flow-step-num">2</span><span>เลือกลายและเพนต์ผ้า 50×50 ซม.</span></div>
+        <div class="flow-step-chip pattern-asanoha"><span class="flow-step-num">3</span><span>ลองห่อฟุโรชิกิ</span></div>
+        <div class="flow-step-chip pattern-asanoha"><span class="flow-step-num" style="background:var(--akane);">4</span><span>นำผ้ากลับบ้าน</span></div>
       </div>
     `
   },
@@ -336,16 +336,16 @@ window.FUROSHIKI_SLIDES = [
     id: 5,
     section: 'Budget Part 1',
     shortTitle: '5. งบผ้าและสี',
-    kicker: 'ESTIMATED COST — PART 1',
-    title: 'ประมาณการต้นทุน: ผ้าและอุปกรณ์ลงสี',
-    jpSubtitle: '材料費の見積もり（生地・布用絵具）',
+    kicker: 'ESTIMATED COST: PART 1',
+    title: 'งบประมาณส่วนที่ 1: ผ้าและสีเพนต์ผ้า',
+    jpSubtitle: 'ราคาผ้าฝ้ายขนาด 50 × 50 ซม. และสีเพนต์ผ้าสำหรับจัดเวิร์กชอป',
     speakerNotes:
-      'มาดูประมาณการต้นทุนส่วนแรกกันครับ/ค่ะ ผ้าฝ้ายหน้ากว้าง ~110 ซม. ราคา 35–100 บาท/เมตร สามารถตัดขนาด 50x50 ซม. ได้ 4 ผืน เฉลี่ยตกผืนละ ~9–25 บาท ส่วนสีเพนต์ผ้ามีทั้งแบบขวดเดี่ยว (65–115 บาท) และแบบเซ็ตกล่อง 6 สี หรือ 12 สีครับ/ค่ะ',
+      'ส่วนเรื่องงบประมาณ มาดูหมวดผ้ากับสีก่อนครับ ผ้าฝ้ายหน้ากว้างราว 110 เซนติเมตร ราคาอยู่ที่ประมาณ 35 ถึง 100 บาทต่อเมตร หนึ่งเมตรตัดขนาด 50 คูณ 50 ได้ 4 ผืนพอดี ตกผืนละประมาณ 9 ถึง 25 บาทครับ ส่วนสีเพนต์ผ้ามีให้เลือกทั้งขวดเดี่ยว 65 ถึง 115 บาทสำหรับสีหลักที่ใช้เยอะ กับแบบเซ็ต 6 สีหรือ 12 สีไว้แบ่งวางตามโต๊ะครับ',
     render: () => `
       <div class="slide-header" style="margin-bottom: 16px;">
-        <div class="slide-kicker">ESTIMATED COST — PART 1</div>
-        <h2 class="slide-title">ประมาณการต้นทุน: ผ้าและอุปกรณ์ลงสี</h2>
-        <div class="slide-subtitle-jp">ผ้าฝ้ายขนาดใช้งาน 50 × 50 ซม. และสีเพนต์ผ้าสำหรับ Workshop</div>
+        <div class="slide-kicker">ESTIMATED COST: PART 1</div>
+        <h2 class="slide-title">งบประมาณส่วนที่ 1: ผ้าและสีเพนต์ผ้า</h2>
+        <div class="slide-subtitle-jp">ราคาผ้าฝ้ายขนาด 50 × 50 ซม. และสีเพนต์ผ้าสำหรับจัดเวิร์กชอป</div>
       </div>
 
       <div class="budget-split">
@@ -360,29 +360,29 @@ window.FUROSHIKI_SLIDES = [
           <tbody>
             <tr>
               <td><strong>ผ้าฝ้าย (50 × 50 ซม.)</strong></td>
-              <td><span class="price-tag">35 – 100 บ./เมตร</span></td>
-              <td>หน้ากว้าง ~110 ซม. <strong>ตัดได้ 4 ผืน/เมตร</strong> (เฉลี่ย ~9–25 บ./ผืน)</td>
+              <td><span class="price-tag">35-100 บ./เมตร</span></td>
+              <td>หน้ากว้าง ~110 ซม. <strong>ตัดได้ 4 ผืน/เมตร</strong> (ตกผืนละ ~9-25 บาท)</td>
             </tr>
             <tr>
-              <td><strong>สีเพนต์ผ้า (ขวดเดี่ยว)</strong><br/><span style="font-size:12.5px; color:var(--sumi-muted);">60 – 75 มล.</span></td>
-              <td><span class="price-tag">65 – 115 บ./ขวด</span></td>
-              <td>เหมาะสำหรับสีหลักที่ใช้เยอะ (คราม, แดงชาด, ขาว, ทอง)</td>
+              <td><strong>สีเพนต์ผ้า (ขวดเดี่ยว)</strong><br/><span style="font-size:12.5px; color:var(--sumi-muted);">60-75 มล.</span></td>
+              <td><span class="price-tag">65-115 บ./ขวด</span></td>
+              <td>ซื้อแยกสำหรับสีหลักที่ใช้เยอะ เช่น คราม แดงชาด ขาว ทอง</td>
             </tr>
             <tr>
               <td><strong>สีเพนต์ผ้า (เซ็ต 6 สี)</strong><br/><span style="font-size:12.5px; color:var(--sumi-muted);">ขวดละ 20 มล.</span></td>
-              <td><span class="price-tag">175 – 180 บ./กล่อง</span></td>
-              <td>ได้สีหลากหลายในชุดเดียว สะดวกจัดแบ่งประจำโต๊ะ</td>
+              <td><span class="price-tag">175-180 บ./กล่อง</span></td>
+              <td>ได้หลายสีในกล่องเดียว แบ่งวางตามโต๊ะสะดวก</td>
             </tr>
             <tr>
               <td><strong>สีเพนต์ผ้า (เซ็ต 12 สี)</strong><br/><span style="font-size:12.5px; color:var(--sumi-muted);">หลอดละ 12 มล.</span></td>
-              <td><span class="price-tag">130 – 270 บ./กล่อง</span></td>
-              <td>เพิ่มเฉดสีให้ผู้ร่วมงานเลือกผสมและระบายรายละเอียด</td>
+              <td><span class="price-tag">130-270 บ./กล่อง</span></td>
+              <td>มีเฉดสีให้ผสมและเก็บรายละเอียดเพิ่มมากขึ้น</td>
             </tr>
           </tbody>
         </table>
 
         <div class="diagram-card pattern-asanoha">
-          <div class="diagram-card-title">แผนผังตัดผ้า 1 เมตร (หน้ากว้าง ~110 ซม.)</div>
+          <div class="diagram-card-title">ผังตัดผ้า 1 เมตร (หน้ากว้าง ~110 ซม.)</div>
           <svg viewBox="0 0 220 210" width="205" height="196" aria-label="Cloth Cutting Diagram">
             <rect x="18" y="14" width="184" height="164" rx="6" fill="#F5F4F2" stroke="#7F4C49" stroke-width="2" stroke-dasharray="5 3"/>
             <rect x="26" y="22" width="80" height="70" rx="4" fill="#FFFFFF" stroke="#7B2824" stroke-width="1.8"/>
@@ -401,14 +401,14 @@ window.FUROSHIKI_SLIDES = [
             <text x="154" y="133" text-anchor="middle" fill="#9E332E" font-size="11" font-weight="800">ผืนที่ 4</text>
             <text x="154" y="148" text-anchor="middle" fill="#7F4C49" font-size="9.5">50 × 50 ซม.</text>
 
-            <text x="110" y="198" text-anchor="middle" fill="#7B2824" font-size="11.5" font-weight="800">ตัดได้ 4 ผืน/เมตร (~9–25 บ./ผืน)</text>
+            <text x="110" y="198" text-anchor="middle" fill="#7B2824" font-size="11.5" font-weight="800">ตัดได้ 4 ผืน/เมตร (~9-25 บ./ผืน)</text>
           </svg>
         </div>
       </div>
 
       <div class="note-banner pattern-shippou" style="margin-top: 12px;">
         ${ICONS.pin}
-        <span><strong>ข้อดีด้านต้นทุนผ้า:</strong> ผ้า 1 เมตร ตัดเป็นผ้าฟุโรชิกิขนาดพกพา (50×50 ซม.) ได้ถึง 4 ผืน ทำให้ต้นทุนต่อหัวต่ำมาก</span>
+        <span>เพราะผ้า 1 เมตรตัดได้ 4 ผืน ถ้าตั้งเป้าไว้ 60 ผืนก็ซื้อผ้าแค่ 15 เมตร ช่วยคุมงบต่อหัวให้อยู่ในระดับต่ำได้ง่าย</span>
       </div>
     `
   },
@@ -416,16 +416,16 @@ window.FUROSHIKI_SLIDES = [
     id: 6,
     section: 'Budget Part 2',
     shortTitle: '6. ปากกาและสเตนซิล',
-    kicker: 'ESTIMATED COST — PART 2',
-    title: 'ประมาณการต้นทุน: ปากกาเพนต์ผ้าและสเตนซิล',
-    jpSubtitle: '材料費の見積もり（布用ペン・ステンシル）',
+    kicker: 'ESTIMATED COST: PART 2',
+    title: 'งบประมาณส่วนที่ 2: ปากกาและแผ่นสเตนซิล',
+    jpSubtitle: 'อุปกรณ์ตัดเส้น เขียนชื่อ และแม่พิมพ์ลาย (ปรับเพิ่มลดได้ตามงบ)',
     speakerNotes:
-      'ส่วนที่สองคือปากกาเพนต์ผ้าสำหรับตัดเส้นหรือเขียนชื่อ มีทั้ง Sakura Pen-Touch / Artline (48–75 บาท) และทางเลือกประหยัดอย่าง Monami (25–35 บาท) รวมถึงแผ่นสเตนซิลที่เลือกได้ทั้งแผ่นใส PP ราคาประหยัด หรือแผ่นอะซิเตทหนา 400 ไมครอนที่ใช้ซ้ำได้หลายสิบรอบครับ/ค่ะ',
+      'ถัดมาเป็นปากกาเพนต์ผ้ากับแผ่นสเตนซิลครับ ปากกาเอาไว้ตัดเส้นหรือเขียนชื่อลงผ้า ถ้าเอาเส้นคมชัดติดทนก็ใช้ Sakura Pen-Touch หรือ Artline แท่งละ 48 ถึง 75 บาท หรือถ้าอยากเซฟงบลงเกือบครึ่งก็ใช้ Monami แท่งละ 25 ถึง 35 บาทได้ครับ ส่วนแผ่นสเตนซิลทำจากแผ่นใส PP ยกแพ็คจะตกแค่แผ่นละ 2 ถึง 4 บาท หรือถ้าอยากได้แบบหนาใช้ซ้ำได้หลายรอบก็เลือกอะซิเตท 400 ไมครอนครับ',
     render: () => `
       <div class="slide-header" style="margin-bottom: 16px;">
-        <div class="slide-kicker">ESTIMATED COST — PART 2</div>
-        <h2 class="slide-title">ประมาณการต้นทุน: ปากกาเพนต์ผ้าและสเตนซิล</h2>
-        <div class="slide-subtitle-jp">อุปกรณ์ตัดเส้น เขียนชื่อ และแม่พิมพ์ลวดลาย (มีหรือไม่มีก็ได้)</div>
+        <div class="slide-kicker">ESTIMATED COST: PART 2</div>
+        <h2 class="slide-title">งบประมาณส่วนที่ 2: ปากกาและแผ่นสเตนซิล</h2>
+        <div class="slide-subtitle-jp">อุปกรณ์ตัดเส้น เขียนชื่อ และแม่พิมพ์ลาย (ปรับเพิ่มลดได้ตามงบ)</div>
       </div>
 
       <div class="grid-2">
@@ -450,14 +450,14 @@ window.FUROSHIKI_SLIDES = [
           <h3>ปากกาเพนต์ผ้า (ตัดเส้น / เขียนชื่อ)</h3>
           <ul class="bullet-list" style="margin-top: 8px; gap: 8px;">
             <li>
-              <strong>Sakura Pen-Touch / Artline (หัว 1.0–2.0 มม.):</strong><br/>
-              <span class="price-tag" style="margin: 3px 0;">48 – 75 บาท / ด้าม</span><br/>
-              <span style="font-size: 13px; color: var(--sumi-muted);">แนะนำสีดำและน้ำเงินอย่างละ 3–4 ด้าม (เส้นคมชัด ติดทนนาน)</span>
+              <strong>Sakura Pen-Touch / Artline (หัว 1.0-2.0 มม.)</strong><br/>
+              <span class="price-tag" style="margin: 3px 0;">48-75 บาท / ด้าม</span><br/>
+              <span style="font-size: 13px; color: var(--sumi-muted);">แนะนำสีดำกับน้ำเงินอย่างละ 3-4 ด้าม เส้นคมและติดทน</span>
             </li>
             <li>
-              <strong>Monami Fabric Marker (ทางเลือกประหยัด):</strong><br/>
-              <span class="price-tag" style="margin: 3px 0;">25 – 35 บาท / ด้าม</span><br/>
-              <span style="font-size: 13px; color: var(--sumi-muted);">ช่วยลดงบประมาณได้เกือบครึ่ง เหมาะสำหรับใช้จำนวนหลายด้าม</span>
+              <strong>Monami Fabric Marker (ตัวเลือกประหยัด)</strong><br/>
+              <span class="price-tag" style="margin: 3px 0;">25-35 บาท / ด้าม</span><br/>
+              <span style="font-size: 13px; color: var(--sumi-muted);">ลดงบลงได้เกือบครึ่ง เหมาะเวลาต้องซื้อหลายด้ามไว้แจกทุกโต๊ะ</span>
             </li>
           </ul>
         </div>
@@ -473,17 +473,17 @@ window.FUROSHIKI_SLIDES = [
               <circle cx="197" cy="37" r="6" fill="#9E332E" opacity="0.8"/>
             </svg>
           </div>
-          <h3>แผ่นทำสเตนซิล (Stencil — ทางเลือกเสริม)</h3>
+          <h3>แผ่นทำสเตนซิล (ตัวเลือกเสริม)</h3>
           <ul class="bullet-list" style="margin-top: 8px; gap: 8px;">
             <li>
-              <strong>แผ่นใส PP / ปกสันรูด (140–200 ไมครอน):</strong><br/>
-              <span class="price-tag" style="margin: 3px 0;">ปลีก 10–15 บาท / แผ่น (A4)</span><br/>
-              <span style="font-size: 13px; color: var(--sumi-muted);">ซื้อยกแพ็ค 50–100 แผ่น ราคา 120–200 บาท (ตก <strong>2–4 บ./แผ่น</strong>)</span>
+              <strong>แผ่นใส PP / ปกสันรูด (140-200 ไมครอน)</strong><br/>
+              <span class="price-tag" style="margin: 3px 0;">ปลีก 10-15 บาท / แผ่น (A4)</span><br/>
+              <span style="font-size: 13px; color: var(--sumi-muted);">ซื้อยกแพ็ค 50-100 แผ่น ราคา 120-200 บาท ตกแผ่นละ <strong>2-4 บาท</strong></span>
             </li>
             <li>
-              <strong>แผ่นอะซิเตทใสหนาพิเศษ (400 ไมครอน):</strong><br/>
-              <span class="price-tag" style="margin: 3px 0;">15 – 36 บาท / แผ่น</span><br/>
-              <span style="font-size: 13px; color: var(--sumi-muted);">ทนทาน ล้างทำความสะอาดและใช้ซ้ำได้หลายสิบรอบ</span>
+              <strong>แผ่นอะซิเตทใสหนา (400 ไมครอน)</strong><br/>
+              <span class="price-tag" style="margin: 3px 0;">15-36 บาท / แผ่น</span><br/>
+              <span style="font-size: 13px; color: var(--sumi-muted);">เนื้อหนา ล้างสีออกแล้วนำกลับมาใช้ซ้ำได้หลายสิบรอบ</span>
             </li>
           </ul>
         </div>
@@ -493,7 +493,7 @@ window.FUROSHIKI_SLIDES = [
 
       <div class="note-banner pattern-seigaiha" style="margin-top: 0;">
         ${ICONS.brush}
-        <span><strong>อุปกรณ์ประกอบเล็กน้อยที่ควรเผื่องบ:</strong> พู่กัน จานสี แก้วน้ำล้างพู่กัน และกระดาษแข็ง/ฟิวเจอร์บอร์ดสำหรับรองใต้ผ้าไม่ให้สีซึมเลอะโต๊ะ</span>
+        <span>อุปกรณ์จุกจิกที่ต้องเผื่องบเพิ่ม: พู่กัน จานสี แก้วน้ำล้างพู่กัน และกระดาษแข็งหรือฟิวเจอร์บอร์ดรองใต้ผ้ากันสีซึมเลอะโต๊ะ</span>
       </div>
     `
   },
@@ -502,15 +502,15 @@ window.FUROSHIKI_SLIDES = [
     section: 'Cost Recovery',
     shortTitle: '7. คำนวณงบประมาณ',
     kicker: 'COST RECOVERY & BUDGET SIMULATOR',
-    title: 'การคำนวณงบประมาณ & ค่าเข้าร่วมกิจกรรม',
-    jpSubtitle: '参加費の設定と予算シミュレーション — ทดลองกรอกข้อมูลสมมุติเพื่อคำนวณต้นทุนจริง',
+    title: 'ลองคำนวณงบและค่าเข้าร่วม',
+    jpSubtitle: 'สอนห่อผ้าฟรีเหมือนทุกปี ส่วนเวิร์กชอปเพนต์ผ้าลองปรับตัวเลขดูต้นทุนจริงตรงนี้ได้เลย',
     speakerNotes:
-      'สำหรับการบริหารค่าใช้จ่าย กิจกรรมสอนห่อผ้ายังคงเข้าร่วมฟรีเหมือนทุกปีครับ/ค่ะ ส่วน Workshop เพนต์ผ้าจะเก็บค่าวัสดุเล็กน้อยต่อผืน หน้านี้สามารถกรอกจำนวนผู้เข้าร่วม ราคาผ้า ค่าอุปกรณ์ และค่าเข้าร่วมสมมุติเพื่อดูต้นทุนต่อผืนและยอดคงเหลือสุทธิได้ทันทีครับ/ค่ะ',
+      'เรื่องค่าใช้จ่าย ฝั่งสอนห่อผ้าเรายังเปิดฟรีเหมือนทุกปีครับ ส่วนฝั่งเพนต์ผ้าเราจะเก็บค่าวัสดุเล็กน้อยต่อผืน ในสไลด์นี้กดแก้ตัวเลขลองคำนวณกันสดๆ ได้เลย ทั้งจำนวนผืน ราคาผ้า ค่าสีกับอุปกรณ์ แล้วก็ราคาที่คิดว่าจะเก็บ ระบบจะคำนวณเมตรผ้า ต้นทุนเฉลี่ยต่อผืน กับจุดคุ้มทุนให้ดูทันทีครับ',
     render: () => `
       <div class="slide-header" style="margin-bottom: 12px;">
         <div class="slide-kicker">COST RECOVERY & BUDGET SIMULATOR</div>
-        <h2 class="slide-title">การคำนวณงบประมาณ &amp; ค่าเข้าร่วมกิจกรรม</h2>
-        <div class="slide-subtitle-jp">สอนห่อผ้าเข้าร่วมฟรีเหมือนทุกปี • ทดลองกรอกข้อมูลสมมุติสำหรับ Workshop เพนต์ผ้า</div>
+        <h2 class="slide-title">ลองคำนวณงบและค่าเข้าร่วม</h2>
+        <div class="slide-subtitle-jp">สอนห่อผ้าฟรีเหมือนทุกปี ส่วนเวิร์กชอปเพนต์ผ้าลองปรับตัวเลขดูต้นทุนจริงตรงนี้ได้เลย</div>
       </div>
 
       <div class="calc-grid">
@@ -521,7 +521,7 @@ window.FUROSHIKI_SLIDES = [
             <input type="number" id="calcQty" class="calc-input" value="60" min="1" step="5" oninput="window.recalcBudget()" />
           </div>
           <div class="calc-form-row">
-            <label for="calcClothPrice">ราคาผ้าฝ้าย (บาท / เมตร — ตัดได้ 4 ผืน)</label>
+            <label for="calcClothPrice">ราคาผ้าฝ้าย (บาท / เมตร, ตัดได้ 4 ผืน)</label>
             <input type="number" id="calcClothPrice" class="calc-input" value="60" min="0" step="5" oninput="window.recalcBudget()" />
           </div>
           <div class="calc-form-row">
@@ -579,7 +579,7 @@ window.FUROSHIKI_SLIDES = [
 
       <div class="note-banner pattern-shippou" style="margin-top: 12px;">
         ${ICONS.bulb}
-        <span><strong>หมายเหตุ:</strong> ตัวเลขนี้เป็นแบบจำลองสำหรับประชุมวางแผน สามารถปรับค่าได้ทันทีตามราคาผ้าและงบประมาณที่ได้รับจริง</span>
+        <span>ตัวเลขชุดนี้ตั้งไว้เป็นตัวอย่างสำหรับคุยแผนในที่ประชุม กดปรับตามราคาผ้าหรืองบจริงได้ทันที</span>
       </div>
     `
   },
@@ -588,32 +588,32 @@ window.FUROSHIKI_SLIDES = [
     section: 'Zero-Cost Alternative',
     shortTitle: '8. ทางเลือกงบ 0 บาท',
     kicker: 'ZERO-COST DIGITAL ALTERNATIVE',
-    title: 'แนวทางเสริม (งบ 0 บาท): เว็บออกแบบผ้าฟุโรชิกิ',
-    jpSubtitle: 'デジタル体験（予算0円）— ออกแบบลายไทย–ญี่ปุ่นออนไลน์ ดาวน์โหลดและแชร์ได้ทันที',
+    title: 'ทางเลือกงบ 0 บาท: เว็บออกแบบผ้าฟุโรชิกิ',
+    jpSubtitle: 'ใช้เป็นกิจกรรมหลักตอนงบจำกัด หรือวางเป็นจุดลองจัดลายก่อนเพนต์ผ้าจริงก็ได้',
     speakerNotes:
-      'กรณีที่งบประมาณจำกัด หรืออยากเพิ่มความน่าสนใจ เรายังมีทางเลือกเสริมงบ 0 บาท คือพัฒนาเว็บแอปขนาดเล็กให้ผู้ร่วมงานเลือกสีและจัดวางลายไทย–ญี่ปุ่นบนหน้าจอได้ฟรี ดาวน์โหลดรูปหรือแชร์โปรโมตงาน Nihonsai 29 ได้ หรือใช้เป็นโซนลองออกแบบก่อนลงมือเพนต์จริงครับ/ค่ะ',
+      'เผื่อกรณีที่งบประมาณจำกัด หรืออยากมีลูกเล่นเพิ่มในซุ้ม เรามีแผนสำรองที่ใช้งบ 0 บาทด้วยครับ คือทำเว็บเล็กๆ ให้คนร่วมงานลองเลือกสีพื้นกับจับคู่ลายผ้าไทย-ญี่ปุ่นบนมือถือหรือแท็บเล็ตได้เลย เสร็จแล้วเซฟรูปหรือแชร์ติดแฮชแท็กงาน Nihonsai CMRU 29 ได้ด้วย หรือจะเอาไว้วางให้คนลองจัดลายก่อนลงมือเพนต์ผ้าจริงก็ได้ครับ อย่างกล่องทางขวาตอนนี้ก็ลองกดเปลี่ยนสีกับลายดูได้เลย',
     render: () => `
       <div class="slide-header">
         <div class="slide-kicker">ZERO-COST DIGITAL ALTERNATIVE</div>
-        <h2 class="slide-title">แนวทางเสริม (งบ 0 บาท): เว็บออกแบบผ้าฟุโรชิกิ</h2>
-        <div class="slide-subtitle-jp">ประยุกต์ใช้ได้ทั้งเป็นกิจกรรมหลักกรณีงบจำกัด หรือโซนทดลองลายก่อนเพนต์จริง</div>
+        <h2 class="slide-title">ทางเลือกงบ 0 บาท: เว็บออกแบบผ้าฟุโรชิกิ</h2>
+        <div class="slide-subtitle-jp">ใช้เป็นกิจกรรมหลักตอนงบจำกัด หรือวางเป็นจุดลองจัดลายก่อนเพนต์ผ้าจริงก็ได้</div>
       </div>
 
       <div class="grid-2" style="align-items: center;">
         <div style="display: flex; flex-direction: column; gap: 16px;">
           <div class="washi-card indigo-accent">
-            <h3 style="display:flex; align-items:center; gap:8px;">${ICONS.laptop} แนวคิด: Mini Web App ออกแบบผ้า</h3>
+            <h3 style="display:flex; align-items:center; gap:8px;">${ICONS.laptop} แนวคิด: เว็บเล็กๆ สำหรับลองออกแบบผ้า</h3>
             <p>
-              พัฒนาเว็บแอปขนาดเล็กให้ผู้มาร่วมงานลอง <strong>เลือกคู่สีและจัดวางลวดลายผ้าไทย–ญี่ปุ่น</strong> บนหน้าจอแท็บเล็ตหรือมือถือของตัวเองได้ฟรี
+              ทำเว็บขนาดเล็กให้คนที่แวะมาซุ้มลองเลือกสีพื้นและวางลายผ้าไทย-ญี่ปุ่นบนหน้าจอแท็บเล็ตหรือมือถือของตัวเองได้ฟรี
             </p>
           </div>
 
           <div class="washi-card akane-accent">
-            <h3 style="display:flex; align-items:center; gap:8px;">${ICONS.cloth} จุดเด่นและการประยุกต์ใช้</h3>
+            <h3 style="display:flex; align-items:center; gap:8px;">${ICONS.cloth} เอาไปใช้งานแบบไหนได้บ้าง</h3>
             <ul class="bullet-list">
-              <li><strong>งบประมาณ 0 บาท:</strong> ไม่เสียค่าวัสดุสิ้นเปลือง (ผ้า/สี)</li>
-              <li><strong>ช่วยโปรโมตงาน:</strong> ดาวน์โหลดภาพลงเครื่อง หรือแชร์ลงโซเชียลติดแฮชแท็กงาน <strong>Nihonsai CMRU 29</strong></li>
-              <li><strong>ยืดหยุ่นสูง:</strong> ใช้เป็นกิจกรรมหลักหากงบจำกัด หรือใช้ควบคู่เป็นโซน <em>"ลองจัดวางลาย"</em> ก่อนลงมือเพนต์ผ้าจริง</li>
+              <li>ใช้งบ 0 บาท ไม่ต้องซื้อผ้าหรือสีเพิ่ม</li>
+              <li>เซฟภาพลงเครื่องหรือแชร์ลงโซเชียลติดแฮชแท็ก <strong>Nihonsai CMRU 29</strong> ช่วยโปรโมตงานได้</li>
+              <li>ใช้เป็นกิจกรรมหลักกรณีงบจำกัด หรือใช้ควบคู่เป็นจุดลองวางลายก่อนลงมือเพนต์ผ้าจริง</li>
             </ul>
           </div>
         </div>
@@ -654,32 +654,32 @@ window.FUROSHIKI_SLIDES = [
     section: 'Summary & Q&A',
     shortTitle: '9. สรุป & Q&A',
     kicker: 'SUMMARY & DISCUSSION',
-    title: 'สรุปแนวทางฝ่ายฟุโรชิกิ & แลกเปลี่ยนความคิดเห็น',
-    jpSubtitle: 'まとめと質疑応答 — 3 ประเด็นหลัก & เตรียมพร้อมคำถามในที่ประชุม',
+    title: 'สรุปแผนฝ่ายฟุโรชิกิ & พูดคุยเพิ่มเติม',
+    jpSubtitle: 'ภาพรวม 3 เรื่องหลักของซุ้ม และจุดที่เตรียมรับมือไว้แล้วหน้างาน',
     speakerNotes:
-      'โดยสรุป แนวทางของฝ่ายฟุโรชิกิมี 3 ประเด็นหลักคือ 1) ธีมโรงอาบน้ำ Sento ผสมลายผ้าไทย–ญี่ปุ่น 2) กิจกรรมเพนต์ผ้า Kyo-Yuzen คู่กับการสอนห่อผ้า และ 3) ทางเลือกเว็บออกแบบงบ 0 บาทครับ/ค่ะ นอกจากนี้หากมีคำถามเรื่องสีแห้งช้า (15-30 นาที) เราเตรียมไดร์เป่าผมและซองใส่ผ้าไว้ให้ด้วยครับ/ค่ะ ขอเปิดรับฟังความคิดเห็นและข้อเสนอแนะจากทุกคนครับ/ค่ะ',
+      'สรุปสั้นๆ ของฝ่ายฟุโรชิกิมี 3 เรื่องครับ หนึ่งคือแต่งซุ้มธีมโรงอาบน้ำ Sento ผสมลายผ้าไทย-ญี่ปุ่น สองคือเพิ่มเวิร์กชอปเพนต์ผ้า 50 คูณ 50 เซนติเมตรคู่กับสอนห่อผ้าฟรี และสามคือมีเว็บออกแบบผ้างบ 0 บาทไว้เป็นแผนสำรอง ส่วนเรื่องที่น่าจะมีคนถามคือสีแห้งใช้เวลาประมาณ 15 ถึง 30 นาที เรากะจะเตรียมไดร์เป่าผมกับถุงกระดาษหรือซองใสไว้ให้ถือกลับไม่เลอะ หรือให้ลองห่อด้วยผ้าตัวอย่างระหว่างรอครับ ใครมีคำถามหรืออยากปรับตรงไหนเสนอมาได้เลยครับ',
     render: () => `
       <div class="slide-header">
         <div class="slide-kicker">SUMMARY & DISCUSSION</div>
-        <h2 class="slide-title">สรุปแนวทางฝ่ายฟุโรชิกิ &amp; แลกเปลี่ยนความคิดเห็น</h2>
-        <div class="slide-subtitle-jp">ขอเชิญทีมงานร่วมโหวตและเสนอแนะเพิ่มเติมเรื่องรูปแบบกิจกรรมและงบประมาณ</div>
+        <h2 class="slide-title">สรุปแผนฝ่ายฟุโรชิกิ &amp; พูดคุยเพิ่มเติม</h2>
+        <div class="slide-subtitle-jp">ภาพรวม 3 เรื่องหลักของซุ้ม และจุดที่เตรียมรับมือไว้แล้วหน้างาน</div>
       </div>
 
       <div class="grid-3" style="margin-bottom: 10px;">
         <div class="washi-card indigo-accent">
           <div class="card-icon-badge">${ICONS.noren}</div>
-          <h3>1. ธีมซุ้มมีเอกลักษณ์</h3>
-          <p>จำลอง <strong>โรงอาบน้ำ Sento</strong> เล่าที่มาของฟุโรชิกิ ผสานลวดลายผ้า <strong>ไทย–ญี่ปุ่น</strong></p>
+          <h3>1. ซุ้มธีมโรงอาบน้ำ Sento</h3>
+          <p>แต่งซุ้มจำลองห้องเปลี่ยนเสื้อผ้า Sento เพื่อเล่าที่มาของฟุโรชิกิ คู่กับผ้าลายไทย-ญี่ปุ่น</p>
         </div>
         <div class="washi-card akane-accent">
           <div class="card-icon-badge">${ICONS.brush}</div>
-          <h3>2. เพนต์ + ห่อผ้าครบจบ</h3>
-          <p>เพิ่ม Workshop <strong>เพนต์ผ้า Kyo-Yuzen</strong> 50×50 ซม. คู่กับสอนห่อผ้าฟรีเหมือนทุกปี</p>
+          <h3>2. เพนต์ผ้าคู่กับสอนห่อผ้า</h3>
+          <p>เพิ่มเวิร์กชอปเพนต์ผ้า Kyo-Yuzen ขนาด 50×50 ซม. และยังคงสอนห่อผ้าฟรีเหมือนทุกปี</p>
         </div>
         <div class="washi-card hinoki-accent">
           <div class="card-icon-badge">${ICONS.laptop}</div>
-          <h3>3. ยืดหยุ่นตามงบ</h3>
-          <p>มี <strong>เว็บออกแบบผ้างบ 0 บาท</strong> เป็นทางเลือกเสริมหรือใช้ลองลายก่อนเพนต์จริง</p>
+          <h3>3. มีแผนรองรับตามงบ</h3>
+          <p>ทำเว็บออกแบบผ้างบ 0 บาทไว้ใช้เป็นแผนสำรอง หรือให้คนลองจัดลายก่อนเพนต์จริง</p>
         </div>
       </div>
 
@@ -687,16 +687,16 @@ window.FUROSHIKI_SLIDES = [
 
       <div class="washi-card pattern-asanoha" style="background-color: var(--washi-warm);">
         <h3 style="margin-bottom: 10px; display:flex; align-items:center; gap:8px;">
-          ${ICONS.chat} ประเด็นเตรียมพร้อม &amp; คำถามที่พบบ่อย (Q&amp;A)
+          ${ICONS.chat} เรื่องที่เตรียมรับมือไว้แล้ว (Q&amp;A)
         </h3>
         <div class="grid-2" style="gap: 16px;">
           <div style="font-size: 14.5px; line-height: 1.55;">
-            <strong>1. เวลาการแห้งของสี (15–30 นาที):</strong><br/>
-            เตรียม <strong>ไดร์เป่าผม</strong> ช่วยเป่าให้แห้งไวขึ้น และเตรียม <strong>ถุงกระดาษ/ซองใส</strong> ให้ผู้ร่วมงานนำผ้ากลับบ้านโดยไม่เลอะ หรือให้ลองห่อด้วยผ้าตัวอย่างของซุ้มก่อน
+            <strong>1. เวลาสีแห้ง (15-30 นาที)</strong><br/>
+            เตรียมไดร์เป่าผมไว้ช่วยเป่าให้แห้งไวขึ้น พร้อมถุงกระดาษหรือซองใสให้ถือกลับบ้านไม่เลอะ ระหว่างรอก็ให้ลองห่อผ้าตัวอย่างของซุ้มก่อนได้
           </div>
           <div style="font-size: 14.5px; line-height: 1.55;">
-            <strong>2. อุปกรณ์ประกอบเล็กน้อย:</strong><br/>
-            เผื่องบสำหรับ <strong>พู่กัน จานสี แก้วน้ำล้างพู่กัน</strong> และ <strong>กระดาษแข็ง/ฟิวเจอร์บอร์ด</strong> สำหรับรองใต้ผ้าตอนเพนต์ไม่ให้สีซึมเลอะโต๊ะ
+            <strong>2. อุปกรณ์ประกอบหน้างาน</strong><br/>
+            เผื่องบสำหรับพู่กัน จานสี แก้วน้ำล้างพู่กัน และกระดาษแข็งหรือฟิวเจอร์บอร์ดไว้รองใต้ผ้ากันสีซึมเลอะโต๊ะ
           </div>
         </div>
       </div>
