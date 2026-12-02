@@ -1,6 +1,6 @@
 /**
  * Slide Data for Furoshiki x Kyo-Yuzen Presentation — Nihonsai CMRU ครั้งที่ 29
- * Styled after Musubi-Kyoto (Indigo, Washi, Akane Vermilion, Hinoki Wood, Thai-Japanese patterns)
+ * 11 Spacious Storytelling Slides with Motion SVG Scenes & Natural Thai Speaker Notes
  */
 const ICONS = {
   noren: `<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18"/><path d="M5 5v12l3-2 3 2V5"/><path d="M13 5v12l3-2 3 2V5"/></svg>`,
@@ -32,10 +32,8 @@ window.FUROSHIKI_SLIDES = [
         </div>
 
         <div class="bold-cover-center">
-          <!-- Low-Contrast Seigaiha Cover Accent Band -->
           <div class="pattern-seigaiha" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); height: 148px; border-top: 1px solid var(--gold-hairline); border-bottom: 1px solid var(--gold-hairline); pointer-events: none; z-index: 0;"></div>
 
-          <!-- Subtle Flying Cranes Accent -->
           <svg class="cranes-accent" style="left: 10px; top: 24px; width: 130px;" viewBox="0 0 140 80" aria-hidden="true">
             <path d="M10 62 Q22 50 34 58 Q24 62 10 62 Z" fill="#7B2824" opacity="0.75"/>
             <path d="M46 42 Q62 24 76 36 Q60 44 46 42 Z" fill="#7B2824" opacity="0.85"/>
@@ -79,67 +77,141 @@ window.FUROSHIKI_SLIDES = [
   },
   {
     id: 2,
-    section: 'Concept & Booth Theme',
-    shortTitle: '2. ที่มาและธีมซุ้ม',
-    kicker: 'CONCEPT & BOOTH THEME',
-    title: 'ทำไมซุ้มฟุโรชิกิถึงใช้ธีมโรงอาบน้ำ',
-    jpSubtitle: '風呂敷の由来と銭湯テーマ (ที่มาของชื่อและบรรยากาศซุ้ม)',
+    section: 'Sento Origin Story',
+    shortTitle: '2. เรื่องเล่าโรงอาบน้ำ',
+    kicker: 'ORIGIN STORY: SENTO BATHHOUSE',
+    title: 'เรื่องเล่าจาก "โรงอาบน้ำ" ที่มาของฟุโรชิกิ',
+    jpSubtitle: '風呂敷の由来 (ฟุโระ = อาบน้ำ, ชิกิ = ปูรอง)',
     speakerNotes:
-      'เริ่มจากที่มาของชื่อฟุโรชิกิก่อนเลยครับ คำว่า ฟุโระ (風呂) แปลว่าอาบน้ำ ส่วน ชิกิ (敷) แปลว่าปูรอง เมื่อก่อนคนญี่ปุ่นใช้ผ้าผืนนี้ปูรองนั่งและห่อเสื้อผ้าเวลาไปโรงอาบน้ำสาธารณะครับ เราเลยหยิบจุดนี้มาทำเป็นธีมซุ้ม จำลองมุมห้องเปลี่ยนเสื้อผ้าแบบ Sento แขวนม่านโนเร็นตัว ゆ แล้วแต่งด้วยผ้าลายไทยกับญี่ปุ่นตามรูปทางขวาครับ',
+      'เริ่มจากที่มาของชื่อฟุโรชิกิก่อนเลยครับ คำว่า ฟุโระ แปลว่าอาบน้ำ ส่วน ชิกิ แปลว่าปูรอง สมัยก่อนเวลาคนญี่ปุ่นไปโรงอาบน้ำสาธารณะ หรือ Sento เขาจะพกผ้าผืนสี่เหลี่ยมติดตัวไปด้วย ตอนเปลี่ยนชุดก็ปูผ้ารองพื้น ห่อเสื้อผ้าตัวเองเก็บไว้จะได้ไม่สลับกับคนอื่น พออาบน้ำเสร็จก็ปูผ้ายืนเช็ดตัวแล้วห่อเสื้อผ้าเปียกกลับบ้านครับ',
     render: () => `
       <div class="slide-header" style="margin-bottom: 14px;">
-        <div class="slide-kicker">CONCEPT & BOOTH THEME</div>
-        <h2 class="slide-title">ทำไมซุ้มฟุโรชิกิถึงใช้ธีมโรงอาบน้ำ</h2>
-        <div class="slide-subtitle-jp">風呂敷 (Furoshiki) × 銭湯 (ห้องเปลี่ยนเสื้อผ้าโรงอาบน้ำ)</div>
+        <div class="slide-kicker">ORIGIN STORY: SENTO BATHHOUSE</div>
+        <h2 class="slide-title">เรื่องเล่าจาก "โรงอาบน้ำ" ที่มาของฟุโรชิกิ</h2>
+        <div class="slide-subtitle-jp">風呂 (Furo = อาบน้ำ) + 敷 (Shiki = ปูรอง)</div>
       </div>
 
-      <div class="grid-2" style="align-items: stretch; gap: 20px;">
-        <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div class="grid-2" style="align-items: stretch; gap: 22px;">
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
           <div class="kanji-callout" style="margin-bottom: 0;">
             <div class="kanji-big">風呂敷</div>
             <div>
-              <div style="font-size: 15.5px; font-weight: 800; color: var(--indigo);">คำว่า "ฟุโรชิกิ" มาจากไหน</div>
+              <div style="font-size: 16px; font-weight: 800; color: var(--indigo);">ผ้าผืนเดียวที่ใช้ในโรงอาบน้ำ Sento</div>
               <div style="font-size: 14px; color: var(--sumi); line-height: 1.5; margin-top: 3px;">
-                風呂 (Furo) แปลว่าอาบน้ำ และ 敷 (Shiki) แปลว่าปูรอง เดิมคนญี่ปุ่นใช้ห่อเสื้อผ้าและของใช้เวลาไปโรงอาบน้ำสาธารณะ
+                จุดเริ่มต้นของผ้าห่อฟุโรชิกิไม่ได้เริ่มจากการห่อของขวัญ แต่เริ่มจากของใช้ติดตัวเวลาไปอาบน้ำสาธารณะในญี่ปุ่น
               </div>
             </div>
           </div>
 
-          <div class="washi-card indigo-accent" style="padding: 18px 20px; flex: 1;">
-            <h3 style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-              ${ICONS.noren} ธีมตกแต่งซุ้ม: โรงอาบน้ำญี่ปุ่น (Sento)
-            </h3>
-            <p style="font-size: 14.5px; line-height: 1.55;">
-              จัดมุมซุ้มให้เหมือนห้องเปลี่ยนเสื้อผ้า Sento มีม่านโนเร็นตัว <strong>ゆ (Yu)</strong> ชั้นไม้ และตะกร้าหวายวางผ้าตัวอย่าง คนเดินผ่านแวะถ่ายรูปได้ แล้วเราก็เล่าที่มาของฟุโรชิกิต่อได้เลย
-            </p>
-          </div>
-
-          <div class="washi-card akane-accent" style="padding: 18px 20px; flex: 1;">
-            <h3 style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-              ${ICONS.cloth} ลายผ้าไทยและญี่ปุ่นที่ใช้ในซุ้ม
-            </h3>
-            <ul class="bullet-list" style="gap: 6px;">
-              <li style="font-size: 14px;">ลายญี่ปุ่น: ลายคลื่น Seigaiha, ลายใบกัญชง Asanoha และดอกซากุระ</li>
-              <li style="font-size: 14px;">ลายไทย: ลายประจำยาม ลายกนก และโทนสีผ้าทอพื้นเมือง</li>
-            </ul>
+          <div class="story-beat-list">
+            <div class="story-beat-item">
+              <span class="story-beat-num">1</span>
+              <div class="story-beat-body">
+                <strong>ปูรองพื้นตอนเปลี่ยนเสื้อผ้า</strong>
+                กางผ้าลงบนพื้นห้องเปลี่ยนเสื้อผ้า ไว้ยืนเปลี่ยนชุดหรือเช็ดตัวหลังอาบน้ำเสร็จ
+              </div>
+            </div>
+            <div class="story-beat-item">
+              <span class="story-beat-num">2</span>
+              <div class="story-beat-body">
+                <strong>ห่อชุดตัวเองไม่ให้สลับกับคนอื่น</strong>
+                แต่ละบ้านมีลายผ้าและสีของตัวเอง พอห่อเก็บในตะกร้าหวายก็จำได้ทันทีว่าเป็นของใคร
+              </div>
+            </div>
+            <div class="story-beat-item">
+              <span class="story-beat-num">3</span>
+              <div class="story-beat-body">
+                <strong>ผูกหิ้วของใช้กลับบ้าน</strong>
+                อาบน้ำเสร็จก็นำผ้าผืนเดิมมาห่อเสื้อผ้ากับขันไม้ถือกลับบ้านได้ในผืนเดียว
+              </div>
+            </div>
           </div>
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 12px; justify-content: space-between;">
-          <div class="booth-photo-card pattern-asanoha" style="padding: 12px; border-color: var(--gold-hairline);">
-            <div class="pattern-seigaiha" aria-hidden="true" style="height: 8px; border-top: 1px solid var(--gold-hairline); border-bottom: 1px solid rgba(123, 40, 36, 0.14);"></div>
-            <div class="booth-photo-frame" style="height: 252px; box-shadow: inset 0 0 0 1px rgba(184, 149, 82, 0.4);">
-              <img src="assets/booth-concept.jpg" alt="ภาพจำลองการจัดซุ้ม Furoshiki x Kyoyuzen" />
-            </div>
-            <div class="booth-photo-caption">
-              <strong>ภาพจำลองซุ้ม Furoshiki × Kyōyuzen</strong>
-              <span>ซ้าย: โซนห่อผ้า • ขวา: โซนเพนต์ผ้า</span>
-            </div>
-          </div>
+        <div class="motion-stage-card pattern-asanoha">
+          <svg class="motion-svg" viewBox="0 0 460 300" aria-label="Animated Sento Bathhouse Scene">
+            <!-- Soft Bathhouse Backdrop -->
+            <rect width="460" height="300" fill="#FAF8F5"/>
+            <!-- Subtle Tile Wall at Bottom -->
+            <g stroke="#E2DFDA" stroke-width="1">
+              <line x1="0" y1="226" x2="460" y2="226"/>
+              <line x1="0" y1="252" x2="460" y2="252"/>
+              <line x1="0" y1="278" x2="460" y2="278"/>
+              <line x1="60" y1="226" x2="60" y2="300"/>
+              <line x1="120" y1="226" x2="120" y2="300"/>
+              <line x1="180" y1="226" x2="180" y2="300"/>
+              <line x1="240" y1="226" x2="240" y2="300"/>
+              <line x1="300" y1="226" x2="300" y2="300"/>
+              <line x1="360" y1="226" x2="360" y2="300"/>
+              <line x1="420" y1="226" x2="420" y2="300"/>
+            </g>
 
-          <div class="note-banner pattern-shippou" style="margin-top: 0; padding: 10px 14px; font-size: 13.5px;">
-            ${ICONS.bulb}
-            <span>ม่านโนเร็นกับผ้าแขวนช่วยดึงสายตาจากระยะไกล ส่วนโต๊ะด้านในแบ่งฝั่งห่อผ้ากับฝั่งเพนต์ผ้าแยกกันชัดเจน</span>
+            <!-- Inner Bath Doorway Glow -->
+            <rect x="48" y="34" width="234" height="202" rx="4" fill="#EFEAE4" stroke="#5C1D1A" stroke-width="4"/>
+            <!-- Warm Bath Sun Silhouette Inside -->
+            <circle cx="165" cy="182" r="56" fill="#7B2824" opacity="0.11"/>
+
+            <!-- Animated Rising Steam Wisps -->
+            <g fill="none" stroke="#B89552" stroke-width="2.6" stroke-linecap="round">
+              <path class="sento-steam-1" d="M116 208 Q104 186 118 166 Q130 148 116 128"/>
+              <path class="sento-steam-2" d="M166 212 Q178 188 164 166 Q152 146 168 124"/>
+              <path class="sento-steam-3" d="M214 206 Q202 184 216 164 Q228 146 214 128"/>
+            </g>
+
+            <!-- Wooden Noren Rod -->
+            <rect x="34" y="42" width="262" height="8" rx="4" fill="#5C1D1A"/>
+
+            <!-- 3 Swaying Crimson Noren Curtain Panels -->
+            <g class="sento-noren-1">
+              <rect x="56" y="48" width="68" height="106" rx="2" fill="#7B2824" stroke="#FFFFFF" stroke-width="1.5"/>
+              <line x1="64" y1="142" x2="116" y2="142" stroke="#B89552" stroke-width="1.2" opacity="0.7"/>
+            </g>
+            <g class="sento-noren-2">
+              <rect x="131" y="48" width="68" height="106" rx="2" fill="#7B2824" stroke="#FFFFFF" stroke-width="1.5"/>
+              <circle cx="165" cy="98" r="24" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.9"/>
+              <text x="165" y="108" text-anchor="middle" fill="#FFFFFF" font-family="Noto Serif JP, serif" font-size="28" font-weight="800">ゆ</text>
+              <line x1="139" y1="142" x2="191" y2="142" stroke="#B89552" stroke-width="1.2" opacity="0.7"/>
+            </g>
+            <g class="sento-noren-3">
+              <rect x="206" y="48" width="68" height="106" rx="2" fill="#7B2824" stroke="#FFFFFF" stroke-width="1.5"/>
+              <line x1="214" y1="142" x2="266" y2="142" stroke="#B89552" stroke-width="1.2" opacity="0.7"/>
+            </g>
+
+            <!-- Wooden Bath Bucket on Left Foreground -->
+            <g transform="translate(66, 200)">
+              <path d="M6 12 H54 L50 42 H10 Z" fill="#C9A875" stroke="#5C1D1A" stroke-width="2"/>
+              <line x1="7" y1="22" x2="53" y2="22" stroke="#5C1D1A" stroke-width="2"/>
+              <line x1="9" y1="33" x2="51" y2="33" stroke="#5C1D1A" stroke-width="2"/>
+              <ellipse cx="30" cy="12" rx="24" ry="5" fill="#E3CBA2" stroke="#5C1D1A" stroke-width="2"/>
+            </g>
+
+            <!-- Locker Room Wooden Bench & Rattan Basket on Right -->
+            <rect x="298" y="218" width="138" height="12" rx="3" fill="#8C5B38" stroke="#5C1D1A" stroke-width="2"/>
+            <rect x="310" y="230" width="10" height="32" fill="#5C1D1A"/>
+            <rect x="414" y="230" width="10" height="32" fill="#5C1D1A"/>
+
+            <!-- Rattan Basket -->
+            <path d="M312 184 H422 L414 218 H320 Z" fill="#DFC59B" stroke="#5C1D1A" stroke-width="2"/>
+            <line x1="316" y1="196" x2="418" y2="196" stroke="#8C5B38" stroke-width="1.4"/>
+            <line x1="318" y1="207" x2="416" y2="207" stroke="#8C5B38" stroke-width="1.4"/>
+
+            <!-- Animated Breathing Furoshiki Bundle inside Basket -->
+            <g class="sento-bundle">
+              <path d="M332 184 Q332 146 367 142 Q402 146 402 184 Z" fill="#7B2824" stroke="#FFFFFF" stroke-width="2"/>
+              <path d="M342 174 Q367 186 392 174" fill="none" stroke="#F5E6C8" stroke-width="2" stroke-linecap="round"/>
+              <path d="M367 144 C350 118, 330 124, 340 144 C346 154, 360 150, 367 144 Z" fill="#5C1D1A" stroke="#FFFFFF" stroke-width="1.8"/>
+              <path d="M367 144 C384 118, 404 124, 394 144 C388 154, 374 150, 367 144 Z" fill="#5C1D1A" stroke="#FFFFFF" stroke-width="1.8"/>
+              <circle cx="367" cy="145" r="7" fill="#FFFFFF" stroke="#7B2824" stroke-width="2"/>
+            </g>
+
+            <!-- Subtle Caption inside Scene -->
+            <text x="165" y="286" text-anchor="middle" fill="#7F4C49" font-size="11.5" font-weight="700">ม่านโนเร็น ゆ (ห้องอาบน้ำ) • ตะกร้าวางผ้าห่อฟุโรชิกิ</text>
+          </svg>
+
+          <div class="story-step-bar">
+            <div class="story-step-pill beat-3-1"><strong>1</strong> ปูผ้ารองพื้น</div>
+            <div class="story-step-pill beat-3-2"><strong>2</strong> ห่อเสื้อผ้ากันสลับ</div>
+            <div class="story-step-pill beat-3-3"><strong>3</strong> หิ้วของกลับบ้าน</div>
           </div>
         </div>
       </div>
@@ -147,8 +219,61 @@ window.FUROSHIKI_SLIDES = [
   },
   {
     id: 3,
+    section: 'Booth Concept',
+    shortTitle: '3. แนวคิดจัดซุ้ม',
+    kicker: 'BOOTH DESIGN & THAI-JAPANESE PATTERNS',
+    title: 'แนวคิดตกแต่งซุ้มและลายผ้าไทย-ญี่ปุ่น',
+    jpSubtitle: '銭湯ロッカールーム × タイ・日本文様 (จำลองบรรยากาศ Sento ในซุ้ม)',
+    speakerNotes:
+      'เราเลยหยิบเรื่องโรงอาบน้ำมาทำเป็นธีมตกแต่งซุ้มตามภาพทางขวาครับ ด้านหน้าแขวนม่านโนเร็นตัว ゆ กับผ้าลายไทย-ญี่ปุ่นให้สะดุดตาตั้งแต่ระยะไกล ข้างในมีชั้นไม้กับตะกร้าหวายวางผ้าตัวอย่าง แล้วแบ่งโต๊ะชัดเจนเป็น 2 ฝั่ง ฝั่งซ้ายสอนห่อผ้า ฝั่งขวาเพนต์ผ้าครับ',
+    render: () => `
+      <div class="slide-header" style="margin-bottom: 14px;">
+        <div class="slide-kicker">BOOTH DESIGN & THAI-JAPANESE PATTERNS</div>
+        <h2 class="slide-title">แนวคิดตกแต่งซุ้มและลายผ้าไทย-ญี่ปุ่น</h2>
+        <div class="slide-subtitle-jp">จำลองห้องเปลี่ยนเสื้อผ้า Sento คู่กับผ้าแขวนลายไทยและญี่ปุ่น</div>
+      </div>
+
+      <div class="grid-2" style="align-items: stretch; gap: 22px;">
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+          <div class="washi-card indigo-accent" style="flex: 1;">
+            <h3 style="display:flex; align-items:center; gap:8px;">
+              ${ICONS.noren} บรรยากาศซุ้มแบบห้องแต่งตัว Sento
+            </h3>
+            <ul class="bullet-list" style="margin-top: 6px;">
+              <li>แขวนม่านโนเร็นสัญลักษณ์ <strong>ゆ (Yu)</strong> และผ้าลายไทย-ญี่ปุ่นด้านบน ดึงสายตาจากระยะไกล</li>
+              <li>วางชั้นไม้กับตะกร้าหวายโชว์ผ้าตัวอย่าง เป็นมุมถ่ายรูปและเล่าที่มาของฟุโรชิกิได้ทันที</li>
+              <li>จัดโต๊ะหน้างานแยก 2 ฝั่งชัดเจน: ฝั่งซ้ายสอนห่อผ้า และฝั่งขวาเพนต์ผ้า</li>
+            </ul>
+          </div>
+
+          <div class="washi-card akane-accent">
+            <h3 style="display:flex; align-items:center; gap:8px;">
+              ${ICONS.cloth} ลายผ้าไทยและญี่ปุ่นที่ใช้ในซุ้ม
+            </h3>
+            <ul class="bullet-list" style="margin-top: 6px;">
+              <li>ลายญี่ปุ่น: ลายคลื่น Seigaiha, ลายใบกัญชง Asanoha และดอกซากุระ</li>
+              <li>ลายไทย: ลายประจำยาม ลายกนก และโทนสีผ้าทอพื้นเมือง</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="booth-photo-card pattern-asanoha" style="padding: 14px; border-color: var(--gold-hairline); justify-content: space-between;">
+          <div class="pattern-seigaiha" aria-hidden="true" style="height: 8px; border-top: 1px solid var(--gold-hairline); border-bottom: 1px solid rgba(123, 40, 36, 0.14);"></div>
+          <div class="booth-photo-frame" style="height: 318px; box-shadow: inset 0 0 0 1px rgba(184, 149, 82, 0.42);">
+            <img src="assets/booth-concept.jpg" alt="ภาพจำลองการจัดซุ้ม Furoshiki x Kyoyuzen" />
+          </div>
+          <div class="booth-photo-caption" style="padding-top: 6px;">
+            <strong>ภาพจำลองซุ้ม Furoshiki × Kyōyuzen</strong>
+            <span>ซ้าย: โซนห่อผ้า • ขวา: โซนเพนต์ผ้า</span>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 4,
     section: 'Why Kyo-Yuzen',
-    shortTitle: '3. ที่มากิจกรรม',
+    shortTitle: '4. ทำไมเพิ่มเพนต์ผ้า',
     kicker: 'WHY PAINTING & KYO-YUZEN?',
     title: 'เหตุผลที่เพิ่มการเพนต์ผ้าเข้ามา',
     jpSubtitle: 'ทำไมเราเลือกเพนต์ผ้าสไตล์เคียว-ยูเซ็น แทนการสอนพับอย่างเดียวหรือมัดย้อม',
@@ -164,10 +289,10 @@ window.FUROSHIKI_SLIDES = [
       <div class="grid-3">
         <div class="washi-card hinoki-accent">
           <div class="card-illus">
-            <!-- Illustration 1: Folding only (Quick & Empty-handed) -->
             <svg viewBox="0 0 240 84" width="220" height="78" aria-label="Folding Only Illustration">
               <circle cx="62" cy="42" r="24" fill="#FFFFFF" stroke="#7F4C49" stroke-width="2"/>
-              <path d="M62 42 V26 M62 42 L73 48" stroke="#9E332E" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M62 42 V26" stroke="#9E332E" stroke-width="2.2" stroke-linecap="round"/>
+              <path class="illus-clock-hand" d="M62 42 L74 47" stroke="#7B2824" stroke-width="2.2" stroke-linecap="round"/>
               <path d="M102 42 H130" stroke="#7F4C49" stroke-width="2" stroke-dasharray="4 3"/>
               <path d="M126 37 L133 42 L126 47" fill="none" stroke="#7F4C49" stroke-width="2"/>
               <rect x="148" y="22" width="46" height="40" rx="4" fill="#7B2824" opacity="0.18" stroke="#7B2824" stroke-width="1.6" stroke-dasharray="4 3"/>
@@ -179,18 +304,16 @@ window.FUROSHIKI_SLIDES = [
           <ul class="bullet-list">
             <li>สอนพับผ้าฟุโรชิกิใช้เวลาไม่กี่นาทีก็จบ</li>
             <li>คนร่วมงานได้ลองห่อ แต่ไม่มีของติดมือกลับบ้าน</li>
-            <li>กิจกรรมจบเร็ว คนเลยไม่ค่อยได้อยู่นาน</li>
           </ul>
         </div>
 
         <div class="washi-card hinoki-accent">
           <div class="card-illus">
-            <!-- Illustration 2: Shibori Dyeing (Buckets & Water mess) -->
             <svg viewBox="0 0 240 84" width="220" height="78" aria-label="Shibori Mess Illustration">
               <path d="M52 28 H96 L90 64 H58 Z" fill="#7B2824" opacity="0.85" stroke="#7B2824" stroke-width="2"/>
               <path d="M55 36 Q74 42 93 36" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
-              <circle cx="116" cy="58" r="5" fill="#7B2824" opacity="0.35"/>
-              <circle cx="128" cy="64" r="3.5" fill="#7B2824" opacity="0.35"/>
+              <circle class="illus-drop" cx="116" cy="54" r="4.5" fill="#7B2824"/>
+              <circle class="illus-drop" style="animation-delay:0.8s;" cx="128" cy="58" r="3.5" fill="#7B2824"/>
               <path d="M148 22 H194" stroke="#7F4C49" stroke-width="2.5" stroke-linecap="round"/>
               <path d="M158 22 V52 L170 46 L182 52 V22" fill="#9E332E" opacity="0.25" stroke="#9E332E" stroke-width="1.6"/>
               <circle cx="196" cy="24" r="10" fill="#FFFFFF" stroke="#9E332E" stroke-width="2"/>
@@ -201,14 +324,12 @@ window.FUROSHIKI_SLIDES = [
           <h3>ทำไมไม่ทำมัดย้อม (Shibori)</h3>
           <ul class="bullet-list">
             <li>อุปกรณ์เยอะ ทั้งถังย้อม ถุงมือ และราวตากผ้า</li>
-            <li>ต้องใช้พื้นที่ทำงานกว้างกว่าขนาดซุ้มที่มี</li>
             <li>จัดการน้ำย้อมกับน้ำล้างลำบาก เสี่ยงเลอะพื้นที่งาน</li>
           </ul>
         </div>
 
         <div class="washi-card highlight-box">
           <div class="card-illus">
-            <!-- Illustration 3: Kyo-Yuzen Painting (Clean table + flower stencil) -->
             <svg viewBox="0 0 240 84" width="220" height="78" aria-label="Kyo-Yuzen Painting Illustration">
               <rect x="48" y="16" width="54" height="54" rx="4" fill="#FFFFFF" stroke="#D68984" stroke-width="2"/>
               <circle cx="75" cy="43" r="6" fill="#D68984"/>
@@ -226,14 +347,13 @@ window.FUROSHIKI_SLIDES = [
           <span class="step-number-pill">แนวทางที่เลือก</span>
           <h3>เพนต์ผ้าสไตล์ Kyo-Yuzen</h3>
           <ul class="bullet-list">
-            <li>ได้ไอเดียจาก เคียว-ยูเซ็น (京友禅) งานเพนต์และย้อมลายผ้ากิโมโนของเกียวโต</li>
-            <li>ใช้แค่โต๊ะเดียว สะอาด เก็บงานง่าย คุมพื้นที่ได้</li>
-            <li>คนร่วมงานได้วาดลายเองและเอาผ้ากลับไปใช้จริง</li>
+            <li>ได้ไอเดียจาก เคียว-ยูเซ็น (京友禅) งานเพนต์ผ้ากิโมโนของเกียวโต</li>
+            <li>ใช้แค่โต๊ะเดียว สะอาด คุมพื้นที่ง่าย และเอาผ้ากลับไปใช้จริงได้</li>
           </ul>
         </div>
       </div>
 
-      <div class="pattern-shippou" aria-hidden="true" style="height: 7px; margin: 10px 0 8px; border-top: 1px solid var(--gold-hairline); border-bottom: 1px solid var(--border-washi);"></div>
+      <div class="pattern-shippou" aria-hidden="true" style="height: 7px; margin: 12px 0 10px; border-top: 1px solid var(--gold-hairline); border-bottom: 1px solid var(--border-washi);"></div>
 
       <div class="note-banner pattern-seigaiha" style="margin-top: 0;">
         ${ICONS.bulb}
@@ -242,100 +362,252 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 4,
-    section: 'Activity Flow',
-    shortTitle: '4. รูปแบบกิจกรรม',
-    kicker: 'ACTIVITY FLOW',
-    title: '2 กิจกรรมหลักในซุ้ม',
-    jpSubtitle: 'เริ่มจากลงมือเพนต์ลายเอง แล้วเอาไปลองห่อผ้าจริงต่อได้เลย',
+    id: 5,
+    section: 'Activity 1: Painting',
+    shortTitle: '5. กิจกรรมเพนต์ผ้า',
+    kicker: 'ACTIVITY 1: KYO-YUZEN FABRIC PAINTING',
+    title: 'กิจกรรมที่ 1: เวิร์กชอปเพนต์ผ้า 50 × 50 ซม.',
+    jpSubtitle: '京友禅風ペイント体験 (วางสเตนซิล ลงสี และตัดเส้นง่ายๆ บนโต๊ะเดียว)',
     speakerNotes:
-      'หน้างานเราจะแบ่งเป็น 2 โซนต่อเนื่องกันครับ โซนแรกคือเวิร์กชอปเพนต์ผ้าฝ้ายขนาด 50 คูณ 50 เซนติเมตร มีทั้งสีเพนต์ผ้า ปากกาตัดเส้น แล้วก็แผ่นสเตนซิลลายไทย-ญี่ปุ่นไว้ช่วย คนวาดรูปไม่เก่งก็ทำได้สบายครับ พอเสร็จแล้วก็มาต่อโซนสองคือสอนห่อผ้าพื้นฐาน พวกห่อกล่องเบนโตะ ขวดน้ำ หรือผูกเป็นกระเป๋า ใช้ผ้าที่เพนต์เองหรือผ้าตัวอย่างของซุ้มลองห่อได้เลย',
+      'มาดูขั้นตอนกิจกรรมแรกคือการเพนต์ผ้ากันครับ ตามแอนิเมชันทางซ้ายเลย เริ่มจากวางแผ่นสเตนซิลลายไทย-ญี่ปุ่นลงบนผ้าฝ้ายขนาด 50 คูณ 50 เซนติเมตร จากนั้นใช้พู่กันแตะสีเพนต์ผ้าลงสีตามช่อง แล้วยกแผ่นออกใช้ปากกาเพนต์ผ้าตัดเส้นหรือเขียนชื่อตัวเองเพิ่มครับ คนที่ไม่ถนัดวาดรูปก็ทำออกมาสวยได้สบายๆ',
     render: () => `
-      <div class="slide-header" style="margin-bottom: 16px;">
-        <div class="slide-kicker">ACTIVITY FLOW</div>
-        <h2 class="slide-title">2 กิจกรรมหลักในซุ้ม</h2>
-        <div class="slide-subtitle-jp">เริ่มจากลงมือเพนต์ลายเอง แล้วเอาไปลองห่อผ้าจริงต่อได้เลย</div>
+      <div class="slide-header" style="margin-bottom: 14px;">
+        <div class="slide-kicker">ACTIVITY 1: KYO-YUZEN FABRIC PAINTING</div>
+        <h2 class="slide-title">กิจกรรมที่ 1: เวิร์กชอปเพนต์ผ้า 50 × 50 ซม.</h2>
+        <div class="slide-subtitle-jp">วางแผ่นสเตนซิล ลงสีสไตล์เคียว-ยูเซ็น แล้วตัดเส้นรับกลับบ้าน</div>
       </div>
 
-      <div class="grid-2">
-        <div class="washi-card akane-accent" style="padding: 20px 22px;">
-          <div class="card-illus" style="height: 86px;">
-            <!-- Activity 1: 50x50cm Cloth Painting + Stencil -->
-            <svg viewBox="0 0 320 82" width="300" height="76" aria-label="Painting Workshop Illustration">
-              <rect x="28" y="12" width="58" height="58" rx="4" fill="#FFFFFF" stroke="#9E332E" stroke-width="2"/>
-              <text x="57" y="45" text-anchor="middle" fill="#7B2824" font-size="11" font-weight="800">50×50</text>
-              <path d="M98 41 H122" stroke="#7F4C49" stroke-width="2" stroke-dasharray="4 3"/>
-              <rect x="132" y="16" width="52" height="50" rx="6" fill="#F5F4F2" stroke="#7B2824" stroke-width="1.6"/>
-              <path d="M158 24 L165 36 L178 41 L165 46 L158 58 L151 46 L138 41 L151 36 Z" fill="#9E332E" opacity="0.85"/>
-              <path d="M196 41 H220" stroke="#7F4C49" stroke-width="2" stroke-dasharray="4 3"/>
-              <rect x="232" y="22" width="16" height="38" rx="3" fill="#7B2824"/>
-              <rect x="254" y="22" width="16" height="38" rx="3" fill="#9E332E"/>
-              <rect x="276" y="22" width="16" height="38" rx="3" fill="#D68984"/>
-            </svg>
+      <div class="grid-2" style="align-items: stretch; gap: 22px;">
+        <div class="motion-stage-card pattern-shippou">
+          <svg class="motion-svg" viewBox="0 0 460 300" aria-label="Animated Kyo-Yuzen Fabric Painting Demo">
+            <!-- Workshop Table Backdrop -->
+            <rect width="460" height="300" fill="#F4EFE9"/>
+            <!-- Protective Board Underneath -->
+            <rect x="88" y="20" width="284" height="252" rx="6" fill="#E8E3DC" stroke="#CBBFA8" stroke-width="1.5"/>
+
+            <!-- 50x50cm Cotton Cloth -->
+            <rect x="114" y="34" width="232" height="224" rx="4" fill="#FFFFFF" stroke="#7B2824" stroke-width="2"/>
+            <rect x="122" y="42" width="216" height="208" rx="2" fill="none" stroke="#B89552" stroke-width="1" stroke-dasharray="4 3" opacity="0.65"/>
+            <text x="230" y="244" text-anchor="middle" fill="#7F4C49" font-size="10.5" font-weight="800">ผ้าฝ้าย 50 × 50 ซม.</text>
+
+            <!-- Blooming Kyo-Yuzen Floral & Kanok Color Fill -->
+            <g class="paint-motif-fill">
+              <circle cx="230" cy="142" r="52" fill="#7B2824" opacity="0.1"/>
+              <!-- 8-point Thai-Japanese Blossom Petals -->
+              <ellipse cx="230" cy="108" rx="13" ry="24" fill="#7B2824" opacity="0.88"/>
+              <ellipse cx="230" cy="176" rx="13" ry="24" fill="#7B2824" opacity="0.88"/>
+              <ellipse cx="196" cy="142" rx="24" ry="13" fill="#7B2824" opacity="0.88"/>
+              <ellipse cx="264" cy="142" rx="24" ry="13" fill="#7B2824" opacity="0.88"/>
+              <ellipse cx="206" cy="118" rx="11" ry="20" transform="rotate(-45 206 118)" fill="#9E332E" opacity="0.78"/>
+              <ellipse cx="254" cy="118" rx="11" ry="20" transform="rotate(45 254 118)" fill="#9E332E" opacity="0.78"/>
+              <ellipse cx="206" cy="166" rx="11" ry="20" transform="rotate(45 206 166)" fill="#9E332E" opacity="0.78"/>
+              <ellipse cx="254" cy="166" rx="11" ry="20" transform="rotate(-45 254 166)" fill="#9E332E" opacity="0.78"/>
+              <circle cx="230" cy="142" r="14" fill="#B89552"/>
+              <circle cx="230" cy="142" r="6" fill="#FFFFFF"/>
+            </g>
+
+            <!-- Fabric Pen Draw-On Outline -->
+            <g fill="none" stroke="#5C1D1A" stroke-width="2" stroke-linecap="round">
+              <circle class="paint-outline" cx="230" cy="142" r="56" stroke-dasharray="352"/>
+              <path class="paint-outline" d="M230 72 L244 128 L300 142 L244 156 L230 212 L216 156 L160 142 L216 128 Z"/>
+            </g>
+
+            <!-- Translucent Stencil Sheet (Phase 1 -> lifts off in Phase 3) -->
+            <g class="paint-stencil">
+              <rect x="148" y="64" width="164" height="156" rx="6" fill="rgba(255, 255, 255, 0.72)" stroke="#B89552" stroke-width="2" stroke-dasharray="6 3"/>
+              <circle cx="230" cy="142" r="46" fill="none" stroke="#7B2824" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="230" y="80" text-anchor="middle" fill="#7B2824" font-size="10" font-weight="800">STENCIL GUIDE</text>
+            </g>
+
+            <!-- Animated Painting Brush (Phase 2) -->
+            <g class="paint-brush">
+              <path d="M238 134 L318 66 L328 76 L248 144 Z" fill="#8C5B38" stroke="#5C1D1A" stroke-width="1.6"/>
+              <path d="M226 146 L238 134 L248 144 L232 152 Z" fill="#D6C6B4" stroke="#5C1D1A" stroke-width="1.4"/>
+              <path d="M214 156 Q220 144 232 152 Q222 162 214 156 Z" fill="#7B2824"/>
+            </g>
+
+            <!-- Animated Fabric Pen (Phase 3) -->
+            <g class="paint-pen">
+              <rect x="242" y="138" width="96" height="14" rx="4" transform="rotate(-32 242 138)" fill="#5C1D1A"/>
+              <polygon points="228,150 244,137 251,148" fill="#FFFFFF" stroke="#5C1D1A" stroke-width="1.4"/>
+              <circle cx="228" cy="150" r="2.5" fill="#5C1D1A"/>
+            </g>
+
+            <!-- Subtle Finish Accent Dots (Phase 4) -->
+            <g class="paint-sparkle" fill="#B89552">
+              <path d="M150 74 L154 82 L162 86 L154 90 L150 98 L146 90 L138 86 L146 82 Z"/>
+              <path d="M312 184 L315 190 L321 193 L315 196 L312 202 L309 196 L303 193 L309 190 Z"/>
+            </g>
+
+            <!-- Mini Paint Palette on Left Edge -->
+            <g transform="translate(22, 184)">
+              <rect width="46" height="82" rx="6" fill="#FFFFFF" stroke="#7B2824" stroke-width="1.5"/>
+              <circle cx="23" cy="18" r="9" fill="#7B2824"/>
+              <circle cx="23" cy="41" r="9" fill="#9E332E"/>
+              <circle cx="23" cy="64" r="9" fill="#B89552"/>
+            </g>
+          </svg>
+
+          <div class="story-step-bar">
+            <div class="story-step-pill paint-step-1"><strong>1</strong> วางแผ่นสเตนซิล</div>
+            <div class="story-step-pill paint-step-2"><strong>2</strong> ลงสีเพนต์ผ้า</div>
+            <div class="story-step-pill paint-step-3"><strong>3</strong> ตัดเส้นพร้อมใช้</div>
           </div>
-          <span class="step-number-pill">กิจกรรมที่ 1 • Workshop</span>
-          <h3>เพนต์ผ้าลายไทย-ญี่ปุ่น (Kyo-Yuzen)</h3>
-          <p style="margin-bottom: 10px; font-size: 14.5px;">
-            ให้ผู้ร่วมงานลงสีบนผ้าฝ้ายขนาด <strong>50 × 50 ซม.</strong> ด้วยตัวเองแล้วนำกลับบ้าน
-          </p>
-          <ul class="bullet-list" style="gap: 7px;">
-            <li style="font-size: 14px;">เตรียมสีเพนต์ผ้า ปากกาเพนต์ผ้าสำหรับตัดเส้น และแผ่นสเตนซิลลายไทย-ญี่ปุ่นไว้ให้ครบ</li>
-            <li style="font-size: 14px;">มีลายไกด์กับสเตนซิลช่วยวางแบบ คนที่ไม่ถนัดวาดรูปก็เพนต์ออกมาสวยได้</li>
-          </ul>
         </div>
 
-        <div class="washi-card indigo-accent" style="padding: 20px 22px;">
-          <div class="card-illus" style="height: 86px;">
-            <!-- Activity 2: 3 Furoshiki Wrap Styles (Bento, Bottle, Bag) -->
-            <svg viewBox="0 0 320 82" width="300" height="76" aria-label="Furoshiki Wrapping Styles">
-              <!-- Bento Box Wrap -->
-              <g transform="translate(24, 14)">
-                <rect x="8" y="20" width="54" height="30" rx="5" fill="#7B2824"/>
-                <path d="M35 20 C22 6, 12 12, 24 22 Z" fill="#9E332E"/>
-                <path d="M35 20 C48 6, 58 12, 46 22 Z" fill="#9E332E"/>
-                <text x="35" y="64" text-anchor="middle" fill="#7F4C49" font-size="10" font-weight="700">ห่อกล่องเบนโตะ</text>
-              </g>
-              <!-- Bottle Wrap -->
-              <g transform="translate(128, 10)">
-                <rect x="22" y="22" width="26" height="32" rx="6" fill="#9E332E"/>
-                <path d="M27 22 L30 10 H40 L43 22 Z" fill="#7B2824"/>
-                <circle cx="35" cy="10" r="4" fill="#D68984"/>
-                <text x="35" y="68" text-anchor="middle" fill="#7F4C49" font-size="10" font-weight="700">ห่อขวดน้ำ</text>
-              </g>
-              <!-- Bag Wrap -->
-              <g transform="translate(226, 12)">
-                <path d="M16 26 Q16 54 36 54 Q56 54 56 26 Z" fill="#5C1D1A"/>
-                <path d="M24 26 C24 10, 48 10, 48 26" fill="none" stroke="#7B2824" stroke-width="4" stroke-linecap="round"/>
-                <text x="36" y="66" text-anchor="middle" fill="#7F4C49" font-size="10" font-weight="700">ทำกระเป๋าผ้า</text>
-              </g>
-            </svg>
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+          <div class="story-beat-list">
+            <div class="story-beat-item">
+              <span class="story-beat-num">1</span>
+              <div class="story-beat-body">
+                <strong>เลือกลายและวางแผ่นสเตนซิล</strong>
+                มีลายไกด์ไทย-ญี่ปุ่นให้เลือกวางทาบลงบนผ้าฝ้าย 50 × 50 ซม. คนไม่ถนัดวาดรูปก็ทำได้ง่าย
+              </div>
+            </div>
+            <div class="story-beat-item">
+              <span class="story-beat-num">2</span>
+              <div class="story-beat-body">
+                <strong>ลงสีเพนต์ผ้าสไตล์ Kyo-Yuzen</strong>
+                ใช้สีเพนต์ผ้าโทนคราม แดงชาด ทอง และสีอื่นๆ ระบายหรือแตะสีตามช่องลาย
+              </div>
+            </div>
+            <div class="story-beat-item">
+              <span class="story-beat-num">3</span>
+              <div class="story-beat-body">
+                <strong>ตัดเส้นหรือเขียนชื่อด้วยปากกาเพนต์ผ้า</strong>
+                ยกแผ่นสเตนซิลออก เก็บรายละเอียดเส้นให้คม เป่าแห้งแล้วนำกลับบ้านได้จริง
+              </div>
+            </div>
           </div>
-          <span class="step-number-pill indigo">กิจกรรมที่ 2 • Wrapping</span>
-          <h3>สอนห่อผ้าฟุโรชิกิพื้นฐาน</h3>
-          <p style="margin-bottom: 10px; font-size: 14.5px;">
-            สอนวิธีห่อแบบที่ใช้ได้จริงเหมือนทุกปี เช่น ห่อกล่องเบนโตะ ห่อขวดน้ำ และผูกเป็นกระเป๋าผ้า
-          </p>
-          <ul class="bullet-list" style="gap: 7px;">
-            <li style="font-size: 14px;">แวะเข้ามาลองฝึกห่อได้เลย ใช้เวลาแค่รอบละ 5-10 นาที</li>
-            <li style="font-size: 14px;">เอาผ้าที่เพนต์เสร็จแล้วหรือผ้าตัวอย่างของซุ้มมาลองห่อจริงต่อได้ทันที</li>
-          </ul>
+
+          <div class="note-banner pattern-seigaiha" style="margin-top: 0;">
+            ${ICONS.brush}
+            <span>รองใต้ผ้าด้วยกระดาษแข็งหรือฟิวเจอร์บอร์ดทุกที่นั่ง โต๊ะสะอาดไม่เลอะสี</span>
+          </div>
         </div>
-      </div>
-
-      <div class="pattern-seigaiha" aria-hidden="true" style="height: 7px; margin: 10px 0 8px; border-top: 1px solid var(--gold-hairline); border-bottom: 1px solid var(--border-washi);"></div>
-
-      <div class="flow-strip" style="margin-top: 0;">
-        <div class="flow-step-chip pattern-asanoha"><span class="flow-step-num">1</span><span>เดินดูซุ้มธีม Sento</span></div>
-        <div class="flow-step-chip pattern-asanoha"><span class="flow-step-num">2</span><span>เลือกลายและเพนต์ผ้า 50×50 ซม.</span></div>
-        <div class="flow-step-chip pattern-asanoha"><span class="flow-step-num">3</span><span>ลองห่อฟุโรชิกิ</span></div>
-        <div class="flow-step-chip pattern-asanoha"><span class="flow-step-num" style="background:var(--akane);">4</span><span>นำผ้ากลับบ้าน</span></div>
       </div>
     `
   },
   {
-    id: 5,
+    id: 6,
+    section: 'Activity 2: Folding',
+    shortTitle: '6. กิจกรรมสอนห่อผ้า',
+    kicker: 'ACTIVITY 2: FUROSHIKI WRAPPING',
+    title: 'กิจกรรมที่ 2: สอนห่อผ้าฟุโรชิกิพื้นฐาน',
+    jpSubtitle: '風呂敷の包み方体験 (เข้าร่วมฟรี รอบละ 5-10 นาที)',
+    speakerNotes:
+      'ส่วนกิจกรรมที่สองคือสอนห่อผ้าฟุโรชิกิครับ ยังคงเปิดให้ทุกคนแวะเข้ามาลองฟรีเหมือนทุกปี ใช้เวลาแค่รอบละ 5 ถึง 10 นาที ดูตามแอนิเมชันการพับทางซ้ายได้เลยครับ วางของตรงกลางผ้า พับมุมล่างกับบนเข้าหากัน แล้วยกมุมซ้ายขวามาผูกปมสองชั้นด้านบน เอาไปประยุกต์ห่อกล่องเบนโตะ ห่อขวดน้ำ หรือผูกเป็นกระเป๋าผ้าได้เลยครับ',
+    render: () => `
+      <div class="slide-header" style="margin-bottom: 12px;">
+        <div class="slide-kicker">ACTIVITY 2: FUROSHIKI WRAPPING</div>
+        <h2 class="slide-title">กิจกรรมที่ 2: สอนห่อผ้าฟุโรชิกิพื้นฐาน</h2>
+        <div class="slide-subtitle-jp">แวะฝึกห่อได้ฟรีรอบละ 5-10 นาที ใช้ผ้าที่เพนต์เองหรือผ้าตัวอย่างลองห่อต่อได้เลย</div>
+      </div>
+
+      <div class="grid-2" style="align-items: stretch; gap: 20px;">
+        <div class="motion-stage-card pattern-asanoha">
+          <svg class="motion-svg" viewBox="0 0 460 286" aria-label="Animated Furoshiki Cloth Folding Demo">
+            <rect width="460" height="286" fill="#FAF8F5"/>
+
+            <!-- Base Square Diamond Cloth -->
+            <polygon points="230,26 364,146 230,266 96,146" fill="#E8D8D2" stroke="#7B2824" stroke-width="1.8" stroke-dasharray="5 3"/>
+
+            <!-- Fold Guide Arrows (Phase 1) -->
+            <g class="fold-guides" stroke="#B89552" stroke-width="1.8" stroke-dasharray="4 3" fill="none">
+              <line x1="230" y1="246" x2="230" y2="188"/>
+              <line x1="230" y1="46" x2="230" y2="104"/>
+              <line x1="116" y1="146" x2="174" y2="146"/>
+              <line x1="344" y1="146" x2="286" y2="146"/>
+            </g>
+
+            <!-- Center Bento Box -->
+            <rect x="180" y="114" width="100" height="64" rx="8" fill="#5C1D1A" stroke="#B89552" stroke-width="2"/>
+            <line x1="184" y1="138" x2="276" y2="138" stroke="#B89552" stroke-width="1.5" opacity="0.7"/>
+            <text x="230" y="159" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">BENTO</text>
+
+            <!-- Phase 2A: Bottom Corner Folding Up -->
+            <g class="fold-flap-bottom">
+              <polygon points="180,178 280,178 230,262" fill="#7B2824" stroke="#FFFFFF" stroke-width="1.8"/>
+            </g>
+
+            <!-- Phase 2B: Top Corner Folding Down -->
+            <g class="fold-flap-top">
+              <polygon points="180,114 280,114 230,30" fill="#8F302B" stroke="#FFFFFF" stroke-width="1.8"/>
+            </g>
+
+            <!-- Phase 3A: Left Wing Sweeping In -->
+            <g class="fold-wing-left">
+              <polygon points="180,114 180,178 98,146" fill="#7B2824" stroke="#FFFFFF" stroke-width="1.8"/>
+            </g>
+
+            <!-- Phase 3B: Right Wing Sweeping In -->
+            <g class="fold-wing-right">
+              <polygon points="280,114 280,178 362,146" fill="#7B2824" stroke="#FFFFFF" stroke-width="1.8"/>
+            </g>
+
+            <!-- Phase 4: Tied Ma-musubi Knot on Top -->
+            <g class="fold-knot">
+              <path d="M180 120 Q230 144 280 120" fill="none" stroke="#F5E6C8" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M230 116 C204 82, 174 90, 188 118 C196 130, 218 126, 230 116 Z" fill="#5C1D1A" stroke="#FFFFFF" stroke-width="2"/>
+              <path d="M230 116 C256 82, 286 90, 272 118 C264 130, 242 126, 230 116 Z" fill="#5C1D1A" stroke="#FFFFFF" stroke-width="2"/>
+              <ellipse cx="230" cy="117" rx="13" ry="9" fill="#FFFFFF" stroke="#7B2824" stroke-width="2.2"/>
+            </g>
+          </svg>
+
+          <div class="story-step-bar steps-4">
+            <div class="story-step-pill fold-step-1"><strong>1</strong> วางของกลางผ้า</div>
+            <div class="story-step-pill fold-step-2"><strong>2</strong> พับมุมล่าง-บน</div>
+            <div class="story-step-pill fold-step-3"><strong>3</strong> ยกมุมซ้าย-ขวา</div>
+            <div class="story-step-pill fold-step-4"><strong>4</strong> ผูกปมสองชั้น</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+          <div class="washi-card indigo-accent" style="padding: 16px 20px;">
+            <span class="step-number-pill indigo">3 แบบยอดนิยมที่สอนในซุ้ม</span>
+            <div class="wrap-mini-grid" style="margin-top: 6px;">
+              <div class="wrap-mini-chip">
+                <svg viewBox="0 0 70 58" width="60" height="50" aria-hidden="true">
+                  <rect x="8" y="22" width="54" height="28" rx="5" fill="#7B2824"/>
+                  <path d="M35 22 C22 8, 12 14, 24 24 Z" fill="#9E332E"/>
+                  <path d="M35 22 C48 8, 58 14, 46 24 Z" fill="#9E332E"/>
+                </svg>
+                <span>ห่อกล่องเบนโตะ</span>
+              </div>
+              <div class="wrap-mini-chip">
+                <svg viewBox="0 0 70 58" width="60" height="50" aria-hidden="true">
+                  <rect x="22" y="22" width="26" height="30" rx="6" fill="#9E332E"/>
+                  <path d="M27 22 L30 10 H40 L43 22 Z" fill="#7B2824"/>
+                  <circle cx="35" cy="10" r="4" fill="#B89552"/>
+                </svg>
+                <span>ห่อขวดน้ำ</span>
+              </div>
+              <div class="wrap-mini-chip">
+                <svg viewBox="0 0 70 58" width="60" height="50" aria-hidden="true">
+                  <path d="M15 26 Q15 52 35 52 Q55 52 55 26 Z" fill="#5C1D1A"/>
+                  <path d="M23 26 C23 10, 47 10, 47 26" fill="none" stroke="#7B2824" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <span>ทำกระเป๋าผ้า</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="washi-card akane-accent" style="padding: 16px 20px;">
+            <h3 style="margin-bottom: 6px;">ลำดับกิจกรรมทั้งหมดในซุ้ม</h3>
+            <ul class="bullet-list" style="gap: 6px;">
+              <li style="font-size: 14px;">เดินดูมุมโรงอาบน้ำ Sento และผ้าตัวอย่างลายไทย-ญี่ปุ่น</li>
+              <li style="font-size: 14px;">เพนต์ผ้าฝ้าย 50 × 50 ซม. หรือข้ามมาฝึกห่อผ้าฟรีได้ทันที</li>
+              <li style="font-size: 14px;">ทดลองห่อด้วยผ้าที่เพนต์เองหรือผ้าตัวอย่างของซุ้มแล้วรับกลับบ้าน</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 7,
     section: 'Budget Part 1',
-    shortTitle: '5. งบผ้าและสี',
+    shortTitle: '7. งบผ้าและสี',
     kicker: 'ESTIMATED COST: PART 1',
     title: 'งบประมาณส่วนที่ 1: ผ้าและสีเพนต์ผ้า',
     jpSubtitle: 'ราคาผ้าฝ้ายขนาด 50 × 50 ซม. และสีเพนต์ผ้าสำหรับจัดเวิร์กชอป',
@@ -401,6 +673,10 @@ window.FUROSHIKI_SLIDES = [
             <text x="154" y="133" text-anchor="middle" fill="#9E332E" font-size="11" font-weight="800">ผืนที่ 4</text>
             <text x="154" y="148" text-anchor="middle" fill="#7F4C49" font-size="9.5">50 × 50 ซม.</text>
 
+            <!-- Animated Cutting Guide Lines -->
+            <line class="illus-cut-line" x1="110" y1="16" x2="110" y2="176" stroke="#B89552" stroke-width="2" stroke-dasharray="5 4"/>
+            <line class="illus-cut-line" x1="20" y1="96" x2="200" y2="96" stroke="#B89552" stroke-width="2" stroke-dasharray="5 4"/>
+
             <text x="110" y="198" text-anchor="middle" fill="#7B2824" font-size="11.5" font-weight="800">ตัดได้ 4 ผืน/เมตร (~9-25 บ./ผืน)</text>
           </svg>
         </div>
@@ -413,9 +689,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 6,
+    id: 8,
     section: 'Budget Part 2',
-    shortTitle: '6. ปากกาและสเตนซิล',
+    shortTitle: '8. ปากกาและสเตนซิล',
     kicker: 'ESTIMATED COST: PART 2',
     title: 'งบประมาณส่วนที่ 2: ปากกาและแผ่นสเตนซิล',
     jpSubtitle: 'อุปกรณ์ตัดเส้น เขียนชื่อ และแม่พิมพ์ลาย (ปรับเพิ่มลดได้ตามงบ)',
@@ -431,7 +707,6 @@ window.FUROSHIKI_SLIDES = [
       <div class="grid-2">
         <div class="washi-card indigo-accent" style="padding: 20px 22px;">
           <div class="card-illus" style="height: 80px;">
-            <!-- Fabric Pen Illustration -->
             <svg viewBox="0 0 280 74" width="260" height="70" aria-label="Fabric Markers Illustration">
               <g transform="translate(26, 16)">
                 <rect x="0" y="6" width="110" height="16" rx="4" fill="#7B2824"/>
@@ -464,7 +739,6 @@ window.FUROSHIKI_SLIDES = [
 
         <div class="washi-card akane-accent" style="padding: 20px 22px;">
           <div class="card-illus" style="height: 80px;">
-            <!-- Stencil Sheet Illustration -->
             <svg viewBox="0 0 280 74" width="260" height="70" aria-label="Stencil Sheet Illustration">
               <rect x="34" y="10" width="94" height="54" rx="5" fill="#FFFFFF" stroke="#7B2824" stroke-width="1.8"/>
               <path d="M81 18 L89 31 L103 37 L89 43 L81 56 L73 43 L59 37 L73 31 Z" fill="none" stroke="#9E332E" stroke-width="1.8" stroke-dasharray="3 2"/>
@@ -498,9 +772,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 7,
+    id: 9,
     section: 'Cost Recovery',
-    shortTitle: '7. คำนวณงบประมาณ',
+    shortTitle: '9. คำนวณงบประมาณ',
     kicker: 'COST RECOVERY & BUDGET SIMULATOR',
     title: 'ลองคำนวณงบและค่าเข้าร่วม',
     jpSubtitle: 'สอนห่อผ้าฟรีเหมือนทุกปี ส่วนเวิร์กชอปเพนต์ผ้าลองปรับตัวเลขดูต้นทุนจริงตรงนี้ได้เลย',
@@ -584,9 +858,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 8,
+    id: 10,
     section: 'Zero-Cost Alternative',
-    shortTitle: '8. ทางเลือกงบ 0 บาท',
+    shortTitle: '10. ทางเลือกงบ 0 บาท',
     kicker: 'ZERO-COST DIGITAL ALTERNATIVE',
     title: 'ทางเลือกงบ 0 บาท: เว็บออกแบบผ้าฟุโรชิกิ',
     jpSubtitle: 'ใช้เป็นกิจกรรมหลักตอนงบจำกัด หรือวางเป็นจุดลองจัดลายก่อนเพนต์ผ้าจริงก็ได้',
@@ -650,9 +924,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 9,
+    id: 11,
     section: 'Summary & Q&A',
-    shortTitle: '9. สรุป & Q&A',
+    shortTitle: '11. สรุป & Q&A',
     kicker: 'SUMMARY & DISCUSSION',
     title: 'สรุปแผนฝ่ายฟุโรชิกิ & พูดคุยเพิ่มเติม',
     jpSubtitle: 'ภาพรวม 3 เรื่องหลักของซุ้ม และจุดที่เตรียมรับมือไว้แล้วหน้างาน',

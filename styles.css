@@ -2036,6 +2036,336 @@ body.ctrl-body {
   animation: modalReveal 0.24s var(--ease-silk) both;
 }
 
+/* ==========================================================================
+   STORYTELLING MOTION SCENES (Sento Bathhouse, Kyo-Yuzen Paint, Furoshiki Fold)
+   ========================================================================== */
+.motion-stage-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--washi-card);
+  border: 1px solid var(--border-washi);
+  border-top: 3.5px solid var(--indigo);
+  border-radius: 4px;
+  padding: 14px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  box-shadow: inset 0 0 0 1px rgba(184, 149, 82, 0.16), var(--shadow-soft);
+}
+
+.motion-stage-card svg.motion-svg {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  max-height: 315px;
+  display: block;
+  border-radius: 3px;
+  border: 1px solid rgba(123, 40, 36, 0.14);
+  background: #FAF8F5;
+}
+
+.story-step-bar {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.story-step-bar.steps-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.story-step-pill {
+  padding: 7px 8px;
+  border-radius: 3px;
+  background: var(--washi-warm);
+  border: 1px solid var(--border-washi);
+  color: var(--sumi-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.3;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.story-step-pill strong {
+  color: var(--indigo);
+  margin-right: 4px;
+}
+
+.story-beat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.story-beat-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 15px;
+  background: var(--washi-card);
+  border: 1px solid var(--border-washi);
+  border-left: 3.5px solid var(--indigo);
+  border-radius: 4px;
+  box-shadow: var(--shadow-soft);
+}
+
+.story-beat-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  background: var(--indigo);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  box-shadow: inset 0 -2px 0 var(--kinpaku);
+}
+
+.story-beat-body {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sumi);
+}
+
+.story-beat-body strong {
+  display: block;
+  font-size: 15px;
+  color: var(--indigo);
+  margin-bottom: 2px;
+}
+
+.wrap-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wrap-mini-chip {
+  background: var(--washi-warm);
+  border: 1px solid var(--border-washi);
+  border-top: 2px solid var(--kinpaku-hairline);
+  border-radius: 4px;
+  padding: 9px 8px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--indigo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+/* --- Scene 1: Sento Bathhouse Motion (Noren Sway + Steam + Bundle + Synced Beats) --- */
+@keyframes norenSwayA {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(1.9deg); }
+  70% { transform: rotate(-1.3deg); }
+}
+
+@keyframes norenSwayB {
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(-1.7deg); }
+  75% { transform: rotate(1.5deg); }
+}
+
+@keyframes steamFloat {
+  0% { opacity: 0; transform: translateY(16px) scale(0.92); }
+  30% { opacity: 0.58; }
+  75% { opacity: 0.34; }
+  100% { opacity: 0; transform: translateY(-28px) scale(1.08); }
+}
+
+@keyframes sentoBundleBreath {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.025); }
+}
+
+@keyframes beatHighlight3A {
+  0%, 31% { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
+  34%, 100% { background: var(--washi-warm); color: var(--sumi-muted); border-color: var(--border-washi); }
+}
+
+@keyframes beatHighlight3B {
+  0%, 31%, 66%, 100% { background: var(--washi-warm); color: var(--sumi-muted); border-color: var(--border-washi); }
+  34%, 64% { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
+}
+
+@keyframes beatHighlight3C {
+  0%, 64% { background: var(--washi-warm); color: var(--sumi-muted); border-color: var(--border-washi); }
+  67%, 98% { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
+  100% { background: var(--washi-warm); color: var(--sumi-muted); border-color: var(--border-washi); }
+}
+
+.sento-noren-1 { transform-box: fill-box; transform-origin: 50% 0%; animation: norenSwayA 4.6s ease-in-out infinite; }
+.sento-noren-2 { transform-box: fill-box; transform-origin: 50% 0%; animation: norenSwayB 5.1s ease-in-out 0.35s infinite; }
+.sento-noren-3 { transform-box: fill-box; transform-origin: 50% 0%; animation: norenSwayA 4.8s ease-in-out 0.7s infinite; }
+
+.sento-steam-1 { animation: steamFloat 3.8s ease-in-out infinite; }
+.sento-steam-2 { animation: steamFloat 4.2s ease-in-out 1.2s infinite; }
+.sento-steam-3 { animation: steamFloat 3.9s ease-in-out 2.3s infinite; }
+
+.sento-bundle { transform-box: fill-box; transform-origin: 50% 80%; animation: sentoBundleBreath 4.2s ease-in-out infinite; }
+
+.beat-3-1 { animation: beatHighlight3A 9s ease infinite; }
+.beat-3-2 { animation: beatHighlight3B 9s ease infinite; }
+.beat-3-3 { animation: beatHighlight3C 9s ease infinite; }
+.beat-3-1 strong, .beat-3-2 strong, .beat-3-3 strong { color: inherit; }
+
+/* --- Scene 2: Kyo-Yuzen Painting Motion (8s Synchronized Cycle) --- */
+@keyframes stencilPlace {
+  0% { opacity: 0; transform: translateY(-26px) scale(0.96); }
+  12%, 58% { opacity: 0.92; transform: translateY(0) scale(1); }
+  70%, 100% { opacity: 0; transform: translateY(-22px) scale(0.97); }
+}
+
+@keyframes brushStroke {
+  0%, 14% { opacity: 0; transform: translate(54px, -28px) rotate(-18deg); }
+  20% { opacity: 1; transform: translate(12px, -8px) rotate(-8deg); }
+  30% { opacity: 1; transform: translate(-18px, 14px) rotate(6deg); }
+  40% { opacity: 1; transform: translate(18px, 18px) rotate(-10deg); }
+  50% { opacity: 1; transform: translate(-10px, -14px) rotate(4deg); }
+  58%, 100% { opacity: 0; transform: translate(62px, -32px) rotate(-20deg); }
+}
+
+@keyframes motifColorBloom {
+  0%, 18% { opacity: 0; transform: scale(0.75); }
+  46%, 92% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.95); }
+}
+
+@keyframes penTraceMove {
+  0%, 60% { opacity: 0; transform: translate(48px, 24px) rotate(12deg); }
+  66% { opacity: 1; transform: translate(16px, -6px) rotate(0deg); }
+  76% { opacity: 1; transform: translate(-16px, 14px) rotate(-8deg); }
+  84% { opacity: 1; transform: translate(10px, 22px) rotate(4deg); }
+  90%, 100% { opacity: 0; transform: translate(56px, 28px) rotate(14deg); }
+}
+
+@keyframes outlineDraw {
+  0%, 62% { stroke-dashoffset: 340; opacity: 0; }
+  65% { opacity: 1; }
+  85%, 94% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes paintSparkle {
+  0%, 82%, 100% { opacity: 0; transform: scale(0.6); }
+  90% { opacity: 1; transform: scale(1.1); }
+}
+
+.paint-stencil { transform-box: fill-box; transform-origin: center; animation: stencilPlace 8s var(--ease-editorial) infinite; }
+.paint-brush { transform-box: fill-box; transform-origin: 20% 80%; animation: brushStroke 8s ease-in-out infinite; }
+.paint-motif-fill { transform-box: fill-box; transform-origin: center; animation: motifColorBloom 8s ease-out infinite; }
+.paint-pen { transform-box: fill-box; transform-origin: 20% 80%; animation: penTraceMove 8s ease-in-out infinite; }
+.paint-outline { stroke-dasharray: 340; stroke-dashoffset: 340; animation: outlineDraw 8s ease-in-out infinite; }
+.paint-sparkle { transform-box: fill-box; transform-origin: center; animation: paintSparkle 8s ease-in-out infinite; }
+
+.paint-step-1 { animation: beatHighlight3A 8s ease infinite; }
+.paint-step-2 { animation: beatHighlight3B 8s ease infinite; }
+.paint-step-3 { animation: beatHighlight3C 8s ease infinite; }
+.paint-step-1 strong, .paint-step-2 strong, .paint-step-3 strong { color: inherit; }
+
+/* --- Scene 3: Furoshiki Folding Motion (8s 4-Phase Synchronized Cycle) --- */
+@keyframes foldGuidePulse {
+  0%, 24% { opacity: 0.72; }
+  30%, 100% { opacity: 0; }
+}
+
+@keyframes foldFlapBottom {
+  0%, 20% { opacity: 1; transform: translateY(0) scaleY(1); }
+  34%, 92% { opacity: 1; transform: translateY(-56px) scaleY(-0.78); }
+  100% { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+@keyframes foldFlapTop {
+  0%, 30% { opacity: 1; transform: translateY(0) scaleY(1); }
+  46%, 92% { opacity: 1; transform: translateY(56px) scaleY(-0.78); }
+  100% { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+@keyframes foldWingLeft {
+  0%, 48% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  68%, 92% { opacity: 1; transform: translate(62px, -36px) rotate(32deg); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes foldWingRight {
+  0%, 48% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  68%, 92% { opacity: 1; transform: translate(-62px, -36px) rotate(-32deg); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes foldKnotTie {
+  0%, 66% { opacity: 0; transform: scale(0.55) translateY(8px); }
+  76%, 92% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0.75) translateY(4px); }
+}
+
+@keyframes beat4A {
+  0%, 23% { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
+  25%, 100% { background: var(--washi-warm); color: var(--sumi-muted); border-color: var(--border-washi); }
+}
+
+@keyframes beat4B {
+  0%, 23%, 49%, 100% { background: var(--washi-warm); color: var(--sumi-muted); border-color: var(--border-washi); }
+  25%, 47% { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
+}
+
+@keyframes beat4C {
+  0%, 47%, 74%, 100% { background: var(--washi-warm); color: var(--sumi-muted); border-color: var(--border-washi); }
+  49%, 72% { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
+}
+
+@keyframes beat4D {
+  0%, 72% { background: var(--washi-warm); color: var(--sumi-muted); border-color: var(--border-washi); }
+  74%, 97% { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
+  100% { background: var(--washi-warm); color: var(--sumi-muted); border-color: var(--border-washi); }
+}
+
+.fold-guides { animation: foldGuidePulse 8s ease-in-out infinite; }
+.fold-flap-bottom { transform-box: fill-box; transform-origin: 50% 0%; animation: foldFlapBottom 8s var(--ease-editorial) infinite; }
+.fold-flap-top { transform-box: fill-box; transform-origin: 50% 100%; animation: foldFlapTop 8s var(--ease-editorial) infinite; }
+.fold-wing-left { transform-box: fill-box; transform-origin: 100% 50%; animation: foldWingLeft 8s var(--ease-editorial) infinite; }
+.fold-wing-right { transform-box: fill-box; transform-origin: 0% 50%; animation: foldWingRight 8s var(--ease-editorial) infinite; }
+.fold-knot { transform-box: fill-box; transform-origin: center; animation: foldKnotTie 8s var(--ease-editorial) infinite; }
+
+.fold-step-1 { animation: beat4A 8s ease infinite; }
+.fold-step-2 { animation: beat4B 8s ease infinite; }
+.fold-step-3 { animation: beat4C 8s ease infinite; }
+.fold-step-4 { animation: beat4D 8s ease infinite; }
+.fold-step-1 strong, .fold-step-2 strong, .fold-step-3 strong, .fold-step-4 strong { color: inherit; }
+
+/* Subtle Micro-Motion for Slide 4 & Slide 7 SVG Illustrations */
+@keyframes clockTick {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(35deg); }
+}
+
+@keyframes dropFall {
+  0% { opacity: 0; transform: translateY(-4px); }
+  45% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes cutDashFlow {
+  to { stroke-dashoffset: -18; }
+}
+
+.illus-clock-hand { transform-box: fill-box; transform-origin: 0% 100%; animation: clockTick 3.2s ease-in-out infinite; }
+.illus-drop { animation: dropFall 2.2s ease-in infinite; }
+.illus-cut-line { animation: cutDashFlow 1.8s linear infinite; }
+
 /* Respect Reduced Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
   .slide-content,

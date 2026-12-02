@@ -257,7 +257,7 @@
     <section class="ctrl-card">
       <div class="ctrl-card-head">
         <h2>ควบคุมสไลด์</h2>
-        <span class="ctrl-slide-badge" id="currentSlideBadge">สไลด์ 1 / 9</span>
+        <span class="ctrl-slide-badge" id="currentSlideBadge">สไลด์ 1 / 11</span>
       </div>
       <div class="ctrl-strip pattern-seigaiha" aria-hidden="true"></div>
       <div class="ctrl-nav-row">
@@ -283,7 +283,7 @@
     <!-- Quick Jump Grid -->
     <section class="ctrl-card">
       <div class="ctrl-card-head">
-        <h2>ข้ามไปสไลด์ (1–9)</h2>
+        <h2 id="jumpHeading">ข้ามไปสไลด์ (1-11)</h2>
       </div>
       <div class="slide-pills" id="slidePills"></div>
     </section>
@@ -321,6 +321,8 @@
         activeSlideIdx = Math.max(0, Math.min(idx, slides.length - 1));
         const s = slides[activeSlideIdx];
         currentSlideBadge.textContent = `สไลด์ ${activeSlideIdx + 1} / ${slides.length}`;
+        const jumpHeading = document.getElementById('jumpHeading');
+        if (jumpHeading) jumpHeading.textContent = `ข้ามไปสไลด์ (1-${slides.length})`;
         speakerNotesBox.innerHTML = s ? `<strong>${s.title}</strong><br/><br/>${s.speakerNotes}` : '';
 
         slidePills.innerHTML = slides.map((item, i) => `
@@ -354,7 +356,7 @@
             <div class="host-item ${sync.activeHostId === h.hostId ? 'active' : ''}" data-id="${h.hostId}">
               <div>
                 <div style="font-weight:800; font-size:14px; color:var(--indigo);">${h.name || h.hostId}</div>
-                <div style="font-size:11.5px; color:var(--sumi-muted);">ID: ${h.hostId} • สไลด์ ${(h.slideIndex || 0) + 1}/${h.totalSlides || 9} (${h.source || 'lan'})</div>
+                <div style="font-size:11.5px; color:var(--sumi-muted);">ID: ${h.hostId} • สไลด์ ${(h.slideIndex || 0) + 1}/${h.totalSlides || slides.length} (${h.source || 'lan'})</div>
               </div>
               <span class="btn-small">${sync.activeHostId === h.hostId ? 'เชื่อมต่อแล้ว' : 'เชื่อมต่อ'}</span>
             </div>
