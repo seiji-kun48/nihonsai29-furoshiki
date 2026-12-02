@@ -2366,6 +2366,321 @@ body.ctrl-body {
 .illus-drop { animation: dropFall 2.2s ease-in infinite; }
 .illus-cut-line { animation: cutDashFlow 1.8s linear infinite; }
 
+/* ==========================================================================
+   SLIDE 1: CINEMATIC CHARACTER STORY INTRO (13.5s 4-Act Motion + Finale Hold)
+   ========================================================================== */
+.intro-shell {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 0;
+}
+
+.intro-cinema-frame {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #FAF8F5;
+  border: 1.5px solid var(--border-washi);
+  border-top: 3.5px solid var(--indigo);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(184, 149, 82, 0.24), var(--shadow-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-cinema-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.intro-timeline-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(123, 40, 36, 0.12);
+  z-index: 6;
+}
+
+.intro-timeline-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--indigo) 0%, var(--kinpaku) 100%);
+  animation: introTimelineRun 13.5s linear forwards;
+}
+
+.intro-bottom-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 16px;
+  background: var(--washi-card);
+  border: 1px solid var(--border-washi);
+  border-left: 4px solid var(--indigo);
+  border-radius: 4px;
+  box-shadow: var(--shadow-soft);
+}
+
+.intro-caption-stack {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+}
+
+.intro-caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-caption-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--kinpaku);
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.intro-caption-text {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sumi);
+  line-height: 1.35;
+}
+
+.intro-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.intro-action-btn {
+  padding: 7px 14px;
+  border-radius: 3px;
+  border: 1px solid var(--border-washi);
+  background: var(--washi-warm);
+  color: var(--indigo);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+}
+
+.intro-action-btn:hover {
+  background: var(--indigo);
+  color: #FFFFFF;
+  border-color: var(--indigo);
+}
+
+.intro-action-btn:active {
+  transform: scale(0.97);
+}
+
+.intro-action-btn.primary {
+  background: var(--indigo);
+  color: #FFFFFF;
+  border-color: var(--indigo);
+  border-bottom: 2px solid var(--kinpaku);
+}
+
+.intro-action-btn.primary:hover {
+  background: var(--indigo-mid);
+}
+
+/* --- Intro Timeline & Caption Visibility Keyframes (13.5s Total) --- */
+@keyframes introTimelineRun {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes introScene1Vis {
+  0% { opacity: 0; }
+  4%, 25% { opacity: 1; }
+  29%, 100% { opacity: 0; }
+}
+
+@keyframes introScene2Vis {
+  0%, 26% { opacity: 0; }
+  30%, 52% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+@keyframes introScene3Vis {
+  0%, 53% { opacity: 0; }
+  57%, 77% { opacity: 1; }
+  81%, 100% { opacity: 0; }
+}
+
+@keyframes introScene4Vis {
+  0%, 78% { opacity: 0; }
+  83%, 100% { opacity: 1; }
+}
+
+@keyframes introCaption1 {
+  0% { opacity: 0; transform: translateY(6px); }
+  4%, 25% { opacity: 1; transform: translateY(0); }
+  28%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes introCaption2 {
+  0%, 27% { opacity: 0; transform: translateY(6px); }
+  31%, 52% { opacity: 1; transform: translateY(0); }
+  55%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes introCaption3 {
+  0%, 54% { opacity: 0; transform: translateY(6px); }
+  58%, 77% { opacity: 1; transform: translateY(0); }
+  80%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes introCaption4 {
+  0%, 79% { opacity: 0; transform: translateY(6px); }
+  84%, 100% { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Act 1: Character Walking to Sento with Furoshiki Bundle --- */
+@keyframes charWalkAcross {
+  0% { transform: translateX(-110px); }
+  26%, 100% { transform: translateX(300px); }
+}
+
+@keyframes charWalkBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes legSwingL {
+  0%, 100% { transform: rotate(-16deg); }
+  50% { transform: rotate(18deg); }
+}
+
+@keyframes legSwingR {
+  0%, 100% { transform: rotate(18deg); }
+  50% { transform: rotate(-16deg); }
+}
+
+@keyframes armCarrySwing {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(10deg); }
+}
+
+/* --- Act 2: Character Painting Kyo-Yuzen Motif at Workshop Table --- */
+@keyframes paintArmSweep {
+  0%, 28% { transform: rotate(-18deg); }
+  36% { transform: rotate(14deg); }
+  42% { transform: rotate(-8deg); }
+  48% { transform: rotate(16deg); }
+  55%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes introClothBloom {
+  0%, 32% { opacity: 0; transform: scale(0.55); }
+  48%, 100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes introPaintSpark {
+  0%, 38%, 55%, 100% { opacity: 0; transform: scale(0.5); }
+  47% { opacity: 1; transform: scale(1.15); }
+}
+
+/* --- Act 3: Character Wrapping & Raising Finished Furoshiki Bundle --- */
+@keyframes wrapArmLeft {
+  0%, 55% { transform: rotate(22deg); }
+  66% { transform: rotate(-16deg); }
+  74%, 100% { transform: rotate(-28deg); }
+}
+
+@keyframes wrapArmRight {
+  0%, 55% { transform: rotate(-22deg); }
+  66% { transform: rotate(16deg); }
+  74%, 100% { transform: rotate(28deg); }
+}
+
+@keyframes wrapBundleLift {
+  0%, 56% { opacity: 0; transform: translateY(28px) scale(0.75); }
+  66% { opacity: 1; transform: translateY(6px) scale(0.96); }
+  74%, 100% { opacity: 1; transform: translateY(-16px) scale(1.06); }
+}
+
+@keyframes charCheerBounce {
+  0%, 66%, 100% { transform: translateY(0); }
+  72% { transform: translateY(-8px); }
+  77% { transform: translateY(0); }
+}
+
+/* --- Act 4: Finale Reveal & Character Waving --- */
+@keyframes finaleTitleIn {
+  0%, 80% { opacity: 0; transform: translateY(18px) scale(0.96); }
+  90%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes finaleHankoDrop {
+  0%, 82% { opacity: 0; transform: scale(1.35) rotate(-10deg); }
+  91%, 100% { opacity: 1; transform: scale(1) rotate(-3deg); }
+}
+
+@keyframes charWaveArm {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(24deg); }
+}
+
+@keyframes finaleCranesIn {
+  0%, 80% { opacity: 0; transform: translate(-40px, 24px); }
+  94%, 100% { opacity: 0.8; transform: translate(0, 0); }
+}
+
+.intro-scene-1 { animation: introScene1Vis 13.5s ease-in-out forwards; }
+.intro-scene-2 { animation: introScene2Vis 13.5s ease-in-out forwards; }
+.intro-scene-3 { animation: introScene3Vis 13.5s ease-in-out forwards; }
+.intro-scene-4 { animation: introScene4Vis 13.5s ease-in-out forwards; }
+
+.intro-cap-1 { animation: introCaption1 13.5s ease-in-out forwards; }
+.intro-cap-2 { animation: introCaption2 13.5s ease-in-out forwards; }
+.intro-cap-3 { animation: introCaption3 13.5s ease-in-out forwards; }
+.intro-cap-4 { animation: introCaption4 13.5s ease-in-out forwards; }
+
+.intro-walker-track { animation: charWalkAcross 13.5s linear forwards; }
+.intro-walker-bob { animation: charWalkBob 0.52s ease-in-out infinite; }
+.intro-leg-l { transform-box: fill-box; transform-origin: 50% 0%; animation: legSwingL 0.52s ease-in-out infinite; }
+.intro-leg-r { transform-box: fill-box; transform-origin: 50% 0%; animation: legSwingR 0.52s ease-in-out infinite; }
+.intro-arm-carry { transform-box: fill-box; transform-origin: 20% 10%; animation: armCarrySwing 0.52s ease-in-out infinite; }
+
+.intro-paint-arm { transform-box: fill-box; transform-origin: 15% 20%; animation: paintArmSweep 13.5s ease-in-out forwards; }
+.intro-cloth-bloom { transform-box: fill-box; transform-origin: center; animation: introClothBloom 13.5s var(--ease-editorial) forwards; }
+.intro-paint-spark { transform-box: fill-box; transform-origin: center; animation: introPaintSpark 13.5s ease-in-out forwards; }
+
+.intro-wrap-arm-l { transform-box: fill-box; transform-origin: 85% 25%; animation: wrapArmLeft 13.5s var(--ease-editorial) forwards; }
+.intro-wrap-arm-r { transform-box: fill-box; transform-origin: 15% 25%; animation: wrapArmRight 13.5s var(--ease-editorial) forwards; }
+.intro-wrap-bundle { transform-box: fill-box; transform-origin: center; animation: wrapBundleLift 13.5s var(--ease-editorial) forwards; }
+.intro-cheer-body { animation: charCheerBounce 13.5s ease-in-out forwards; }
+
+.intro-finale-title { transform-box: fill-box; transform-origin: center; animation: finaleTitleIn 13.5s var(--ease-silk) forwards; }
+.intro-finale-hanko { transform-box: fill-box; transform-origin: center; animation: finaleHankoDrop 13.5s var(--ease-silk) forwards; }
+.intro-wave-arm { transform-box: fill-box; transform-origin: 20% 85%; animation: charWaveArm 1.1s ease-in-out infinite; }
+.intro-finale-cranes { animation: finaleCranesIn 13.5s var(--ease-silk) forwards; }
+
 /* Respect Reduced Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
   .slide-content,
@@ -2379,6 +2694,13 @@ body.ctrl-body {
   .val-pop,
   #miniFuroPreview {
     animation: none !important;
+  }
+  .intro-scene-4,
+  .intro-cap-4,
+  .intro-finale-title,
+  .intro-finale-hanko,
+  .intro-finale-cranes {
+    opacity: 1 !important;
   }
   .progress-fill,
   .hanko-mark,

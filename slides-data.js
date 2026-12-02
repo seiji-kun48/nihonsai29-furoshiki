@@ -17,13 +17,336 @@ const ICONS = {
 window.FUROSHIKI_SLIDES = [
   {
     id: 1,
+    section: 'Story Intro',
+    shortTitle: '1. Intro เล่าเรื่อง',
+    kicker: 'OPENING MOTION STORY • NIHONSAI CMRU 29',
+    title: 'Intro เล่าเรื่อง: จากโรงอาบน้ำ สู่ผ้าห่อฝีมือเรา',
+    jpSubtitle: 'ものがたり (แอนิเมชันเปิดตัวก่อนเข้าสู่เนื้อหา)',
+    speakerNotes:
+      '[0-3 วิ] เปิดด้วยภาพจำลองหน้าโรงอาบน้ำญี่ปุ่นครับ เดิมทีคนญี่ปุ่นพกผ้าสี่เหลี่ยมผืนนี้เดินไปห่อเสื้อผ้าที่โรงอาบน้ำ Sento ทุกวัน [4-7 วิ] ปีนี้ฝ่ายฟุโรชิกิเลยอยากชวนคนร่วมงานมาต่อยอดผ้าผืนนี้ ด้วยการลงมือเพนต์ลายไทย-ญี่ปุ่นสไตล์เคียว-ยูเซ็นด้วยตัวเอง [8-11 วิ] เพนต์เสร็จแล้วก็ลองพับ ห่อ และผูกปมด้วยสองมือ เอากลับไปใช้ได้จริง [11 วิ+] พร้อมแล้วเดี๋ยวกดไปดูรายละเอียดแผนจัดซุ้มกันเลยครับ (กดปุ่มเล่น Intro ซ้ำบนมือถือได้ทุกเมื่อ)',
+    render: () => `
+      <div class="intro-shell">
+        <div class="intro-cinema-frame pattern-asanoha">
+          <svg viewBox="0 0 1120 460" aria-label="Animated Character Story Intro">
+            <!-- Warm Sky & Editorial Paper Backdrop -->
+            <rect width="1120" height="460" fill="#FAF8F5"/>
+            <circle cx="870" cy="118" r="76" fill="#7B2824" opacity="0.09"/>
+            <line x1="0" y1="382" x2="1120" y2="382" stroke="#D8CFC4" stroke-width="2"/>
+            <rect x="0" y="382" width="1120" height="78" fill="#EFEAE3"/>
+
+            <!-- ==================== ACT 1: WALKING TO SENTO ==================== -->
+            <g class="intro-scene-1">
+              <!-- Hanging Street Lantern -->
+              <line x1="210" y1="0" x2="210" y2="76" stroke="#5C1D1A" stroke-width="3"/>
+              <ellipse cx="210" cy="112" rx="30" ry="40" fill="#FFFFFF" stroke="#7B2824" stroke-width="3"/>
+              <rect x="194" y="68" width="32" height="9" rx="2" fill="#5C1D1A"/>
+              <rect x="194" y="148" width="32" height="9" rx="2" fill="#5C1D1A"/>
+              <text x="210" y="122" text-anchor="middle" fill="#7B2824" font-family="Noto Serif JP, serif" font-size="26" font-weight="900">湯</text>
+
+              <!-- Traditional Sento Bathhouse Entrance on Right -->
+              <rect x="650" y="74" width="360" height="308" rx="4" fill="#F2ECE4" stroke="#5C1D1A" stroke-width="4"/>
+              <polygon points="622,78 830,22 1038,78" fill="#5C1D1A"/>
+              <line x1="636" y1="74" x2="1024" y2="74" stroke="#B89552" stroke-width="3"/>
+
+              <!-- Warm Bathhouse Doorway & Steam -->
+              <rect x="706" y="128" width="248" height="254" fill="#E6DDD3" stroke="#5C1D1A" stroke-width="3"/>
+              <g fill="none" stroke="#B89552" stroke-width="3" stroke-linecap="round">
+                <path class="sento-steam-1" d="M770 330 Q754 296 772 266 Q786 240 770 212"/>
+                <path class="sento-steam-2" d="M830 336 Q846 300 828 268 Q812 240 830 208"/>
+                <path class="sento-steam-3" d="M890 328 Q874 294 892 264 Q906 238 890 210"/>
+              </g>
+
+              <!-- Noren Curtain Rod & 3 Swaying Panels -->
+              <rect x="692" y="132" width="276" height="9" rx="4" fill="#5C1D1A"/>
+              <g class="sento-noren-1">
+                <rect x="714" y="140" width="72" height="122" rx="2" fill="#7B2824" stroke="#FFFFFF" stroke-width="2"/>
+              </g>
+              <g class="sento-noren-2">
+                <rect x="794" y="140" width="72" height="122" rx="2" fill="#7B2824" stroke="#FFFFFF" stroke-width="2"/>
+                <circle cx="830" cy="198" r="24" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                <text x="830" y="208" text-anchor="middle" fill="#FFFFFF" font-family="Noto Serif JP, serif" font-size="28" font-weight="800">ゆ</text>
+              </g>
+              <g class="sento-noren-3">
+                <rect x="874" y="140" width="72" height="122" rx="2" fill="#7B2824" stroke="#FFFFFF" stroke-width="2"/>
+              </g>
+
+              <!-- Walking Yukata Character Carrying Furoshiki Bundle -->
+              <g class="intro-walker-track">
+                <g class="intro-walker-bob" transform="translate(220, 174)">
+                  <!-- Ground Shadow -->
+                  <ellipse cx="48" cy="210" rx="42" ry="8" fill="#5C1D1A" opacity="0.14"/>
+                  <!-- Legs & Wooden Geta -->
+                  <g class="intro-leg-l">
+                    <rect x="30" y="156" width="14" height="40" rx="6" fill="#F2D2BD"/>
+                    <rect x="24" y="194" width="30" height="8" rx="2" fill="#8C5B38"/>
+                    <rect x="29" y="202" width="6" height="6" fill="#5C1D1A"/>
+                    <rect x="43" y="202" width="6" height="6" fill="#5C1D1A"/>
+                  </g>
+                  <g class="intro-leg-r">
+                    <rect x="52" y="156" width="14" height="40" rx="6" fill="#E8C2AA"/>
+                    <rect x="48" y="194" width="30" height="8" rx="2" fill="#8C5B38"/>
+                    <rect x="53" y="202" width="6" height="6" fill="#5C1D1A"/>
+                    <rect x="67" y="202" width="6" height="6" fill="#5C1D1A"/>
+                  </g>
+                  <!-- Yukata Body -->
+                  <path d="M22 68 Q48 58 74 68 L84 166 Q48 174 12 166 Z" fill="#FFFFFF" stroke="#5C1D1A" stroke-width="2.5"/>
+                  <!-- Collar & Obi Sash -->
+                  <path d="M36 66 L52 96 L64 66" fill="none" stroke="#7B2824" stroke-width="4" stroke-linecap="round"/>
+                  <rect x="18" y="108" width="60" height="22" rx="3" fill="#7B2824"/>
+                  <line x1="18" y1="119" x2="78" y2="119" stroke="#B89552" stroke-width="3"/>
+                  <!-- Head & Hair -->
+                  <circle cx="48" cy="36" r="26" fill="#F7DEC8" stroke="#5C1D1A" stroke-width="2.4"/>
+                  <path d="M22 34 C22 10, 74 10, 74 34 C66 22, 34 22, 22 34 Z" fill="#3B1A18"/>
+                  <circle cx="28" cy="14" r="10" fill="#3B1A18"/>
+                  <circle cx="28" cy="14" r="3.5" fill="#B89552"/>
+                  <!-- Face (Facing Right) -->
+                  <circle cx="56" cy="36" r="2.6" fill="#3B1A18"/>
+                  <circle cx="65" cy="36" r="2.6" fill="#3B1A18"/>
+                  <circle cx="52" cy="43" r="4" fill="#D68984" opacity="0.45"/>
+                  <path d="M56 46 Q61 50 66 46" fill="none" stroke="#5C1D1A" stroke-width="2" stroke-linecap="round"/>
+                  <!-- Swinging Arm Holding Crimson Furoshiki Bundle -->
+                  <g class="intro-arm-carry">
+                    <path d="M62 76 L96 112 L84 122 L54 90 Z" fill="#FFFFFF" stroke="#5C1D1A" stroke-width="2.4"/>
+                    <circle cx="92" cy="118" r="8" fill="#F7DEC8" stroke="#5C1D1A" stroke-width="2"/>
+                    <!-- Carried Furoshiki Bundle -->
+                    <g transform="translate(76, 118)">
+                      <path d="M18 10 C4 -4, -6 4, 4 14 Z" fill="#5C1D1A"/>
+                      <path d="M18 10 C32 -4, 42 4, 32 14 Z" fill="#5C1D1A"/>
+                      <path d="M-4 34 Q-4 10 18 8 Q40 10 40 34 Q38 56 18 58 Q-2 56 -4 34 Z" fill="#7B2824" stroke="#FFFFFF" stroke-width="2"/>
+                      <path d="M4 38 Q18 48 32 38" fill="none" stroke="#F5E6C8" stroke-width="2" stroke-linecap="round"/>
+                      <circle cx="18" cy="10" r="5" fill="#FFFFFF" stroke="#7B2824" stroke-width="2"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- ==================== ACT 2: PAINTING KYO-YUZEN ==================== -->
+            <g class="intro-scene-2">
+              <!-- Soft Studio Wall Accent -->
+              <rect x="86" y="42" width="136" height="190" rx="4" fill="#FFFFFF" stroke="#B89552" stroke-width="1.6"/>
+              <text x="154" y="128" text-anchor="middle" fill="#7B2824" font-family="Noto Serif JP, serif" font-size="34" font-weight="900">京</text>
+              <text x="154" y="176" text-anchor="middle" fill="#7B2824" font-family="Noto Serif JP, serif" font-size="34" font-weight="900">友</text>
+              <text x="154" y="214" text-anchor="middle" fill="#7F4C49" font-size="12" font-weight="800">KYO-YUZEN</text>
+
+              <!-- Character Standing & Leaning Happily Beside Table -->
+              <g transform="translate(260, 88)">
+                <path d="M24 92 Q66 78 108 92 L120 264 H12 Z" fill="#FFFFFF" stroke="#5C1D1A" stroke-width="2.6"/>
+                <path d="M48 88 L68 128 L86 88" fill="none" stroke="#7B2824" stroke-width="4.5" stroke-linecap="round"/>
+                <rect x="20" y="152" width="92" height="26" rx="3" fill="#7B2824"/>
+                <line x1="20" y1="165" x2="112" y2="165" stroke="#B89552" stroke-width="3"/>
+                <!-- Head -->
+                <circle cx="66" cy="48" r="34" fill="#F7DEC8" stroke="#5C1D1A" stroke-width="2.6"/>
+                <path d="M32 46 C32 12, 100 12, 100 46 C88 30, 44 30, 32 46 Z" fill="#3B1A18"/>
+                <circle cx="40" cy="20" r="13" fill="#3B1A18"/>
+                <circle cx="40" cy="20" r="4.5" fill="#B89552"/>
+                <circle cx="62" cy="50" r="3" fill="#3B1A18"/>
+                <circle cx="80" cy="50" r="3" fill="#3B1A18"/>
+                <circle cx="56" cy="59" r="5" fill="#D68984" opacity="0.45"/>
+                <circle cx="86" cy="59" r="5" fill="#D68984" opacity="0.45"/>
+                <path d="M64 62 Q71 69 78 62" fill="none" stroke="#5C1D1A" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+
+              <!-- Wooden Workshop Table -->
+              <rect x="396" y="294" width="600" height="24" rx="5" fill="#8C5B38" stroke="#5C1D1A" stroke-width="2.6"/>
+              <rect x="424" y="318" width="18" height="74" fill="#5C1D1A"/>
+              <rect x="948" y="318" width="18" height="74" fill="#5C1D1A"/>
+
+              <!-- Large 50x50cm White Cotton Cloth on Table -->
+              <rect x="466" y="114" width="336" height="186" rx="6" fill="#FFFFFF" stroke="#7B2824" stroke-width="2.6"/>
+              <rect x="478" y="126" width="312" height="162" rx="3" fill="none" stroke="#B89552" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+              <!-- Blooming Thai-Japanese Kyo-Yuzen Motif -->
+              <g class="intro-cloth-bloom">
+                <circle cx="634" cy="206" r="62" fill="#7B2824" opacity="0.09"/>
+                <ellipse cx="634" cy="166" rx="15" ry="28" fill="#7B2824" opacity="0.9"/>
+                <ellipse cx="634" cy="246" rx="15" ry="28" fill="#7B2824" opacity="0.9"/>
+                <ellipse cx="594" cy="206" rx="28" ry="15" fill="#7B2824" opacity="0.9"/>
+                <ellipse cx="674" cy="206" rx="28" ry="15" fill="#7B2824" opacity="0.9"/>
+                <ellipse cx="606" cy="178" rx="12" ry="22" transform="rotate(-45 606 178)" fill="#9E332E" opacity="0.8"/>
+                <ellipse cx="662" cy="178" rx="12" ry="22" transform="rotate(45 662 178)" fill="#9E332E" opacity="0.8"/>
+                <ellipse cx="606" cy="234" rx="12" ry="22" transform="rotate(45 606 234)" fill="#9E332E" opacity="0.8"/>
+                <ellipse cx="662" cy="234" rx="12" ry="22" transform="rotate(-45 662 234)" fill="#9E332E" opacity="0.8"/>
+                <circle cx="634" cy="206" r="18" fill="#B89552"/>
+                <circle cx="634" cy="206" r="7" fill="#FFFFFF"/>
+              </g>
+
+              <!-- Animated Painting Arm + Brush Sweeping Across Cloth -->
+              <g class="intro-paint-arm">
+                <path d="M358 190 L520 206 L516 232 L352 216 Z" fill="#FFFFFF" stroke="#5C1D1A" stroke-width="2.6"/>
+                <circle cx="524" cy="218" r="12" fill="#F7DEC8" stroke="#5C1D1A" stroke-width="2.2"/>
+                <!-- Paint Brush -->
+                <path d="M524 218 L610 198 L613 209 L527 229 Z" fill="#8C5B38" stroke="#5C1D1A" stroke-width="1.8"/>
+                <path d="M610 198 Q630 198 634 205 Q628 214 612 209 Z" fill="#7B2824"/>
+              </g>
+
+              <!-- Gold Paint Sparkles -->
+              <g class="intro-paint-spark" fill="#B89552">
+                <path d="M542 152 L547 162 L557 167 L547 172 L542 182 L537 172 L527 167 L537 162 Z"/>
+                <path d="M726 236 L730 244 L738 248 L730 252 L726 260 L722 252 L714 248 L722 244 Z"/>
+              </g>
+
+              <!-- Paint Bowls on Right Side of Table -->
+              <g transform="translate(838, 250)">
+                <rect x="0" y="14" width="38" height="30" rx="5" fill="#7B2824" stroke="#5C1D1A" stroke-width="2"/>
+                <rect x="46" y="14" width="38" height="30" rx="5" fill="#B89552" stroke="#5C1D1A" stroke-width="2"/>
+                <rect x="92" y="14" width="38" height="30" rx="5" fill="#9E332E" stroke="#5C1D1A" stroke-width="2"/>
+              </g>
+            </g>
+
+            <!-- ==================== ACT 3: WRAPPING & HOLDING UP BUNDLE ==================== -->
+            <g class="intro-scene-3">
+              <!-- Cheerful Radiating Burst Lines -->
+              <g stroke="#B89552" stroke-width="2.5" stroke-linecap="round" opacity="0.55">
+                <line x1="560" y1="34" x2="560" y2="62"/>
+                <line x1="454" y1="68" x2="474" y2="90"/>
+                <line x1="666" y1="68" x2="646" y2="90"/>
+                <line x1="398" y1="144" x2="426" y2="152"/>
+                <line x1="722" y1="144" x2="694" y2="152"/>
+              </g>
+
+              <!-- Centered Character Raising Finished Furoshiki -->
+              <g class="intro-cheer-body" transform="translate(494, 118)">
+                <path d="M18 96 Q66 80 114 96 L128 264 H4 Z" fill="#FFFFFF" stroke="#5C1D1A" stroke-width="2.6"/>
+                <path d="M48 92 L66 132 L84 92" fill="none" stroke="#7B2824" stroke-width="4.5" stroke-linecap="round"/>
+                <rect x="14" y="156" width="104" height="26" rx="3" fill="#7B2824"/>
+                <line x1="14" y1="169" x2="118" y2="169" stroke="#B89552" stroke-width="3"/>
+
+                <!-- Left & Right Raising Arms -->
+                <g class="intro-wrap-arm-l">
+                  <path d="M22 108 L-28 164 L-8 178 L34 128 Z" fill="#FFFFFF" stroke="#5C1D1A" stroke-width="2.5"/>
+                  <circle cx="-18" cy="172" r="11" fill="#F7DEC8" stroke="#5C1D1A" stroke-width="2.2"/>
+                </g>
+                <g class="intro-wrap-arm-r">
+                  <path d="M110 108 L160 164 L140 178 L98 128 Z" fill="#FFFFFF" stroke="#5C1D1A" stroke-width="2.5"/>
+                  <circle cx="150" cy="172" r="11" fill="#F7DEC8" stroke="#5C1D1A" stroke-width="2.2"/>
+                </g>
+
+                <!-- Happy Character Head -->
+                <circle cx="66" cy="48" r="34" fill="#F7DEC8" stroke="#5C1D1A" stroke-width="2.6"/>
+                <path d="M32 46 C32 12, 100 12, 100 46 C88 30, 44 30, 32 46 Z" fill="#3B1A18"/>
+                <circle cx="40" cy="20" r="13" fill="#3B1A18"/>
+                <circle cx="40" cy="20" r="4.5" fill="#B89552"/>
+                <!-- Happy Smiling Eyes -->
+                <path d="M50 50 Q56 44 62 50" fill="none" stroke="#3B1A18" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M70 50 Q76 44 82 50" fill="none" stroke="#3B1A18" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="46" cy="59" r="5.5" fill="#D68984" opacity="0.5"/>
+                <circle cx="86" cy="59" r="5.5" fill="#D68984" opacity="0.5"/>
+                <path d="M58 62 Q66 72 74 62" fill="none" stroke="#5C1D1A" stroke-width="2.6" stroke-linecap="round"/>
+              </g>
+
+              <!-- Finished Wrapped Furoshiki Bundle Lifting Proudly -->
+              <g class="intro-wrap-bundle" transform="translate(476, 174)">
+                <path d="M14 96 Q12 42 84 32 Q156 42 154 96 Q152 146 84 152 Q16 146 14 96 Z" fill="#7B2824" stroke="#FFFFFF" stroke-width="3"/>
+                <path d="M28 110 Q84 134 140 110" fill="none" stroke="#F5E6C8" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="84" cy="90" r="18" fill="none" stroke="#B89552" stroke-width="2" stroke-dasharray="4 3"/>
+                <path d="M84 36 C56 -2, 22 6, 36 40 C46 56, 70 48, 84 36 Z" fill="#5C1D1A" stroke="#FFFFFF" stroke-width="2.5"/>
+                <path d="M84 36 C112 -2, 146 6, 132 40 C122 56, 98 48, 84 36 Z" fill="#5C1D1A" stroke="#FFFFFF" stroke-width="2.5"/>
+                <ellipse cx="84" cy="38" rx="14" ry="10" fill="#FFFFFF" stroke="#7B2824" stroke-width="2.4"/>
+              </g>
+            </g>
+
+            <!-- ==================== ACT 4: FINALE REVEAL & INVITATION ==================== -->
+            <g class="intro-scene-4">
+              <!-- Flying Cranes in Upper Sky -->
+              <g class="intro-finale-cranes" transform="translate(804, 52)">
+                <path d="M10 66 Q26 50 42 60 Q28 66 10 66 Z" fill="#7B2824" opacity="0.7"/>
+                <path d="M58 44 Q80 22 98 38 Q78 48 58 44 Z" fill="#7B2824" opacity="0.85"/>
+                <path d="M118 24 Q144 4 166 20 Q140 30 118 24 Z" fill="#7B2824"/>
+              </g>
+
+              <!-- Waving Character on Left -->
+              <g transform="translate(154, 138)">
+                <ellipse cx="64" cy="248" rx="54" ry="9" fill="#5C1D1A" opacity="0.14"/>
+                <path d="M22 94 Q64 80 106 94 L118 244 H10 Z" fill="#FFFFFF" stroke="#5C1D1A" stroke-width="2.6"/>
+                <path d="M46 90 L64 128 L82 90" fill="none" stroke="#7B2824" stroke-width="4.2" stroke-linecap="round"/>
+                <rect x="18" y="150" width="92" height="24" rx="3" fill="#7B2824"/>
+                <line x1="18" y1="162" x2="110" y2="162" stroke="#B89552" stroke-width="3"/>
+
+                <!-- Waving Right Arm -->
+                <g class="intro-wave-arm">
+                  <path d="M104 106 L146 48 L162 60 L118 122 Z" fill="#FFFFFF" stroke="#5C1D1A" stroke-width="2.5"/>
+                  <circle cx="156" cy="50" r="11" fill="#F7DEC8" stroke="#5C1D1A" stroke-width="2.2"/>
+                </g>
+
+                <!-- Left Hand Holding Finished Furoshiki -->
+                <path d="M24 108 L-10 154 L8 166 L36 126 Z" fill="#FFFFFF" stroke="#5C1D1A" stroke-width="2.4"/>
+                <g transform="translate(-32, 152)">
+                  <path d="M10 30 Q10 8 34 6 Q58 8 58 30 Q56 54 34 56 Q12 54 10 30 Z" fill="#7B2824" stroke="#FFFFFF" stroke-width="2"/>
+                  <path d="M34 8 C22 -8, 6 -2, 16 12 Z" fill="#5C1D1A"/>
+                  <path d="M34 8 C46 -8, 62 -2, 52 12 Z" fill="#5C1D1A"/>
+                  <circle cx="34" cy="9" r="5.5" fill="#FFFFFF" stroke="#7B2824" stroke-width="2"/>
+                </g>
+
+                <!-- Head -->
+                <circle cx="64" cy="48" r="32" fill="#F7DEC8" stroke="#5C1D1A" stroke-width="2.6"/>
+                <path d="M32 46 C32 14, 96 14, 96 46 C84 30, 44 30, 32 46 Z" fill="#3B1A18"/>
+                <circle cx="38" cy="20" r="12" fill="#3B1A18"/>
+                <circle cx="38" cy="20" r="4" fill="#B89552"/>
+                <path d="M48 48 Q54 42 60 48" fill="none" stroke="#3B1A18" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M68 48 Q74 42 80 48" fill="none" stroke="#3B1A18" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="44" cy="57" r="5" fill="#D68984" opacity="0.5"/>
+                <circle cx="84" cy="57" r="5" fill="#D68984" opacity="0.5"/>
+                <path d="M56 60 Q64 69 72 60" fill="none" stroke="#5C1D1A" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+
+              <!-- Editorial Finale Title Lockup -->
+              <g class="intro-finale-title">
+                <text x="690" y="150" text-anchor="middle" fill="#7F4C49" font-size="16" font-weight="800" letter-spacing="4">NIHONSAI CMRU 29 • PRESENTING</text>
+                <text x="690" y="236" text-anchor="middle" fill="#7B2824" font-size="82" font-weight="900" letter-spacing="-2">FUROSHIKI</text>
+                <line x1="470" y1="262" x2="910" y2="262" stroke="#B89552" stroke-width="2"/>
+                <text x="690" y="302" text-anchor="middle" fill="#5C1D1A" font-size="25" font-weight="800">ฝ่ายฟุโรชิกิ × ศิลปะเพนต์ผ้า Kyo-Yuzen</text>
+                <text x="690" y="338" text-anchor="middle" fill="#7F4C49" font-size="17" font-weight="600">พร้อมเข้าสู่แผนจัดซุ้ม เวิร์กชอป และงบประมาณ</text>
+              </g>
+
+              <!-- Carved Hanko Seal Stamp -->
+              <g class="intro-finale-hanko" transform="translate(944, 174)">
+                <rect width="58" height="58" rx="6" fill="#FFFFFF" stroke="#7B2824" stroke-width="3.5"/>
+                <rect x="5" y="5" width="48" height="48" rx="3" fill="none" stroke="#7B2824" stroke-width="1.2" opacity="0.55"/>
+                <text x="29" y="40" text-anchor="middle" fill="#7B2824" font-family="Noto Serif JP, serif" font-size="30" font-weight="900">結</text>
+              </g>
+            </g>
+          </svg>
+          <div class="intro-timeline-track"><div class="intro-timeline-fill"></div></div>
+        </div>
+
+        <div class="intro-bottom-bar pattern-seigaiha">
+          <div class="intro-caption-stack">
+            <div class="intro-caption intro-cap-1">
+              <span class="intro-caption-tag">Scene 1 • โรงอาบน้ำ Sento</span>
+              <span class="intro-caption-text">เรื่องเริ่มจากหน้าโรงอาบน้ำญี่ปุ่น ที่คนพกผ้าสี่เหลี่ยมผืนหนึ่งไปห่อเสื้อผ้าทุกวัน</span>
+            </div>
+            <div class="intro-caption intro-cap-2">
+              <span class="intro-caption-tag">Scene 2 • เพนต์ผ้า Kyo-Yuzen</span>
+              <span class="intro-caption-text">ปีนี้เราชวนทุกคนมาลงสีและวาดลายไทย-ญี่ปุ่นลงบนผ้าฝ้าย 50 × 50 ซม. ด้วยตัวเอง</span>
+            </div>
+            <div class="intro-caption intro-cap-3">
+              <span class="intro-caption-tag">Scene 3 • พับ ห่อ ผูกปม</span>
+              <span class="intro-caption-text">ลองห่อกล่องเบนโตะ ขวดน้ำ หรือผูกเป็นกระเป๋า แล้วนำผ้าฝีมือตัวเองกลับไปใช้ได้จริง</span>
+            </div>
+            <div class="intro-caption intro-cap-4">
+              <span class="intro-caption-tag">Ready • เริ่มนำเสนอ</span>
+              <span class="intro-caption-text">พร้อมแล้ว กดปุ่มถัดไป (→) เพื่อดูแผนจัดซุ้มและรายละเอียดทั้งหมดของฝ่ายฟุโรชิกิ</span>
+            </div>
+          </div>
+
+          <div class="intro-controls">
+            <button type="button" class="intro-action-btn" onclick="window.replayIntro()">↻ เล่นซ้ำ Intro</button>
+            <button type="button" class="intro-action-btn primary" onclick="window.nextSlide()">เข้าสู่เนื้อหา ▶</button>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 2,
     section: 'Title',
-    shortTitle: '1. หน้าปก',
+    shortTitle: '2. หน้าปก',
     kicker: 'NIHONSAI CMRU ครั้งที่ 29 • แผนงานฝ่ายฟุโรชิกิ',
     title: 'ฝ่ายฟุโรชิกิ (Furoshiki × Kyo-Yuzen)',
     jpSubtitle: '風呂敷 × 京友禅 | แผนจัดซุ้มและกิจกรรม',
     speakerNotes:
-      'สวัสดีทุกคนครับ เดี๋ยวฝ่ายฟุโรชิกิขอเล่าแผนจัดซุ้มงานนิฮงไซ ครั้งที่ 29 ให้ฟังกันนะครับ ปีนี้เราอยากเพิ่มลูกเล่นจากเดิมที่สอนห่อผ้าอย่างเดียว โดยเอาการเพนต์ผ้าสไตล์เคียว-ยูเซ็นกับลายไทย-ญี่ปุ่นเข้ามาคู่กันครับ',
+      'นี่คือภาพรวมแผนงานของฝ่ายฟุโรชิกิในงานนิฮงไซ ครั้งที่ 29 ครับ เดี๋ยวเราจะไล่ดูทีละเรื่อง ตั้งแต่ที่มาของธีมโรงอาบน้ำ แนวคิดซุ้ม ตัวอย่างกิจกรรมเพนต์กับห่อผ้า ไปจนถึงงบประมาณและแผนสำรองงบ 0 บาทครับ',
     render: () => `
       <div class="bold-cover">
         <div class="bold-cover-top">
@@ -76,9 +399,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 2,
+    id: 3,
     section: 'Sento Origin Story',
-    shortTitle: '2. เรื่องเล่าโรงอาบน้ำ',
+    shortTitle: '3. เรื่องเล่าโรงอาบน้ำ',
     kicker: 'ORIGIN STORY: SENTO BATHHOUSE',
     title: 'เรื่องเล่าจาก "โรงอาบน้ำ" ที่มาของฟุโรชิกิ',
     jpSubtitle: '風呂敷の由来 (ฟุโระ = อาบน้ำ, ชิกิ = ปูรอง)',
@@ -218,9 +541,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 3,
+    id: 4,
     section: 'Booth Concept',
-    shortTitle: '3. แนวคิดจัดซุ้ม',
+    shortTitle: '4. แนวคิดจัดซุ้ม',
     kicker: 'BOOTH DESIGN & THAI-JAPANESE PATTERNS',
     title: 'แนวคิดตกแต่งซุ้มและลายผ้าไทย-ญี่ปุ่น',
     jpSubtitle: '銭湯ロッカールーム × タイ・日本文様 (จำลองบรรยากาศ Sento ในซุ้ม)',
@@ -271,9 +594,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 4,
+    id: 5,
     section: 'Why Kyo-Yuzen',
-    shortTitle: '4. ทำไมเพิ่มเพนต์ผ้า',
+    shortTitle: '5. ทำไมเพิ่มเพนต์ผ้า',
     kicker: 'WHY PAINTING & KYO-YUZEN?',
     title: 'เหตุผลที่เพิ่มการเพนต์ผ้าเข้ามา',
     jpSubtitle: 'ทำไมเราเลือกเพนต์ผ้าสไตล์เคียว-ยูเซ็น แทนการสอนพับอย่างเดียวหรือมัดย้อม',
@@ -362,9 +685,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 5,
+    id: 6,
     section: 'Activity 1: Painting',
-    shortTitle: '5. กิจกรรมเพนต์ผ้า',
+    shortTitle: '6. กิจกรรมเพนต์ผ้า',
     kicker: 'ACTIVITY 1: KYO-YUZEN FABRIC PAINTING',
     title: 'กิจกรรมที่ 1: เวิร์กชอปเพนต์ผ้า 50 × 50 ซม.',
     jpSubtitle: '京友禅風ペイント体験 (วางสเตนซิล ลงสี และตัดเส้นง่ายๆ บนโต๊ะเดียว)',
@@ -489,9 +812,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 6,
+    id: 7,
     section: 'Activity 2: Folding',
-    shortTitle: '6. กิจกรรมสอนห่อผ้า',
+    shortTitle: '7. กิจกรรมสอนห่อผ้า',
     kicker: 'ACTIVITY 2: FUROSHIKI WRAPPING',
     title: 'กิจกรรมที่ 2: สอนห่อผ้าฟุโรชิกิพื้นฐาน',
     jpSubtitle: '風呂敷の包み方体験 (เข้าร่วมฟรี รอบละ 5-10 นาที)',
@@ -605,9 +928,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 7,
+    id: 8,
     section: 'Budget Part 1',
-    shortTitle: '7. งบผ้าและสี',
+    shortTitle: '8. งบผ้าและสี',
     kicker: 'ESTIMATED COST: PART 1',
     title: 'งบประมาณส่วนที่ 1: ผ้าและสีเพนต์ผ้า',
     jpSubtitle: 'ราคาผ้าฝ้ายขนาด 50 × 50 ซม. และสีเพนต์ผ้าสำหรับจัดเวิร์กชอป',
@@ -689,9 +1012,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 8,
+    id: 9,
     section: 'Budget Part 2',
-    shortTitle: '8. ปากกาและสเตนซิล',
+    shortTitle: '9. ปากกาและสเตนซิล',
     kicker: 'ESTIMATED COST: PART 2',
     title: 'งบประมาณส่วนที่ 2: ปากกาและแผ่นสเตนซิล',
     jpSubtitle: 'อุปกรณ์ตัดเส้น เขียนชื่อ และแม่พิมพ์ลาย (ปรับเพิ่มลดได้ตามงบ)',
@@ -772,9 +1095,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 9,
+    id: 10,
     section: 'Cost Recovery',
-    shortTitle: '9. คำนวณงบประมาณ',
+    shortTitle: '10. คำนวณงบประมาณ',
     kicker: 'COST RECOVERY & BUDGET SIMULATOR',
     title: 'ลองคำนวณงบและค่าเข้าร่วม',
     jpSubtitle: 'สอนห่อผ้าฟรีเหมือนทุกปี ส่วนเวิร์กชอปเพนต์ผ้าลองปรับตัวเลขดูต้นทุนจริงตรงนี้ได้เลย',
@@ -858,9 +1181,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 10,
+    id: 11,
     section: 'Zero-Cost Alternative',
-    shortTitle: '10. ทางเลือกงบ 0 บาท',
+    shortTitle: '11. ทางเลือกงบ 0 บาท',
     kicker: 'ZERO-COST DIGITAL ALTERNATIVE',
     title: 'ทางเลือกงบ 0 บาท: เว็บออกแบบผ้าฟุโรชิกิ',
     jpSubtitle: 'ใช้เป็นกิจกรรมหลักตอนงบจำกัด หรือวางเป็นจุดลองจัดลายก่อนเพนต์ผ้าจริงก็ได้',
@@ -924,9 +1247,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 11,
+    id: 12,
     section: 'Summary & Q&A',
-    shortTitle: '11. สรุป & Q&A',
+    shortTitle: '12. สรุป & Q&A',
     kicker: 'SUMMARY & DISCUSSION',
     title: 'สรุปแผนฝ่ายฟุโรชิกิ & พูดคุยเพิ่มเติม',
     jpSubtitle: 'ภาพรวม 3 เรื่องหลักของซุ้ม และจุดที่เตรียมรับมือไว้แล้วหน้างาน',

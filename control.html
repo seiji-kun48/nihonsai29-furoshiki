@@ -229,6 +229,45 @@
       border-bottom: 1px solid var(--border-washi);
       margin-bottom: 12px;
     }
+
+    .btn-intro-replay {
+      width: 100%;
+      margin-top: 10px;
+      min-height: 46px;
+      font-size: 13.5px;
+      font-weight: 800;
+      background: var(--washi-warm);
+      color: var(--indigo);
+      border: 1.5px solid var(--gold-hairline);
+      border-left: 4px solid var(--indigo);
+      border-radius: 4px;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .btn-intro-replay:hover,
+    .btn-intro-replay:active {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-color: var(--indigo);
+      transform: scale(0.985);
+    }
+
+    .cue-badge {
+      display: inline-block;
+      margin-top: 6px;
+      margin-right: 6px;
+      padding: 1px 7px;
+      border-radius: 3px;
+      background: var(--indigo);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      vertical-align: baseline;
+    }
   </style>
 </head>
 
@@ -257,7 +296,7 @@
     <section class="ctrl-card">
       <div class="ctrl-card-head">
         <h2>ควบคุมสไลด์</h2>
-        <span class="ctrl-slide-badge" id="currentSlideBadge">สไลด์ 1 / 11</span>
+        <span class="ctrl-slide-badge" id="currentSlideBadge">สไลด์ 1 / 12</span>
       </div>
       <div class="ctrl-strip pattern-seigaiha" aria-hidden="true"></div>
       <div class="ctrl-nav-row">
@@ -268,6 +307,7 @@
         <button type="button" class="btn-small" id="qrToggleBtn">สลับ QR บนจอ</button>
         <button type="button" class="btn-small" id="fsToggleBtn">⛶ เต็มจอ Host</button>
       </div>
+      <button type="button" class="btn-intro-replay" id="replayIntroBtn">↻ เล่น Intro เล่าเรื่องซ้ำ (สไลด์ 1)</button>
     </section>
 
     <!-- Speaker Notes -->
@@ -283,7 +323,7 @@
     <!-- Quick Jump Grid -->
     <section class="ctrl-card">
       <div class="ctrl-card-head">
-        <h2 id="jumpHeading">ข้ามไปสไลด์ (1-11)</h2>
+        <h2 id="jumpHeading">ข้ามไปสไลด์ (1-12)</h2>
       </div>
       <div class="slide-pills" id="slidePills"></div>
     </section>
@@ -317,13 +357,20 @@
       let activeSlideIdx = 0;
       const urlHost = new URLSearchParams(window.location.search).get('host');
 
+      function formatSpeakerNotes(text) {
+        if (!text) return '';
+        return text
+          .replace(/\[([^\]]+)\]/g, '<div style="margin-top:6px;"><span class="cue-badge">$1</span>')
+          .replace(/(<div style="margin-top:6px;"><span class="cue-badge">[^<]+<\/span>[^<]*)/g, '$1</div>');
+      }
+
       function renderSlideUI(idx) {
         activeSlideIdx = Math.max(0, Math.min(idx, slides.length - 1));
         const s = slides[activeSlideIdx];
         currentSlideBadge.textContent = `สไลด์ ${activeSlideIdx + 1} / ${slides.length}`;
         const jumpHeading = document.getElementById('jumpHeading');
         if (jumpHeading) jumpHeading.textContent = `ข้ามไปสไลด์ (1-${slides.length})`;
-        speakerNotesBox.innerHTML = s ? `<strong>${s.title}</strong><br/><br/>${s.speakerNotes}` : '';
+        speakerNotesBox.innerHTML = s ? `<strong>${s.title}</strong><div style="margin-top:8px;">${formatSpeakerNotes(s.speakerNotes)}</div>` : '';
 
         slidePills.innerHTML = slides.map((item, i) => `
           <button type="button" class="slide-pill ${i === activeSlideIdx ? 'active' : ''}" data-idx="${i}">
@@ -395,6 +442,10 @@
       });
       document.getElementById('qrToggleBtn').addEventListener('click', () => sync.sendCommand('toggle_qr'));
       document.getElementById('fsToggleBtn').addEventListener('click', () => sync.sendCommand('fullscreen'));
+      document.getElementById('replayIntroBtn').addEventListener('click', () => {
+        renderSlideUI(0);
+        sync.sendCommand('replay_intro');
+      });
 
       document.querySelectorAll('.btn-react').forEach(btn => {
         btn.addEventListener('click', () => sync.sendCommand('reaction', { text: btn.dataset.react }));
