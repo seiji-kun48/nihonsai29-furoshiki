@@ -26,13 +26,19 @@
   --kinpaku: #B89552;
   --kinpaku-soft: rgba(184, 149, 82, 0.18);
   --kinpaku-hairline: rgba(184, 149, 82, 0.45);
+  --gold-accent: var(--kinpaku);
+  --gold-hairline: var(--kinpaku-hairline);
+  --gold-soft: var(--kinpaku-soft);
   --sumi: #5C1D1A;
   --sumi-muted: #7F4C49;
   --border-washi: rgba(123, 40, 36, 0.18);
   --border-washi-strong: rgba(123, 40, 36, 0.28);
+  --border-strong: var(--border-washi-strong);
   --shadow-soft: 0 2px 10px rgba(92, 29, 26, 0.045), 0 1px 2px rgba(92, 29, 26, 0.04);
   --shadow-hover: 0 6px 18px rgba(92, 29, 26, 0.085), 0 1px 3px rgba(92, 29, 26, 0.05);
+  --shadow-lift: var(--shadow-hover);
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
   --font-sans: 'Noto Sans Thai', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
   --font-serif: 'Noto Serif JP', 'Noto Sans Thai', Georgia, serif;
 
@@ -47,6 +53,9 @@
   --wagara-asanoha-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='103.92' viewBox='0 0 60 103.92'%3E%3Cpath d='M0 0H60M0 51.96H60M0 103.92H60M0 0L60 103.92M60 0L0 103.92M30 17.32V86.6M0 0V34.64M0 69.28V103.92M60 0V34.64M60 69.28V103.92M0 0L30 17.32L60 0M0 34.64L30 51.96L60 34.64M0 69.28L30 51.96L60 69.28M0 103.92L30 86.6L60 103.92' fill='none' stroke='%237B2824' stroke-opacity='0.055' stroke-width='0.95'/%3E%3C/svg%3E");
   --wagara-seigaiha-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg fill='none' stroke='%237B2824' stroke-opacity='0.065' stroke-width='1.1'%3E%3Cpath d='M3.88 15.25A30 30 0 0 1 56.12 15.25M11.92 17.47A22 22 0 0 1 48.08 17.47M18.79 21.61A14 14 0 0 1 41.21 21.61M24.48 27.65A6 6 0 0 1 35.52 27.65M-26.12 0.25A30 30 0 0 1 26.12 0.25M-18.08 2.47A22 22 0 0 1 18.08 2.47M-11.21 6.61A14 14 0 0 1 11.21 6.61M-5.52 12.65A6 6 0 0 1 5.52 12.65M33.88 0.25A30 30 0 0 1 86.12 0.25M41.92 2.47A22 22 0 0 1 78.08 2.47M48.79 6.61A14 14 0 0 1 71.21 6.61M54.48 12.65A6 6 0 0 1 65.52 12.65M-26.12 30.25A30 30 0 0 1 26.12 30.25M-18.08 32.47A22 22 0 0 1 18.08 32.47M33.88 30.25A30 30 0 0 1 86.12 30.25M41.92 32.47A22 22 0 0 1 78.08 32.47M3.88 45.25A30 30 0 0 1 56.12 45.25'/%3E%3C/g%3E%3C/svg%3E");
   --wagara-shippou-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%237B2824' stroke-opacity='0.06' stroke-width='1.1'%3E%3Ccircle cx='20' cy='0' r='20'/%3E%3Ccircle cx='20' cy='40' r='20'/%3E%3Ccircle cx='0' cy='20' r='20'/%3E%3Ccircle cx='40' cy='20' r='20'/%3E%3C/g%3E%3C/svg%3E");
+  --wagara-asanoha: var(--wagara-asanoha-bg);
+  --wagara-seigaiha: var(--wagara-seigaiha-bg);
+  --wagara-shippou: var(--wagara-shippou-bg);
 }
 
 * {
@@ -249,17 +258,48 @@ body.host-body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  animation: slideFadeIn 0.34s var(--ease-editorial);
+  animation: slideFadeIn 0.42s var(--ease-silk) both;
+  will-change: transform, opacity;
+}
+
+.slide-content.slide-enter-next {
+  animation: slideEnterNext 0.46s var(--ease-silk) both;
+}
+
+.slide-content.slide-enter-prev {
+  animation: slideEnterPrev 0.46s var(--ease-silk) both;
 }
 
 @keyframes slideFadeIn {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.996);
+    transform: translateY(10px) scale(0.994);
   }
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideEnterNext {
+  from {
+    opacity: 0;
+    transform: translateX(28px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes slideEnterPrev {
+  from {
+    opacity: 0;
+    transform: translateX(-28px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
   }
 }
 
@@ -1645,11 +1685,370 @@ body.ctrl-body {
   transform: scale(0.97);
 }
 
+/* ==========================================================================
+   SILKY EDITORIAL SLIDE MOTION CHOREOGRAPHY (60fps GPU-Composited)
+   ========================================================================== */
+
+@keyframes editorialRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes editorialCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes editorialLineDraw {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes editorialPop {
+  from {
+    opacity: 0;
+    transform: scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes coverWordReveal {
+  from {
+    opacity: 0;
+    letter-spacing: 0.03em;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    letter-spacing: -0.03em;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes coverArtRise {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(24px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+@keyframes coverArtFloat {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+@keyframes cranesGlideIn {
+  from {
+    opacity: 0;
+    transform: translate(-22px, 14px) scale(0.94);
+  }
+  to {
+    opacity: 0.72;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes cranesDrift {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(6px, -4px);
+  }
+}
+
+@keyframes photoKenBurns {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes hankoStampIn {
+  from {
+    opacity: 0;
+    transform: scale(1.14) rotate(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes badgeRefresh {
+  0% {
+    opacity: 0.45;
+    transform: translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes valuePulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes popoverReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header & Tag Choreography */
+.slide-section-tag.tag-pulse,
+.slide-counter.tag-pulse {
+  animation: badgeRefresh 0.34s var(--ease-silk) both;
+}
+
+.slide-content .slide-kicker {
+  animation: editorialRise 0.44s var(--ease-silk) 0.04s both;
+}
+
+.slide-content .slide-title {
+  animation: editorialRise 0.52s var(--ease-silk) 0.09s both;
+}
+
+.slide-content .slide-subtitle-jp {
+  animation: editorialRise 0.48s var(--ease-silk) 0.16s both;
+}
+
+.slide-content .slide-header::after {
+  transform-origin: left center;
+  animation: editorialLineDraw 0.62s var(--ease-silk) 0.14s both;
+}
+
+/* Slide 1 Cover Hero Choreography */
+.slide-content .bold-cover-top {
+  animation: editorialRise 0.52s var(--ease-silk) 0.06s both;
+}
+
+.slide-content .bold-cover-word {
+  animation: coverWordReveal 0.72s var(--ease-silk) 0.12s both;
+}
+
+.slide-content .bold-cover-art {
+  animation:
+    coverArtRise 0.7s var(--ease-silk) 0.22s both,
+    coverArtFloat 5.6s ease-in-out 0.96s infinite;
+}
+
+.slide-content .cranes-accent {
+  animation:
+    cranesGlideIn 0.8s var(--ease-silk) 0.24s both,
+    cranesDrift 6.8s ease-in-out 1.08s infinite;
+}
+
+.slide-content .bold-cover-bottom {
+  animation: editorialRise 0.52s var(--ease-silk) 0.32s both;
+}
+
+/* Staggered Grid & Card Choreography */
+.slide-content .grid-2 > :nth-child(1),
+.slide-content .grid-3 > :nth-child(1),
+.slide-content .budget-split > :nth-child(1),
+.slide-content .calc-grid > :nth-child(1) {
+  animation: editorialCardIn 0.52s var(--ease-silk) 0.15s both;
+}
+
+.slide-content .grid-2 > :nth-child(2),
+.slide-content .grid-3 > :nth-child(2),
+.slide-content .budget-split > :nth-child(2),
+.slide-content .calc-grid > :nth-child(2) {
+  animation: editorialCardIn 0.52s var(--ease-silk) 0.24s both;
+}
+
+.slide-content .grid-3 > :nth-child(3) {
+  animation: editorialCardIn 0.52s var(--ease-silk) 0.33s both;
+}
+
+/* Subtle Hover Micro-Lift on Editorial Cards inside Slides */
+.slide-content .washi-card {
+  transition: transform 0.28s var(--ease-editorial), border-color 0.22s ease, box-shadow 0.28s var(--ease-editorial);
+}
+
+.slide-content .washi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px rgba(184, 149, 82, 0.24), var(--shadow-hover);
+}
+
+.slide-content .washi-card.highlight-box:hover {
+  box-shadow: inset 0 0 0 1px rgba(184, 149, 82, 0.58), 0 10px 26px rgba(92, 29, 26, 0.26);
+}
+
+/* Slide 2 Kanji Callout & Booth Photo Polish */
+.slide-content .kanji-big {
+  animation: hankoStampIn 0.54s var(--ease-silk) 0.22s both;
+}
+
+.slide-content .booth-photo-frame img {
+  animation: photoKenBurns 1.05s var(--ease-silk) 0.18s both;
+  transition: transform 0.55s var(--ease-editorial);
+}
+
+.slide-content .booth-photo-card:hover .booth-photo-frame img {
+  transform: scale(1.03);
+}
+
+/* Card Illustrations Subtle Entrance & Hover */
+.slide-content .card-illus svg {
+  animation: editorialPop 0.52s var(--ease-silk) 0.28s both;
+  transition: transform 0.3s var(--ease-editorial);
+}
+
+.slide-content .washi-card:hover .card-illus svg {
+  transform: scale(1.035);
+}
+
+/* Slide 4 Flow Steps Sequential Cascade */
+.slide-content .flow-step-chip {
+  transition: transform 0.22s var(--ease-editorial), border-color 0.2s ease, box-shadow 0.22s ease;
+}
+
+.slide-content .flow-step-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--indigo);
+  box-shadow: var(--shadow-hover);
+}
+
+.slide-content .flow-step-chip:nth-child(1) { animation: editorialRise 0.44s var(--ease-silk) 0.30s both; }
+.slide-content .flow-step-chip:nth-child(2) { animation: editorialRise 0.44s var(--ease-silk) 0.37s both; }
+.slide-content .flow-step-chip:nth-child(3) { animation: editorialRise 0.44s var(--ease-silk) 0.44s both; }
+.slide-content .flow-step-chip:nth-child(4) { animation: editorialRise 0.44s var(--ease-silk) 0.51s both; }
+
+/* Slide 5 Pricing Table Rows Cascade */
+.slide-content .musubi-table tbody tr:nth-child(1) { animation: editorialRise 0.42s var(--ease-silk) 0.20s both; }
+.slide-content .musubi-table tbody tr:nth-child(2) { animation: editorialRise 0.42s var(--ease-silk) 0.27s both; }
+.slide-content .musubi-table tbody tr:nth-child(3) { animation: editorialRise 0.42s var(--ease-silk) 0.34s both; }
+.slide-content .musubi-table tbody tr:nth-child(4) { animation: editorialRise 0.42s var(--ease-silk) 0.41s both; }
+
+/* Slide 7 Budget Stat Cascade & Value Update Pulse */
+.slide-content .calc-stat-box:nth-child(1) { animation: editorialRise 0.42s var(--ease-silk) 0.24s both; }
+.slide-content .calc-stat-box:nth-child(2) { animation: editorialRise 0.42s var(--ease-silk) 0.30s both; }
+.slide-content .calc-stat-box:nth-child(3) { animation: editorialRise 0.42s var(--ease-silk) 0.36s both; }
+.slide-content .calc-stat-box:nth-child(4) { animation: editorialRise 0.42s var(--ease-silk) 0.42s both; }
+
+.slide-content .calc-net-box {
+  animation: editorialRise 0.46s var(--ease-silk) 0.46s both;
+}
+
+.val-pop {
+  display: inline-block;
+  animation: valuePulse 0.3s var(--ease-silk);
+}
+
+/* Slide 8 Interactive Furoshiki Preview Smooth Transitions */
+#miniFuroPreview {
+  animation: editorialPop 0.54s var(--ease-silk) 0.26s both;
+  transition: transform 0.28s var(--ease-editorial), box-shadow 0.28s ease;
+}
+
+#miniFuroPreview.preview-pulse {
+  animation: valuePulse 0.32s var(--ease-silk);
+}
+
+#miniFuroBg {
+  transition: fill 0.34s var(--ease-editorial);
+}
+
+#miniFuroPattern {
+  transition: opacity 0.28s ease;
+}
+
+/* Note Banners & Decorative Divider Unfurl */
+.slide-content .note-banner {
+  animation: editorialRise 0.48s var(--ease-silk) 0.36s both;
+}
+
+.slide-content > .pattern-shippou[aria-hidden="true"],
+.slide-content > .pattern-seigaiha[aria-hidden="true"] {
+  transform-origin: center center;
+  animation: editorialLineDraw 0.55s var(--ease-silk) 0.30s both;
+}
+
+/* Slide 9 Bottom Q&A Card Reveal */
+.slide-content > .washi-card {
+  animation: editorialCardIn 0.52s var(--ease-silk) 0.36s both;
+}
+
+/* QR Popover & Overview Modal Smooth Reveal */
+.qr-popover:not(.hidden) {
+  animation: popoverReveal 0.24s var(--ease-silk) both;
+}
+
+.overview-modal:not(.hidden) {
+  animation: modalReveal 0.24s var(--ease-silk) both;
+}
+
 /* Respect Reduced Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
   .slide-content,
-  .reaction-burst.show {
-    animation: none;
+  .slide-content *,
+  .slide-content *::after,
+  .slide-section-tag,
+  .slide-counter,
+  .qr-popover,
+  .overview-modal,
+  .reaction-burst.show,
+  .val-pop,
+  #miniFuroPreview {
+    animation: none !important;
   }
   .progress-fill,
   .hanko-mark,
@@ -1663,7 +2062,9 @@ body.ctrl-body {
   .btn-nav-big,
   .slide-pill,
   .host-item,
-  .btn-react {
-    transition: none;
+  .btn-react,
+  #miniFuroBg,
+  #miniFuroPattern {
+    transition: none !important;
   }
 }

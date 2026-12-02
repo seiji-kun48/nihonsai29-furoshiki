@@ -80,8 +80,16 @@
     (function () {
       const slides = window.FUROSHIKI_SLIDES || [];
       let currentIndex = 0;
+      let hasRendered = false;
       let showQr = false;
       let sync = null;
+
+      function pulseClass(el, cls) {
+        if (!el) return;
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
+      }
 
       const slideStage = document.getElementById('slideStage');
       const slideContent = document.getElementById('slideContent');
@@ -104,6 +112,7 @@
       window.setMiniSwatch = function (color, btn) {
         const bg = document.getElementById('miniFuroBg');
         if (bg) bg.setAttribute('fill', color);
+        pulseClass(document.getElementById('miniFuroPreview'), 'preview-pulse');
         document.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
         if (btn) btn.classList.add('active');
       };
@@ -171,9 +180,17 @@
           const svg = bg.closest('svg');
           if (svg) {
             const overlay = ensureMiniPatternOverlay(svg, bg);
-            overlay.setAttribute('fill', key === 'none' ? 'none' : `url(#${MINI_PATTERNS[key].id})`);
+            if (key === 'none') {
+              overlay.style.opacity = '0';
+              overlay.setAttribute('fill', 'none');
+            } else {
+              overlay.style.opacity = '0';
+              overlay.setAttribute('fill', `url(#${MINI_PATTERNS[key].id})`);
+              requestAnimationFrame(() => { overlay.style.opacity = '1'; });
+            }
           }
           bg.dataset.pattern = key;
+          pulseClass(document.getElementById('miniFuroPreview'), 'preview-pulse');
         }
         document.querySelectorAll('.pattern-toggle-btn').forEach((b) => {
           const isActive = btn ? b === btn : b.dataset.pattern === key;
@@ -185,11 +202,11 @@
         const el = document.getElementById('calcQty');
         if (el) {
           el.value = qty;
-          window.recalcBudget();
+          window.recalcBudget(true);
         }
       };
 
-      window.recalcBudget = function () {
+      window.recalcBudget = function (animate = true) {
         const qtyEl = document.getElementById('calcQty');
         if (!qtyEl) return;
         const qty = Math.max(1, Number(qtyEl.value) || 0);
@@ -225,26 +242,39 @@
           netVal.textContent = `${fmt(net)} บ.`;
           netStatus.textContent = 'ฝ่ายต้องสนับสนุนงบส่วนต่าง';
         }
+        if (animate) {
+          pulseClass(netVal, 'val-pop');
+        }
       };
 
       function renderSlide(idx) {
         if (!slides.length) return;
-        currentIndex = Math.max(0, Math.min(idx, slides.length - 1));
+        const nextIndex = Math.max(0, Math.min(idx, slides.length - 1));
+        const direction = !hasRendered ? 'initial' : (nextIndex > currentIndex ? 'next' : (nextIndex < currentIndex ? 'prev' : 'same'));
+        currentIndex = nextIndex;
+        hasRendered = true;
         const s = slides[currentIndex];
 
         sectionTag.textContent = s.section || '';
+        slideContent.classList.remove('slide-enter-next', 'slide-enter-prev');
         slideContent.innerHTML = s.render();
-        // Re-trigger subtle animation
+        // Re-trigger smooth directional entrance animation
         slideContent.style.animation = 'none';
         void slideContent.offsetWidth;
         slideContent.style.animation = '';
+        if (direction === 'next') slideContent.classList.add('slide-enter-next');
+        else if (direction === 'prev') slideContent.classList.add('slide-enter-prev');
 
         const pct = ((currentIndex + 1) / slides.length) * 100;
         progressFill.style.width = `${pct}%`;
         slideCounter.textContent = `${currentIndex + 1} / ${slides.length}`;
+        if (direction !== 'initial') {
+          pulseClass(sectionTag, 'tag-pulse');
+          pulseClass(slideCounter, 'tag-pulse');
+        }
 
         renderOverview();
-        window.recalcBudget();
+        window.recalcBudget(false);
 
         if (sync) {
           sync.updateState({
