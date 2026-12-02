@@ -595,99 +595,313 @@ window.FUROSHIKI_SLIDES = [
   },
   {
     id: 5,
-    section: 'Why Kyo-Yuzen',
-    shortTitle: '5. ทำไมเพิ่มเพนต์ผ้า',
-    kicker: 'WHY PAINTING & KYO-YUZEN?',
-    title: 'เหตุผลที่เพิ่มการเพนต์ผ้าเข้ามา',
-    jpSubtitle: 'ทำไมเราเลือกเพนต์ผ้าสไตล์เคียว-ยูเซ็น แทนการสอนพับอย่างเดียวหรือมัดย้อม',
+    section: 'Why Paint • Step 1/3',
+    shortTitle: '5. ปัญหาเดิม: พับจบไว',
+    kicker: 'STORY 1 OF 3 • ปัญหาจากปีก่อนๆ',
+    title: 'ขั้นที่ 1: สอนพับอย่างเดียวจบไวและไม่มีของกลับบ้าน',
+    jpSubtitle: '課題 (ลองนึกภาพหน้างานเมื่อปีก่อนๆ ที่สอนพับผ้าเพียงอย่างเดียว)',
     speakerNotes:
-      'เหตุผลที่ปีนี้เราอยากเพิ่มเพนต์ผ้าเข้ามา เพราะจากปีก่อนๆ สอนพับอย่างเดียวแป๊บเดียวก็เสร็จครับ คนที่มาเล่นไม่ได้ของอะไรติดมือกลับบ้านเลย ตอนแรกคิดเรื่องมัดย้อม Shibori เหมือนกัน แต่พอดูอุปกรณ์แล้วทั้งถังย้อม ถุงมือ ราวตาก แถมจัดการน้ำในซุ้มลำบาก เราเลยเปลี่ยนมาใช้การเพนต์ผ้าที่ได้ไอเดียจากเคียว-ยูเซ็นของเกียวโตแทนครับ ตั้งโต๊ะเดียวจบ ไม่เลอะเทอะ แล้วคนทำก็เอาผ้ากลับบ้านได้เลย',
+      'มาดูเหตุผลกันทีละขั้นครับว่าทำไมปีนี้เราถึงเพิ่มการเพนต์ผ้า เริ่มจากขั้นแรกคือปัญหาจากปีก่อนๆ ครับ ตามภาพในกรอบเลย สอนพับอย่างเดียวไม่กี่นาทีก็จบ คนที่มาแวะได้ลองพับจริง แต่พอเดินออกจากซุ้มก็มือเปล่า ไม่มีของอะไรติดมือกลับบ้านเลยครับ',
     render: () => `
-      <div class="slide-header">
-        <div class="slide-kicker">WHY PAINTING & KYO-YUZEN?</div>
-        <h2 class="slide-title">เหตุผลที่เพิ่มการเพนต์ผ้าเข้ามา</h2>
-        <div class="slide-subtitle-jp">ทำไมเราเลือกเพนต์ผ้าสไตล์เคียว-ยูเซ็น แทนการสอนพับอย่างเดียวหรือมัดย้อม</div>
+      <div class="slide-header" style="margin-bottom: 14px;">
+        <div class="slide-kicker">STORY 1 OF 3 • ปัญหาจากปีก่อนๆ</div>
+        <h2 class="slide-title">ขั้นที่ 1: สอนพับอย่างเดียวจบไวและไม่มีของกลับบ้าน</h2>
+        <div class="slide-subtitle-jp">จุดเริ่มต้นที่ทำให้ทีมอยากเพิ่มกิจกรรมให้คนร่วมงานได้ลงมือทำต่อ</div>
       </div>
 
-      <div class="grid-3">
-        <div class="washi-card hinoki-accent">
-          <div class="card-illus">
-            <svg viewBox="0 0 240 84" width="220" height="78" aria-label="Folding Only Illustration">
-              <circle cx="62" cy="42" r="24" fill="#FFFFFF" stroke="#7F4C49" stroke-width="2"/>
-              <path d="M62 42 V26" stroke="#9E332E" stroke-width="2.2" stroke-linecap="round"/>
-              <path class="illus-clock-hand" d="M62 42 L74 47" stroke="#7B2824" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M102 42 H130" stroke="#7F4C49" stroke-width="2" stroke-dasharray="4 3"/>
-              <path d="M126 37 L133 42 L126 47" fill="none" stroke="#7F4C49" stroke-width="2"/>
-              <rect x="148" y="22" width="46" height="40" rx="4" fill="#7B2824" opacity="0.18" stroke="#7B2824" stroke-width="1.6" stroke-dasharray="4 3"/>
-              <path d="M158 52 L184 32 M158 32 L184 52" stroke="#7F4C49" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
+      <div class="grid-2" style="align-items: stretch; gap: 22px;">
+        <div class="motion-stage-card pattern-asanoha">
+          <svg class="motion-svg" viewBox="0 0 460 296" aria-label="Story Scene 1: Folding Only Ends Quickly">
+            <rect width="460" height="296" fill="#FAF8F5"/>
+            <line x1="0" y1="246" x2="460" y2="246" stroke="#DDD4C8" stroke-width="2"/>
+            <rect x="0" y="246" width="460" height="50" fill="#EFEAE3"/>
+
+            <!-- Fast-Ticking Wall Clock (Shows Activity Ends in Minutes) -->
+            <g transform="translate(80, 62)">
+              <circle cx="0" cy="0" r="30" fill="#FFFFFF" stroke="#7B2824" stroke-width="2.5"/>
+              <circle cx="0" cy="0" r="24" fill="none" stroke="#B89552" stroke-width="1" stroke-dasharray="2 4"/>
+              <line x1="0" y1="0" x2="0" y2="-13" stroke="#5C1D1A" stroke-width="2.5" stroke-linecap="round"/>
+              <line class="why-clock-fast" x1="0" y1="0" x2="0" y2="-19" stroke="#9E332E" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="3" fill="#7B2824"/>
+              <text x="0" y="44" text-anchor="middle" fill="#7F4C49" font-size="10.5" font-weight="800">2-3 นาทีจบ</text>
+            </g>
+
+            <!-- Booth Table with Demo Cloth Remaining on Table -->
+            <rect x="44" y="182" width="166" height="14" rx="3" fill="#8C5B38" stroke="#5C1D1A" stroke-width="2"/>
+            <rect x="56" y="196" width="10" height="50" fill="#5C1D1A"/>
+            <rect x="188" y="196" width="10" height="50" fill="#5C1D1A"/>
+            <!-- Demo Cloth Left Behind -->
+            <rect x="92" y="160" width="68" height="22" rx="4" fill="#7B2824" stroke="#FFFFFF" stroke-width="1.5"/>
+            <text x="126" y="175" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">ผ้าตัวอย่างซุ้ม</text>
+
+            <!-- Staff Character Behind Table Waving Goodbye -->
+            <g transform="translate(88, 92)">
+              <path d="M14 50 Q38 42 62 50 L68 90 H8 Z" fill="#FFFFFF" stroke="#5C1D1A" stroke-width="2"/>
+              <path d="M28 48 L38 66 L48 48" fill="none" stroke="#7B2824" stroke-width="3"/>
+              <circle cx="38" cy="24" r="19" fill="#F7DEC8" stroke="#5C1D1A" stroke-width="2"/>
+              <path d="M19 22 C19 4, 57 4, 57 22 C50 14, 26 14, 19 22 Z" fill="#3B1A18"/>
+              <circle cx="32" cy="25" r="2" fill="#3B1A18"/>
+              <circle cx="44" cy="25" r="2" fill="#3B1A18"/>
+              <path d="M34 32 Q38 35 42 32" fill="none" stroke="#5C1D1A" stroke-width="1.8" stroke-linecap="round"/>
+            </g>
+
+            <!-- Visitor Walking Away Empty-Handed -->
+            <g class="why-visitor-leave" transform="translate(232, 114)">
+              <ellipse cx="40" cy="134" rx="28" ry="6" fill="#5C1D1A" opacity="0.14"/>
+              <rect x="28" y="96" width="10" height="34" rx="4" fill="#5C1D1A"/>
+              <rect x="44" y="96" width="10" height="34" rx="4" fill="#7F4C49"/>
+              <path d="M18 46 Q40 38 62 46 L68 100 H12 Z" fill="#EFEAE3" stroke="#5C1D1A" stroke-width="2.2"/>
+              <circle cx="40" cy="22" r="20" fill="#F7DEC8" stroke="#5C1D1A" stroke-width="2.2"/>
+              <path d="M20 20 C20 2, 60 2, 60 20 C52 12, 28 12, 20 20 Z" fill="#3B1A18"/>
+              <circle cx="44" cy="23" r="2.2" fill="#3B1A18"/>
+              <circle cx="52" cy="23" r="2.2" fill="#3B1A18"/>
+              <line x1="44" y1="31" x2="51" y2="31" stroke="#5C1D1A" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- Empty Hand Dotted Silhouette -->
+              <circle cx="72" cy="84" r="14" fill="none" stroke="#9E332E" stroke-width="1.8" stroke-dasharray="3 3"/>
+              <path d="M67 79 L77 89 M77 79 L67 89" stroke="#9E332E" stroke-width="1.8"/>
+            </g>
+
+            <!-- Thought Bubble Above Leaving Visitor -->
+            <g class="why-thought-pop" transform="translate(260, 34)">
+              <rect width="166" height="44" rx="10" fill="#FFFFFF" stroke="#7B2824" stroke-width="1.8"/>
+              <text x="83" y="20" text-anchor="middle" fill="#7B2824" font-size="11.5" font-weight="800">"พับเสร็จไวจัง..."</text>
+              <text x="83" y="35" text-anchor="middle" fill="#7F4C49" font-size="10.5" font-weight="700">ไม่มีของติดมือกลับบ้าน</text>
+            </g>
+          </svg>
+
+          <div class="story-step-bar">
+            <div class="story-step-pill" style="background: var(--indigo); color: #FFFFFF; border-color: var(--indigo);"><strong>1</strong> ปัญหาเดิม</div>
+            <div class="story-step-pill"><strong>2</strong> ลองคิดมัดย้อม</div>
+            <div class="story-step-pill"><strong>3</strong> เลือก Kyo-Yuzen</div>
           </div>
-          <span class="step-number-pill muted">ปัญหาเดิม</span>
-          <h3>สอนพับอย่างเดียวจบไว</h3>
-          <ul class="bullet-list">
-            <li>สอนพับผ้าฟุโรชิกิใช้เวลาไม่กี่นาทีก็จบ</li>
-            <li>คนร่วมงานได้ลองห่อ แต่ไม่มีของติดมือกลับบ้าน</li>
-          </ul>
         </div>
 
-        <div class="washi-card hinoki-accent">
-          <div class="card-illus">
-            <svg viewBox="0 0 240 84" width="220" height="78" aria-label="Shibori Mess Illustration">
-              <path d="M52 28 H96 L90 64 H58 Z" fill="#7B2824" opacity="0.85" stroke="#7B2824" stroke-width="2"/>
-              <path d="M55 36 Q74 42 93 36" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
-              <circle class="illus-drop" cx="116" cy="54" r="4.5" fill="#7B2824"/>
-              <circle class="illus-drop" style="animation-delay:0.8s;" cx="128" cy="58" r="3.5" fill="#7B2824"/>
-              <path d="M148 22 H194" stroke="#7F4C49" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M158 22 V52 L170 46 L182 52 V22" fill="#9E332E" opacity="0.25" stroke="#9E332E" stroke-width="1.6"/>
-              <circle cx="196" cy="24" r="10" fill="#FFFFFF" stroke="#9E332E" stroke-width="2"/>
-              <path d="M192 20 L200 28 M200 20 L192 28" stroke="#9E332E" stroke-width="2"/>
-            </svg>
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+          <div class="washi-card hinoki-accent" style="flex: 1;">
+            <span class="step-number-pill muted">ขั้นที่ 1 / 3 • ปัญหาเดิม</span>
+            <h3>ทำไมสอนพับอย่างเดียวถึงยังไม่พอ</h3>
+            <ul class="bullet-list" style="margin-top: 10px; gap: 10px;">
+              <li>การสอนพับผ้าฟุโรชิกิใช้เวลาแค่ 2-3 นาทีก็เสร็จ คนร่วมงานไม่ค่อยได้อยู่เล่นนาน</li>
+              <li>ผ้าที่ใช้ฝึกเป็นผ้าตัวอย่างของซุ้ม พอพับเสร็จก็ต้องวางคืนไว้บนโต๊ะ</li>
+              <li>ผู้ร่วมงานเดินออกมามือเปล่า ไม่มีของที่ระลึกติดมือกลับบ้านไปใช้งานจริง</li>
+            </ul>
           </div>
-          <span class="step-number-pill muted">ตัดออก</span>
-          <h3>ทำไมไม่ทำมัดย้อม (Shibori)</h3>
-          <ul class="bullet-list">
-            <li>อุปกรณ์เยอะ ทั้งถังย้อม ถุงมือ และราวตากผ้า</li>
-            <li>จัดการน้ำย้อมกับน้ำล้างลำบาก เสี่ยงเลอะพื้นที่งาน</li>
-          </ul>
-        </div>
 
-        <div class="washi-card highlight-box">
-          <div class="card-illus">
-            <svg viewBox="0 0 240 84" width="220" height="78" aria-label="Kyo-Yuzen Painting Illustration">
-              <rect x="48" y="16" width="54" height="54" rx="4" fill="#FFFFFF" stroke="#D68984" stroke-width="2"/>
-              <circle cx="75" cy="43" r="6" fill="#D68984"/>
-              <circle cx="75" cy="30" r="6" fill="#9E332E" opacity="0.85"/>
-              <circle cx="87" cy="39" r="6" fill="#9E332E" opacity="0.85"/>
-              <circle cx="82" cy="53" r="6" fill="#9E332E" opacity="0.85"/>
-              <circle cx="68" cy="53" r="6" fill="#9E332E" opacity="0.85"/>
-              <circle cx="63" cy="39" r="6" fill="#9E332E" opacity="0.85"/>
-              <path d="M126 60 L166 20 L172 26 L132 66 Z" fill="#D68984"/>
-              <path d="M120 66 L126 60 L132 66 L122 70 Z" fill="#9E332E"/>
-              <circle cx="186" cy="50" r="14" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="3 3"/>
-              <circle cx="186" cy="50" r="5" fill="#D68984"/>
-            </svg>
+          <div class="note-banner pattern-seigaiha" style="margin-top: 0;">
+            ${ICONS.bulb}
+            <span>โจทย์ของเราในปีนี้คือ อยากให้คนร่วมงานได้ลงมือทำผ้าของตัวเองแล้วนำกลับบ้านได้จริง</span>
           </div>
-          <span class="step-number-pill">แนวทางที่เลือก</span>
-          <h3>เพนต์ผ้าสไตล์ Kyo-Yuzen</h3>
-          <ul class="bullet-list">
-            <li>ได้ไอเดียจาก เคียว-ยูเซ็น (京友禅) งานเพนต์ผ้ากิโมโนของเกียวโต</li>
-            <li>ใช้แค่โต๊ะเดียว สะอาด คุมพื้นที่ง่าย และเอาผ้ากลับไปใช้จริงได้</li>
-          </ul>
         </div>
-      </div>
-
-      <div class="pattern-shippou" aria-hidden="true" style="height: 7px; margin: 12px 0 10px; border-top: 1px solid var(--gold-hairline); border-bottom: 1px solid var(--border-washi);"></div>
-
-      <div class="note-banner pattern-seigaiha" style="margin-top: 0;">
-        ${ICONS.bulb}
-        <span>พอเพิ่มโซนเพนต์ผ้าเข้ามา ซุ้มจะมีกิจกรรมให้คนนั่งทำต่อได้พอดีเวลา และได้ผ้าฝีมือตัวเองติดมือกลับบ้านด้วย</span>
       </div>
     `
   },
   {
     id: 6,
+    section: 'Why Paint • Step 2/3',
+    shortTitle: '6. ตัดออก: มัดย้อม',
+    kicker: 'STORY 2 OF 3 • ทางเลือกที่ตัดออก',
+    title: 'ขั้นที่ 2: ลองคิดเรื่องมัดย้อม (Shibori) แต่หน้างานไม่เหมาะ',
+    jpSubtitle: '検討した案 (ถังย้อม น้ำล้าง และราวตากไม่เหมาะกับพื้นที่ซุ้ม)',
+    speakerNotes:
+      'พออยากให้มีของกลับบ้าน ขั้นที่สองตอนแรกเราก็ลองคิดเรื่องมัดย้อม Shibori ดูครับ แต่พอลองเช็กหน้างานตามภาพในกรอบ อุปกรณ์มันเยอะมาก ทั้งถังน้ำย้อม ถุงมือ ราวตาก แถมจัดการน้ำล้างในซุ้มลำบาก เสี่ยงเลอะพื้นที่งาน เราเลยต้องตัดมัดย้อมออกไปครับ',
+    render: () => `
+      <div class="slide-header" style="margin-bottom: 14px;">
+        <div class="slide-kicker">STORY 2 OF 3 • ทางเลือกที่ตัดออก</div>
+        <h2 class="slide-title">ขั้นที่ 2: ลองคิดเรื่องมัดย้อม (Shibori) แต่หน้างานไม่เหมาะ</h2>
+        <div class="slide-subtitle-jp">เช็กอุปกรณ์และพื้นที่ซุ้มจริงแล้วพบข้อจำกัดเรื่องน้ำและพื้นที่ตากผ้า</div>
+      </div>
+
+      <div class="grid-2" style="align-items: stretch; gap: 22px;">
+        <div class="motion-stage-card pattern-shippou">
+          <svg class="motion-svg" viewBox="0 0 460 296" aria-label="Story Scene 2: Why Shibori Tie-Dye Was Ruled Out">
+            <rect width="460" height="296" fill="#FAF8F5"/>
+            <!-- Cramped Booth Boundary Dashed Box -->
+            <rect x="24" y="24" width="412" height="248" rx="6" fill="none" stroke="#9E332E" stroke-width="2" stroke-dasharray="7 5" opacity="0.55"/>
+            <text x="42" y="44" fill="#9E332E" font-size="10.5" font-weight="800">ขอบเขตพื้นที่ซุ้ม (จำกัด)</text>
+
+            <!-- Wet Floor Puddle -->
+            <ellipse cx="146" cy="248" rx="88" ry="12" fill="#7B2824" opacity="0.16"/>
+
+            <!-- Wobbling Dye Bucket + Splashing Drops -->
+            <g class="why-bucket-wobble" transform="translate(86, 152)">
+              <path d="M8 22 H84 L74 88 H18 Z" fill="#5C1D1A" stroke="#3B1A18" stroke-width="2.5"/>
+              <ellipse cx="46" cy="22" rx="38" ry="8" fill="#7B2824" stroke="#3B1A18" stroke-width="2"/>
+              <path d="M16 22 Q46 30 76 22" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+              <text x="46" y="62" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">ถังน้ำย้อม</text>
+            </g>
+            <!-- Water Splashes -->
+            <circle class="why-splash-1" cx="176" cy="184" r="5" fill="#7B2824"/>
+            <circle class="why-splash-2" cx="192" cy="196" r="4" fill="#9E332E"/>
+            <circle class="why-splash-1" cx="72" cy="192" r="4" fill="#7B2824"/>
+
+            <!-- Long Drying Rack Squeezing Against Right Side -->
+            <g transform="translate(238, 74)">
+              <line x1="0" y1="16" x2="174" y2="16" stroke="#5C1D1A" stroke-width="4" stroke-linecap="round"/>
+              <line x1="12" y1="16" x2="12" y2="170" stroke="#5C1D1A" stroke-width="3.5"/>
+              <line x1="162" y1="16" x2="162" y2="170" stroke="#5C1D1A" stroke-width="3.5"/>
+              <!-- Hanging Wet Cloths Dripping -->
+              <rect x="28" y="18" width="38" height="66" rx="3" fill="#7B2824" opacity="0.3" stroke="#7B2824" stroke-width="1.8"/>
+              <rect x="76" y="18" width="38" height="66" rx="3" fill="#9E332E" opacity="0.3" stroke="#9E332E" stroke-width="1.8"/>
+              <rect x="124" y="18" width="32" height="66" rx="3" fill="#7B2824" opacity="0.25" stroke="#7B2824" stroke-width="1.8"/>
+              <circle class="illus-drop" cx="47" cy="92" r="3.5" fill="#7B2824"/>
+              <circle class="illus-drop" style="animation-delay:0.7s;" cx="95" cy="94" r="3.5" fill="#9E332E"/>
+              <text x="87" y="122" text-anchor="middle" fill="#7F4C49" font-size="10.5" font-weight="800">ราวตากผ้ากินพื้นที่</text>
+            </g>
+
+            <!-- Worried Character in Middle with Animated Sweat Drop -->
+            <g transform="translate(186, 126)">
+              <path d="M12 52 Q36 44 60 52 L66 116 H6 Z" fill="#FFFFFF" stroke="#5C1D1A" stroke-width="2.2"/>
+              <rect x="10" y="76" width="52" height="14" rx="2" fill="#7B2824"/>
+              <circle cx="36" cy="26" r="20" fill="#F7DEC8" stroke="#5C1D1A" stroke-width="2.2"/>
+              <path d="M16 24 C16 6, 56 6, 56 24 C48 16, 24 16, 16 24 Z" fill="#3B1A18"/>
+              <circle cx="29" cy="27" r="2.2" fill="#3B1A18"/>
+              <circle cx="43" cy="27" r="2.2" fill="#3B1A18"/>
+              <path d="M30 37 Q36 33 42 37" fill="none" stroke="#5C1D1A" stroke-width="2" stroke-linecap="round"/>
+              <!-- Animated Sweat Drop -->
+              <path class="why-sweat" d="M62 14 Q67 22 62 26 Q57 22 62 14 Z" fill="#9E332E"/>
+            </g>
+
+            <!-- Pulsing Crimson X Badge -->
+            <g class="why-badge-pulse" transform="translate(384, 58)">
+              <circle cx="0" cy="0" r="22" fill="#FFFFFF" stroke="#9E332E" stroke-width="3"/>
+              <path d="M-8 -8 L8 8 M8 -8 L-8 8" stroke="#9E332E" stroke-width="3.2" stroke-linecap="round"/>
+            </g>
+          </svg>
+
+          <div class="story-step-bar">
+            <div class="story-step-pill"><strong>1</strong> ปัญหาเดิม</div>
+            <div class="story-step-pill" style="background: var(--indigo); color: #FFFFFF; border-color: var(--indigo);"><strong>2</strong> ลองคิดมัดย้อม</div>
+            <div class="story-step-pill"><strong>3</strong> เลือก Kyo-Yuzen</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+          <div class="washi-card hinoki-accent" style="flex: 1;">
+            <span class="step-number-pill muted">ขั้นที่ 2 / 3 • ตัดออก</span>
+            <h3>ข้อจำกัดของกิจกรรมมัดย้อม (Shibori)</h3>
+            <ul class="bullet-list" style="margin-top: 10px; gap: 10px;">
+              <li>ต้องเตรียมอุปกรณ์จำนวนมาก ทั้งถังย้อม ถุงมือยาง ยางรัด และราวตากผ้า</li>
+              <li>ต้องใช้พื้นที่กว้างกว่าขนาดซุ้มที่มีจริงภายในงาน</li>
+              <li>จัดการน้ำย้อมและน้ำล้างหน้างานลำบาก เสี่ยงหกเลอะพื้นและเสื้อผ้าผู้ร่วมงาน</li>
+            </ul>
+          </div>
+
+          <div class="note-banner pattern-seigaiha" style="margin-top: 0;">
+            ${ICONS.pin}
+            <span>จึงต้องหาวิธีทำลายผ้าที่ใช้พื้นที่แค่โต๊ะเดียว สะอาด และไม่ต้องใช้น้ำเยอะ</span>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 7,
+    section: 'Why Paint • Step 3/3',
+    shortTitle: '7. ทางออก: เพนต์ผ้า',
+    kicker: 'STORY 3 OF 3 • แนวทางที่เลือก',
+    title: 'ขั้นที่ 3: ลงตัวที่การเพนต์ผ้าสไตล์ Kyo-Yuzen',
+    jpSubtitle: '解決策 (โต๊ะเดียวจบ สะอาด คุมพื้นที่ง่าย และนำผ้ากลับไปใช้จริง)',
+    speakerNotes:
+      'สุดท้ายขั้นที่สาม เราเลยมาจบที่การเพนต์ผ้าที่ได้ไอเดียจากเคียว-ยูเซ็นของเกียวโตครับ ตามภาพในกรอบเลย ตั้งโต๊ะเดียวจบ สะอาด ไม่เลอะน้ำ คนมาร่วมงานได้นั่งลงสีเพลินๆ ใช้เวลาพอดี แล้วก็ได้ผ้าฝีมือตัวเองติดมือกลับไปใช้งานจริงด้วยครับ',
+    render: () => `
+      <div class="slide-header" style="margin-bottom: 14px;">
+        <div class="slide-kicker">STORY 3 OF 3 • แนวทางที่เลือก</div>
+        <h2 class="slide-title">ขั้นที่ 3: ลงตัวที่การเพนต์ผ้าสไตล์ Kyo-Yuzen</h2>
+        <div class="slide-subtitle-jp">เคียว-ยูเซ็น (京友禅) งานเพนต์ลายผ้ากิโมโนเกียวโต ประยุกต์ลงโต๊ะเวิร์กชอปเดียว</div>
+      </div>
+
+      <div class="grid-2" style="align-items: stretch; gap: 22px;">
+        <div class="motion-stage-card pattern-asanoha">
+          <svg class="motion-svg" viewBox="0 0 460 296" aria-label="Story Scene 3: Clean Single-Table Kyo-Yuzen Painting">
+            <rect width="460" height="296" fill="#FAF8F5"/>
+            <line x1="0" y1="246" x2="460" y2="246" stroke="#DDD4C8" stroke-width="2"/>
+            <rect x="0" y="246" width="460" height="50" fill="#EFEAE3"/>
+
+            <!-- Clean Single Workshop Table -->
+            <rect x="54" y="182" width="218" height="14" rx="4" fill="#8C5B38" stroke="#5C1D1A" stroke-width="2.2"/>
+            <rect x="70" y="196" width="10" height="50" fill="#5C1D1A"/>
+            <rect x="246" y="196" width="10" height="50" fill="#5C1D1A"/>
+
+            <!-- White 50x50cm Cloth on Table with Blooming Motif -->
+            <rect x="92" y="106" width="136" height="78" rx="4" fill="#FFFFFF" stroke="#7B2824" stroke-width="2"/>
+            <g class="why-kyo-bloom">
+              <circle cx="160" cy="145" r="24" fill="#7B2824" opacity="0.12"/>
+              <circle cx="160" cy="130" r="8" fill="#7B2824"/>
+              <circle cx="174" cy="141" r="8" fill="#9E332E"/>
+              <circle cx="168" cy="157" r="8" fill="#7B2824"/>
+              <circle cx="152" cy="157" r="8" fill="#9E332E"/>
+              <circle cx="146" cy="141" r="8" fill="#7B2824"/>
+              <circle cx="160" cy="145" r="7" fill="#B89552"/>
+            </g>
+
+            <!-- Painting Brush Gliding Cleanly -->
+            <g class="why-kyo-brush">
+              <path d="M168 136 L224 88 L232 96 L176 144 Z" fill="#8C5B38" stroke="#5C1D1A" stroke-width="1.6"/>
+              <path d="M156 146 Q164 136 174 142 Q166 152 156 146 Z" fill="#7B2824"/>
+            </g>
+
+            <!-- Compact Clean Paint Pots -->
+            <rect x="234" y="164" width="14" height="18" rx="2" fill="#7B2824"/>
+            <rect x="252" y="164" width="14" height="18" rx="2" fill="#B89552"/>
+
+            <!-- Happy Visitor Holding Finished Painted Furoshiki on Right -->
+            <g transform="translate(300, 102)">
+              <ellipse cx="52" cy="146" rx="34" ry="7" fill="#5C1D1A" opacity="0.14"/>
+              <path d="M22 58 Q52 48 82 58 L90 142 H14 Z" fill="#FFFFFF" stroke="#5C1D1A" stroke-width="2.4"/>
+              <rect x="20" y="92" width="64" height="16" rx="2" fill="#7B2824"/>
+              <line x1="20" y1="100" x2="84" y2="100" stroke="#B89552" stroke-width="2"/>
+              <circle cx="52" cy="28" r="22" fill="#F7DEC8" stroke="#5C1D1A" stroke-width="2.4"/>
+              <path d="M30 26 C30 6, 74 6, 74 26 C64 16, 40 16, 30 26 Z" fill="#3B1A18"/>
+              <path d="M40 28 Q44 24 48 28" fill="none" stroke="#3B1A18" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M56 28 Q60 24 64 28" fill="none" stroke="#3B1A18" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M46 37 Q52 43 58 37" fill="none" stroke="#5C1D1A" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Held Painted Furoshiki Bundle Gently Lifting -->
+              <g class="why-kyo-lift" transform="translate(24, 62)">
+                <path d="M6 34 Q6 14 28 12 Q50 14 50 34 Q48 52 28 54 Q8 52 6 34 Z" fill="#7B2824" stroke="#FFFFFF" stroke-width="2"/>
+                <path d="M28 14 C18 0, 6 4, 14 16 Z" fill="#5C1D1A"/>
+                <path d="M28 14 C38 0, 50 4, 42 16 Z" fill="#5C1D1A"/>
+                <circle cx="28" cy="14" r="5" fill="#FFFFFF" stroke="#7B2824" stroke-width="1.8"/>
+              </g>
+            </g>
+
+            <!-- Crisp Gold Check Badge -->
+            <g class="why-badge-pulse" transform="translate(68, 56)">
+              <circle cx="0" cy="0" r="22" fill="#7B2824" stroke="#B89552" stroke-width="2.5"/>
+              <path d="M-8 1 L-2 7 L10 -6" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+
+          <div class="story-step-bar">
+            <div class="story-step-pill"><strong>1</strong> ปัญหาเดิม</div>
+            <div class="story-step-pill"><strong>2</strong> ลองคิดมัดย้อม</div>
+            <div class="story-step-pill" style="background: var(--indigo); color: #FFFFFF; border-color: var(--indigo);"><strong>3</strong> เลือก Kyo-Yuzen</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+          <div class="washi-card highlight-box" style="flex: 1;">
+            <span class="step-number-pill">ขั้นที่ 3 / 3 • แนวทางที่เลือก</span>
+            <h3>เพนต์ผ้าสไตล์เคียว-ยูเซ็น (京友禅)</h3>
+            <ul class="bullet-list" style="margin-top: 10px; gap: 10px;">
+              <li>ได้ไอเดียจากศิลปะการเพนต์และย้อมลายผ้ากิโมโนของเกียวโต</li>
+              <li>จัดบนโต๊ะเดียวจบ สะอาด ไม่ต้องใช้น้ำเยอะ คุมพื้นที่ในซุ้มได้ง่าย</li>
+              <li>ผู้ร่วมงานได้ลงมือสร้างลายเองพอดีเวลา และนำผ้ากลับไปใช้งานได้จริง</li>
+            </ul>
+          </div>
+
+          <div class="note-banner pattern-seigaiha" style="margin-top: 0;">
+            ${ICONS.bulb}
+            <span>แก้ปัญหาได้ครบทั้งเรื่องเวลา พื้นที่ และความประทับใจ พร้อมต่อยอดไปฝึกห่อผ้าได้ทันที</span>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 8,
     section: 'Activity 1: Painting',
-    shortTitle: '6. กิจกรรมเพนต์ผ้า',
+    shortTitle: '8. กิจกรรมเพนต์ผ้า',
     kicker: 'ACTIVITY 1: KYO-YUZEN FABRIC PAINTING',
     title: 'กิจกรรมที่ 1: เวิร์กชอปเพนต์ผ้า 50 × 50 ซม.',
     jpSubtitle: '京友禅風ペイント体験 (วางสเตนซิล ลงสี และตัดเส้นง่ายๆ บนโต๊ะเดียว)',
@@ -812,9 +1026,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 7,
+    id: 9,
     section: 'Activity 2: Folding',
-    shortTitle: '7. กิจกรรมสอนห่อผ้า',
+    shortTitle: '9. กิจกรรมสอนห่อผ้า',
     kicker: 'ACTIVITY 2: FUROSHIKI WRAPPING',
     title: 'กิจกรรมที่ 2: สอนห่อผ้าฟุโรชิกิพื้นฐาน',
     jpSubtitle: '風呂敷の包み方体験 (เข้าร่วมฟรี รอบละ 5-10 นาที)',
@@ -928,9 +1142,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 8,
+    id: 10,
     section: 'Budget Part 1',
-    shortTitle: '8. งบผ้าและสี',
+    shortTitle: '10. งบผ้าและสี',
     kicker: 'ESTIMATED COST: PART 1',
     title: 'งบประมาณส่วนที่ 1: ผ้าและสีเพนต์ผ้า',
     jpSubtitle: 'ราคาผ้าฝ้ายขนาด 50 × 50 ซม. และสีเพนต์ผ้าสำหรับจัดเวิร์กชอป',
@@ -1012,9 +1226,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 9,
+    id: 11,
     section: 'Budget Part 2',
-    shortTitle: '9. ปากกาและสเตนซิล',
+    shortTitle: '11. ปากกาและสเตนซิล',
     kicker: 'ESTIMATED COST: PART 2',
     title: 'งบประมาณส่วนที่ 2: ปากกาและแผ่นสเตนซิล',
     jpSubtitle: 'อุปกรณ์ตัดเส้น เขียนชื่อ และแม่พิมพ์ลาย (ปรับเพิ่มลดได้ตามงบ)',
@@ -1095,9 +1309,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 10,
+    id: 12,
     section: 'Cost Recovery',
-    shortTitle: '10. คำนวณงบประมาณ',
+    shortTitle: '12. คำนวณงบประมาณ',
     kicker: 'COST RECOVERY & BUDGET SIMULATOR',
     title: 'ลองคำนวณงบและค่าเข้าร่วม',
     jpSubtitle: 'สอนห่อผ้าฟรีเหมือนทุกปี ส่วนเวิร์กชอปเพนต์ผ้าลองปรับตัวเลขดูต้นทุนจริงตรงนี้ได้เลย',
@@ -1181,9 +1395,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 11,
+    id: 13,
     section: 'Zero-Cost Alternative',
-    shortTitle: '11. ทางเลือกงบ 0 บาท',
+    shortTitle: '13. ทางเลือกงบ 0 บาท',
     kicker: 'ZERO-COST DIGITAL ALTERNATIVE',
     title: 'ทางเลือกงบ 0 บาท: เว็บออกแบบผ้าฟุโรชิกิ',
     jpSubtitle: 'ใช้เป็นกิจกรรมหลักตอนงบจำกัด หรือวางเป็นจุดลองจัดลายก่อนเพนต์ผ้าจริงก็ได้',
@@ -1247,9 +1461,9 @@ window.FUROSHIKI_SLIDES = [
     `
   },
   {
-    id: 12,
+    id: 14,
     section: 'Summary & Q&A',
-    shortTitle: '12. สรุป & Q&A',
+    shortTitle: '14. สรุป & Q&A',
     kicker: 'SUMMARY & DISCUSSION',
     title: 'สรุปแผนฝ่ายฟุโรชิกิ & พูดคุยเพิ่มเติม',
     jpSubtitle: 'ภาพรวม 3 เรื่องหลักของซุ้ม และจุดที่เตรียมรับมือไว้แล้วหน้างาน',
